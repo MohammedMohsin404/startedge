@@ -1,0 +1,79 @@
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import { ContactForm } from "@/components/contact/ContactForm";
+import { FAQAccordion } from "@/components/sections/FAQAccordion";
+import { Reveal } from "@/components/ui/Reveal";
+import { AGENCY_FAQS } from "@/data/faq";
+import { SITE_CONFIG } from "@/data/site";
+
+export const metadata: Metadata = {
+  title: "Contact",
+  description:
+    "Contact Startedge in Dhaka for web development, digital marketing, UI/UX design, SEO optimization, and website maintenance inquiries.",
+};
+
+function ContactFormFallback() {
+  return (
+    <div className="bg-[#fafafa] border border-[#f2f2f2] rounded-[24px] p-[24px] md:p-[32px] h-[640px] w-full animate-pulse" />
+  );
+}
+
+export default function ContactPage() {
+  return (
+    <>
+      <section className="bg-white w-full">
+        <div className="container-page pt-[48px] md:pt-[64px] pb-[72px] md:pb-[96px]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-[48px] lg:gap-[60px] items-start">
+            <Reveal className="lg:col-span-6 flex flex-col gap-[40px] md:gap-[48px]">
+              <div className="flex flex-col gap-[20px]">
+                <h1 className="font-display font-medium text-[clamp(2.375rem,4.5vw,4rem)] leading-[1.1] tracking-[-1.6px] text-[#121212]">
+                  Your Next Step Toward Digital Growth
+                </h1>
+                <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d] max-w-[490px]">
+                  We help your business grow through web development, digital marketing, and SEO.
+                </p>
+              </div>
+
+              <div className="flex flex-col gap-[28px] pt-[8px]">
+                <div className="flex flex-col gap-[6px]">
+                  <p className="text-[14px] font-medium text-[#5e626d]">Email</p>
+                  <a
+                    href={`mailto:${SITE_CONFIG.contact.email}`}
+                    className="font-display font-medium text-[20px] leading-[1.2] tracking-[-0.04px] text-[#121212] hover:text-[#ff672c] transition-colors w-fit"
+                  >
+                    {SITE_CONFIG.contact.email}
+                  </a>
+                </div>
+
+                <div className="flex flex-col gap-[6px]">
+                  <p className="text-[14px] font-medium text-[#5e626d]">Phone</p>
+                  <a
+                    href={SITE_CONFIG.contact.phoneHref}
+                    className="font-display font-medium text-[20px] leading-[1.2] tracking-[-0.04px] text-[#121212] hover:text-[#ff672c] transition-colors w-fit tabular-nums"
+                  >
+                    {SITE_CONFIG.contact.phone}
+                  </a>
+                </div>
+
+                <div className="flex flex-col gap-[6px]">
+                  <p className="text-[14px] font-medium text-[#5e626d]">Address</p>
+                  <p className="font-display font-medium text-[20px] leading-[1.25] tracking-[-0.04px] text-[#121212] max-w-[360px]">
+                    {SITE_CONFIG.contact.address}
+                  </p>
+                </div>
+              </div>
+            </Reveal>
+
+            <Reveal delay={0.08} className="lg:col-span-6">
+              <Suspense fallback={<ContactFormFallback />}>
+                <ContactForm />
+              </Suspense>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      <FAQAccordion items={AGENCY_FAQS} />
+    </>
+  );
+}

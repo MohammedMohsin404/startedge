@@ -1,0 +1,100 @@
+import Image from "next/image";
+import Link from "next/link";
+import { HOME_SERVICES } from "@/data/services";
+import { ButtonLink } from "@/components/ui/Buttons";
+import { Reveal } from "@/components/ui/Reveal";
+
+export function HomeServicesSection() {
+  const rowOne = HOME_SERVICES.slice(0, 3);
+  const rowTwo = HOME_SERVICES.slice(3, 5);
+
+  return (
+    <section className="bg-white w-full">
+      <div className="container-page py-[72px] md:py-[80px] flex flex-col gap-[48px] md:gap-[80px]">
+        <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-[24px]">
+          <div className="flex flex-col gap-[16px]">
+            <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff672c]">
+              Our Services
+            </p>
+            <div className="flex flex-col gap-[20px]">
+              <h2 className="font-display font-medium text-[clamp(2rem,4vw,3rem)] leading-[1.1] tracking-[-1.2px] text-[#121212] max-w-[623px]">
+                Complete Digital Solutions Under One Roof
+              </h2>
+              <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d] max-w-[545px]">
+                Whether you&apos;re launching a startup or scaling an established business, our services are designed to help you succeed online.
+              </p>
+            </div>
+          </div>
+
+          <ButtonLink href="/services" variant="primary" size="md" className="w-fit shrink-0">
+            Learn more
+          </ButtonLink>
+        </Reveal>
+
+        <div className="flex flex-col gap-[16px] w-full">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[16px]">
+            {rowOne.map((service, idx) => (
+              <Reveal key={service.id} delay={idx * 0.05}>
+                <Link
+                  href={`/services#${service.id}`}
+                  className="group relative flex flex-col justify-end h-[360px] md:h-[410px] rounded-[16px] p-[24px] overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff672c]"
+                >
+                  <Image
+                    src={service.image}
+                    alt={service.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 430px"
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-b from-black/0 via-black/35 via-[55%] to-black/75 to-[92%]"
+                  />
+                  <div className="relative z-10 flex flex-col gap-[8px]">
+                    <h3 className="font-display font-medium text-[24px] leading-[1.1] tracking-[-0.24px] text-white">
+                      {service.title}
+                    </h3>
+                    <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#e8e8e8]">
+                      {service.description}
+                    </p>
+                  </div>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-[16px]">
+            {rowTwo.map((service, idx) => (
+              <Reveal key={service.id} delay={0.12 + idx * 0.05}>
+                <Link
+                  href={`/services#${service.id}`}
+                  className="group relative flex flex-col justify-end h-[360px] md:h-[410px] rounded-[16px] p-[24px] overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff672c]"
+                >
+                  <Image
+                    src={service.image}
+                    alt={service.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 650px"
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-b from-black/0 via-black/35 via-[55%] to-black/75 to-[92%]"
+                  />
+                  <div className="relative z-10 flex flex-col gap-[8px]">
+                    <h3 className="font-display font-medium text-[24px] leading-[1.1] tracking-[-0.24px] text-white">
+                      {service.title}
+                    </h3>
+                    <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#e8e8e8]">
+                      {service.description}
+                    </p>
+                  </div>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

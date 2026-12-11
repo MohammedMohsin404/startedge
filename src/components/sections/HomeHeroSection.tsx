@@ -1,0 +1,134 @@
+import Image from "next/image";
+import { HERO_DATA } from "@/data/home";
+import { ButtonLink } from "@/components/ui/Buttons";
+import { Reveal } from "@/components/ui/Reveal";
+
+export function HomeHeroSection() {
+  return (
+    <section className="bg-white w-full overflow-hidden">
+      <div className="container-page pt-[36px] md:pt-[48px] pb-[64px] md:pb-[80px]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-[40px] lg:gap-[48px] items-center">
+          <Reveal className="lg:col-span-6 flex flex-col gap-[36px] md:gap-[48px] relative">
+            <div className="flex flex-col gap-[24px]">
+              <div className="flex flex-wrap items-center gap-[12px]">
+                <div className="flex items-center -space-x-[12px]">
+                  {HERO_DATA.avatars.map((avatar, index) => (
+                    <div
+                      key={avatar}
+                      className="relative w-[36px] h-[36px] rounded-full border-2 border-white overflow-hidden shrink-0"
+                    >
+                      <Image
+                        src={avatar}
+                        alt={`Client portrait ${index + 1}`}
+                        fill
+                        sizes="36px"
+                        priority
+                        className="object-cover"
+                      />
+                    </div>
+                  ))}
+                  <div className="relative z-10 w-[36px] h-[36px] rounded-full bg-[#ff672c] border-2 border-white flex items-center justify-center shrink-0">
+                    <span className="text-[10px] font-semibold tracking-tight text-white tabular-nums">
+                      {HERO_DATA.badgeCount}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="flex flex-col gap-[2px]">
+                  <div className="flex items-center gap-[6px]">
+                    <div className="flex items-center gap-[2px]" aria-label="4.9 out of 5 stars">
+                      {HERO_DATA.ratingStars.map((star, idx) => (
+                        <Image
+                          key={star}
+                          src={star}
+                          alt=""
+                          width={12}
+                          height={12}
+                          unoptimized
+                          className={`w-[12px] h-[12px] ${idx === 4 ? "opacity-90" : ""}`}
+                        />
+                      ))}
+                    </div>
+                    <span className="text-[12px] font-semibold text-[#121212] tabular-nums">
+                      {HERO_DATA.ratingValue}
+                    </span>
+                  </div>
+                  <p className="text-[12px] font-medium text-[#45474d]">
+                    {HERO_DATA.ratingLabel}
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-[16px]">
+                <h1 className="font-display font-medium text-[clamp(2.375rem,4.5vw,4rem)] leading-[1.1] tracking-[-1.6px] text-[#121212]">
+                  {HERO_DATA.title}
+                </h1>
+                <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d] max-w-[537px]">
+                  {HERO_DATA.subtitle}
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-[16px] md:gap-[24px] pt-[8px]">
+                <ButtonLink href={HERO_DATA.primaryCta.href} variant="primary" size="lg">
+                  {HERO_DATA.primaryCta.label}
+                </ButtonLink>
+                <ButtonLink href={HERO_DATA.secondaryCta.href} variant="outline" size="lg">
+                  {HERO_DATA.secondaryCta.label}
+                </ButtonLink>
+              </div>
+            </div>
+
+            <div className="relative pt-[8px]">
+              <div className="flex items-center justify-between gap-[16px] md:gap-[24px] overflow-x-auto pb-1 opacity-80">
+                {HERO_DATA.clientLogos.map((logo) => (
+                  <div
+                    key={logo.id}
+                    className="inline-flex items-center gap-[6px] shrink-0 py-[6px]"
+                  >
+                    <Image
+                      src={logo.markSrc}
+                      alt=""
+                      width={20}
+                      height={24}
+                      unoptimized
+                      className="h-[22px] w-auto object-contain"
+                    />
+                    <Image
+                      src={logo.textSrc}
+                      alt={logo.name}
+                      width={84}
+                      height={22}
+                      unoptimized
+                      className="h-[20px] w-auto object-contain"
+                    />
+                  </div>
+                ))}
+              </div>
+              <div
+                aria-hidden="true"
+                className="hidden sm:block pointer-events-none absolute inset-y-0 left-0 w-[64px] bg-gradient-to-r from-white to-transparent"
+              />
+              <div
+                aria-hidden="true"
+                className="hidden sm:block pointer-events-none absolute inset-y-0 right-0 w-[88px] bg-gradient-to-l from-white to-transparent"
+              />
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.1} className="lg:col-span-6">
+            <div className="relative w-full aspect-[600/576] rounded-[24px] overflow-hidden bg-[#fafafa]">
+              <Image
+                src={HERO_DATA.heroImage}
+                alt="Startedge leadership and creative digital team"
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 600px"
+                className="object-cover"
+              />
+            </div>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+}

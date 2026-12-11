@@ -1,0 +1,94 @@
+import type { LegalSection } from "@/data/legal";
+import { SITE_CONFIG } from "@/data/site";
+
+interface LegalDocumentProps {
+  title: string;
+  lastUpdated: string;
+  sections: LegalSection[];
+}
+
+export function LegalDocument({
+  title,
+  lastUpdated,
+  sections,
+}: LegalDocumentProps) {
+  return (
+    <>
+      <section className="bg-[#fafafa] w-full">
+        <div className="container-band py-[64px] md:py-[80px] flex flex-col items-center text-center gap-[16px]">
+          <h1 className="font-display font-medium text-[clamp(2.25rem,4.5vw,3.5rem)] leading-[1.1] tracking-[-1.4px] text-[#121212]">
+            {title}
+          </h1>
+          <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d]">
+            Last Updated:{" "}
+            <span className="text-[#121212]">{lastUpdated}</span>
+          </p>
+        </div>
+      </section>
+
+      <section className="bg-white w-full">
+        <div className="container-band pt-[48px] pb-[72px] md:pb-[100px] flex flex-col items-center">
+          <div className="w-full max-w-[852px] flex flex-col gap-[32px]">
+            {sections.map((section) => (
+              <article key={section.title} className="flex flex-col gap-[20px]">
+                <h2 className="font-display font-medium text-[24px] leading-[1.1] tracking-[-0.24px] text-[#121212]">
+                  {section.title}
+                </h2>
+
+                <div className="flex flex-col gap-[12px] text-[16px] leading-[1.5] tracking-[-0.2px] text-[#45474d]">
+                  {section.paragraphs?.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+
+                  {section.list && (
+                    <ul className="flex flex-col gap-[8px] list-disc pl-[24px]">
+                      {section.list.map((item, idx) => (
+                        <li key={`${section.title}-${idx}`} className="py-[2px]">
+                          {item.label ? (
+                            <>
+                              <span className="text-[#121212] font-medium">
+                                {item.label}
+                              </span>{" "}
+                              {item.text}
+                            </>
+                          ) : (
+                            item.text
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  {section.closingParagraph && (
+                    <p>{section.closingParagraph}</p>
+                  )}
+
+                  {section.showContactBlock && (
+                    <div className="mt-[4px] bg-[#fafafa] border border-[#f2f2f2] rounded-[12px] p-[20px] flex flex-col gap-[6px] text-[#121212]">
+                      <p className="font-medium">{SITE_CONFIG.name}</p>
+                      <p className="text-[#45474d]">{SITE_CONFIG.contact.address}</p>
+                      <p className="text-[#45474d]">
+                        Email:{" "}
+                        <span className="text-[#5e626d] text-[14px]">
+                          [Pending owner confirmation — main inquiry email is{" "}
+                          {SITE_CONFIG.contact.email}]
+                        </span>
+                      </p>
+                      <p className="text-[#45474d]">
+                        Phone:{" "}
+                        <span className="text-[#5e626d] text-[14px]">
+                          [Pending owner confirmation — main phone is{" "}
+                          {SITE_CONFIG.contact.phone}]
+                        </span>
+                      </p>
+                    </div>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

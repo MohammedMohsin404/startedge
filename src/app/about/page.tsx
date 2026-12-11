@@ -1,0 +1,266 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import { StoryCardPair } from "@/components/sections/StorySection";
+import { ClientReviewsSection } from "@/components/sections/ClientReviewsSection";
+import { CTASection } from "@/components/sections/CTASection";
+import { ButtonLink } from "@/components/ui/Buttons";
+import { Reveal } from "@/components/ui/Reveal";
+import {
+  ABOUT_CAPABILITIES,
+  ABOUT_HERO,
+  ABOUT_MISSION_VISION,
+  ABOUT_STORY_HEADER,
+  ABOUT_TEAM,
+  ABOUT_VALUES,
+} from "@/data/about";
+
+export const metadata: Metadata = {
+  title: "About Us",
+  description:
+    "Start Edge is a digital agency helping businesses grow through thoughtful design, reliable technology, and result-driven digital marketing.",
+};
+
+export default function AboutPage() {
+  return (
+    <>
+      <section className="relative w-full overflow-hidden bg-[#171717] min-h-[540px] md:min-h-[640px] flex items-end">
+        <Image
+          src={ABOUT_HERO.image}
+          alt="Startedge leadership and engineering team"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/55 to-black/15"
+        />
+
+        <div className="relative z-10 container-page pt-[100px] pb-[64px] md:pb-[80px]">
+          <Reveal className="flex flex-col gap-[36px] md:gap-[48px] max-w-[877px]">
+            <div className="flex flex-col gap-[16px]">
+              <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff672c]">
+                {ABOUT_HERO.eyebrow}
+              </p>
+              <div className="flex flex-col gap-[20px]">
+                <h1 className="font-display font-medium text-[clamp(2.375rem,4.5vw,4rem)] leading-[1.1] tracking-[-1.6px] text-white">
+                  {ABOUT_HERO.heading}
+                </h1>
+                <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#e0e0e0] max-w-[628px]">
+                  {ABOUT_HERO.subtitle}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-[16px]">
+              <ButtonLink href={ABOUT_HERO.primaryCta.href} variant="primary" size="lg">
+                {ABOUT_HERO.primaryCta.label}
+              </ButtonLink>
+              <ButtonLink href={ABOUT_HERO.secondaryCta.href} variant="white-solid" size="lg">
+                {ABOUT_HERO.secondaryCta.label}
+              </ButtonLink>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="bg-white w-full">
+        <div className="container-page py-[72px] md:py-[80px] flex flex-col gap-[48px] md:gap-[80px]">
+          <Reveal className="flex flex-col gap-[16px]">
+            <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff672c]">
+              {ABOUT_STORY_HEADER.eyebrow}
+            </p>
+            <h2 className="font-display font-medium text-[clamp(2rem,4vw,3rem)] leading-[1.1] tracking-[-1.2px] text-[#121212] max-w-[560px]">
+              {ABOUT_STORY_HEADER.headingLine1}
+              <br />
+              {ABOUT_STORY_HEADER.headingLine2}
+            </h2>
+          </Reveal>
+
+          <StoryCardPair />
+        </div>
+      </section>
+
+      <section className="bg-[#fafafa] w-full">
+        <div className="container-page py-[72px] md:py-[80px] grid grid-cols-1 lg:grid-cols-2 gap-[40px] lg:gap-[48px]">
+          <Reveal className="flex flex-col gap-[24px]">
+            <p className="text-[16px] font-medium text-[#ff672c]">
+              {ABOUT_MISSION_VISION.mission.label}
+            </p>
+            <div className="relative h-[320px] sm:h-[420px] lg:h-[520px] w-full rounded-[16px] overflow-hidden">
+              <Image
+                src={ABOUT_MISSION_VISION.mission.image}
+                alt={ABOUT_MISSION_VISION.mission.label}
+                fill
+                sizes="(max-width: 1024px) 100vw, 640px"
+                className="object-cover"
+              />
+            </div>
+            <div className="flex flex-col gap-[12px]">
+              <h2 className="font-display font-medium text-[clamp(1.5rem,2.8vw,2rem)] leading-[1.15] tracking-[-0.4px] text-[#121212]">
+                {ABOUT_MISSION_VISION.mission.heading}
+              </h2>
+              <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d]">
+                {ABOUT_MISSION_VISION.mission.description}
+              </p>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.08} className="flex flex-col gap-[24px]">
+            <p className="text-[16px] font-medium text-[#ff672c]">
+              {ABOUT_MISSION_VISION.vision.label}
+            </p>
+            <div className="relative h-[320px] sm:h-[420px] lg:h-[520px] w-full rounded-[16px] overflow-hidden">
+              <Image
+                src={ABOUT_MISSION_VISION.vision.image}
+                alt={ABOUT_MISSION_VISION.vision.label}
+                fill
+                sizes="(max-width: 1024px) 100vw, 640px"
+                className="object-cover"
+              />
+            </div>
+            <div className="flex flex-col gap-[12px]">
+              <h2 className="font-display font-medium text-[clamp(1.5rem,2.8vw,2rem)] leading-[1.15] tracking-[-0.4px] text-[#121212]">
+                {ABOUT_MISSION_VISION.vision.heading}
+              </h2>
+              <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d]">
+                {ABOUT_MISSION_VISION.vision.description}
+              </p>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="bg-white w-full">
+        <div className="container-page py-[72px] md:py-[80px] flex flex-col gap-[48px] md:gap-[80px]">
+          <Reveal className="flex flex-col items-center text-center gap-[16px] max-w-[600px] mx-auto">
+            <p className="text-[16px] font-medium text-[#ff672c]">
+              {ABOUT_CAPABILITIES.eyebrow}
+            </p>
+            <div className="flex flex-col gap-[20px]">
+              <h2 className="font-display font-medium text-[clamp(2rem,4vw,3rem)] leading-[1.1] tracking-[-1.2px] text-[#121212]">
+                {ABOUT_CAPABILITIES.heading}
+              </h2>
+              <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d]">
+                {ABOUT_CAPABILITIES.subtitle}
+              </p>
+            </div>
+          </Reveal>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-[24px]">
+            {ABOUT_CAPABILITIES.items.map((item, idx) => (
+              <Reveal key={item.id} delay={idx * 0.05}>
+                <article className="bg-[#fafafa] border border-[#f2f2f2] rounded-[16px] p-[24px] flex flex-col gap-[24px] h-full">
+                  <div className="flex flex-col gap-[8px]">
+                    <h3 className="font-display font-medium text-[24px] leading-[1.1] tracking-[-0.24px] text-[#121212]">
+                      {item.title}
+                    </h3>
+                    <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d]">
+                      {item.description}
+                    </p>
+                  </div>
+                  <div className="relative h-[240px] sm:h-[280px] w-full rounded-[12px] overflow-hidden mt-auto">
+                    <Image
+                      src={item.image}
+                      alt={item.title}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 600px"
+                      className="object-cover"
+                    />
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-[#171717] w-full text-white">
+        <div className="container-page py-[72px] md:py-[80px] flex flex-col items-center gap-[48px] md:gap-[80px]">
+          <Reveal className="flex flex-col items-center text-center gap-[16px] max-w-[568px]">
+            <p className="text-[16px] font-medium text-[#ff672c]">
+              {ABOUT_VALUES.eyebrow}
+            </p>
+            <div className="flex flex-col gap-[20px]">
+              <h2 className="font-display font-medium text-[clamp(2rem,4vw,3rem)] leading-[1.1] tracking-[-1.2px] text-white">
+                {ABOUT_VALUES.heading}
+              </h2>
+              <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#e0e0e0]">
+                {ABOUT_VALUES.subtitle}
+              </p>
+            </div>
+          </Reveal>
+
+          <div className="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-[16px]">
+            {ABOUT_VALUES.items.map((item, idx) => (
+              <Reveal key={item.id} delay={idx * 0.05}>
+                <article className="bg-white border border-[#f2f2f2] rounded-[16px] p-[24px] min-h-[260px] flex flex-col justify-between gap-[32px]">
+                  <Image
+                    src={item.icon}
+                    alt=""
+                    width={48}
+                    height={48}
+                    unoptimized
+                    className="w-[48px] h-[48px]"
+                  />
+                  <div className="flex flex-col gap-[8px]">
+                    <h3 className="font-display font-medium text-[24px] leading-[1.1] tracking-[-0.24px] text-[#121212]">
+                      {item.label}
+                    </h3>
+                    <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d]">
+                      {item.description}
+                    </p>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-white w-full">
+        <div className="container-page py-[72px] md:py-[80px] flex flex-col gap-[48px] md:gap-[80px]">
+          <Reveal className="flex flex-col items-center text-center gap-[16px] max-w-[600px] mx-auto">
+            <p className="text-[16px] font-medium text-[#ff672c]">
+              {ABOUT_TEAM.eyebrow}
+            </p>
+            <h2 className="font-display font-medium text-[clamp(2rem,4vw,3rem)] leading-[1.1] tracking-[-1.2px] text-[#121212]">
+              {ABOUT_TEAM.heading}
+            </h2>
+          </Reveal>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[24px]">
+            {ABOUT_TEAM.roles.map((member, idx) => (
+              <Reveal key={member.id} delay={idx * 0.06}>
+                <article className="flex flex-col gap-[16px]">
+                  <div className="relative h-[380px] sm:h-[420px] lg:h-[460px] w-full rounded-[16px] overflow-hidden bg-[#fafafa]">
+                    <Image
+                      src={member.image}
+                      alt={`${member.role} — ${member.department}`}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 424px"
+                      className="object-cover"
+                    />
+                  </div>
+                  <div className="flex flex-col gap-[4px]">
+                    <h3 className="font-display font-medium text-[24px] leading-[1.1] tracking-[-0.24px] text-[#121212]">
+                      {member.role}
+                    </h3>
+                    <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d]">
+                      {member.department}
+                    </p>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <ClientReviewsSection />
+
+      <CTASection />
+    </>
+  );
+}
