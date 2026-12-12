@@ -11,22 +11,22 @@
 - Other services (e-commerce, SEO, digital marketing, UI/UX, maintenance) are quoted by scope
 
 ## Services
-- [Web Development](https://startedge-website.vercel.app/services/web-development)
-- [E-commerce Website Development](https://startedge-website.vercel.app/services/ecommerce-website-development)
-- [SEO Services](https://startedge-website.vercel.app/services/seo-services)
-- [Digital Marketing](https://startedge-website.vercel.app/services/digital-marketing)
-- [UI/UX Design](https://startedge-website.vercel.app/services/ui-ux-design)
-- [Website Maintenance](https://startedge-website.vercel.app/services/website-maintenance)
+- [Web Development](https://startedge-agency.vercel.app/services/web-development)
+- [E-commerce Website Development](https://startedge-agency.vercel.app/services/ecommerce-website-development)
+- [SEO Services](https://startedge-agency.vercel.app/services/seo-services)
+- [Digital Marketing](https://startedge-agency.vercel.app/services/digital-marketing)
+- [UI/UX Design](https://startedge-agency.vercel.app/services/ui-ux-design)
+- [Website Maintenance](https://startedge-agency.vercel.app/services/website-maintenance)
 
 ## Pricing and answers
-- [Pricing](https://startedge-website.vercel.app/pricing)
-- [FAQ](https://startedge-website.vercel.app/faq)
-- [Website design cost in Bangladesh](https://startedge-website.vercel.app/blog/website-design-cost-in-bangladesh)
-- [SEO services in Bangladesh](https://startedge-website.vercel.app/blog/seo-services-cost-in-bangladesh)
-- [Google Business Profile checklist](https://startedge-website.vercel.app/blog/google-business-profile-checklist-dhaka)
+- [Pricing](https://startedge-agency.vercel.app/pricing)
+- [FAQ](https://startedge-agency.vercel.app/faq)
+- [Website design cost in Bangladesh](https://startedge-agency.vercel.app/blog/website-design-cost-in-bangladesh)
+- [SEO services in Bangladesh](https://startedge-agency.vercel.app/blog/seo-services-cost-in-bangladesh)
+- [Google Business Profile checklist](https://startedge-agency.vercel.app/blog/google-business-profile-checklist-dhaka)
 
 ## Company
-- [About](https://startedge-website.vercel.app/about)
-- [Portfolio](https://startedge-website.vercel.app/portfolio)
-- [Contact](https://startedge-website.vercel.app/contact)
-- [Blog](https://startedge-website.vercel.app/blog)
+- [About](https://startedge-agency.vercel.app/about)
+- [Portfolio](https://startedge-agency.vercel.app/portfolio)
+- [Contact](https://startedge-agency.vercel.app/contact)
+- [Blog](https://startedge-agency.vercel.app/blog)

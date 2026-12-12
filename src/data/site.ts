@@ -14,12 +14,7 @@ export interface FooterColumn {
 }
 
 const RESOLVED_SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : process.env.VERCEL_URL
-      ? `https://${process.env.VERCEL_URL}`
-      : "https://startedge.com");
+  process.env.NEXT_PUBLIC_SITE_URL || "https://startedge-agency.vercel.app";
 
 export const SITE_CONFIG = {
   name: "Startedge",
