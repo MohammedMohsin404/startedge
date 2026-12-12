@@ -54,7 +54,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     backgroundImage: "/images/portfolio-kintsugi-bg.png",
     logoMark: "/icons/portfolio-kintsugi-mark.svg",
     logoText: "/icons/portfolio-kintsugi-text.svg",
-    href: "/services/ecommerce-website-development",
+    href: "/contact?project=kintsugi",
   },
   {
     slug: "ollio",
@@ -67,7 +67,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     backgroundImage: "/images/portfolio-ollio-bg.png",
     logoMark: "/icons/portfolio-ollio-mark.svg",
     logoText: "/icons/portfolio-ollio-text.svg",
-    href: "/services/ui-ux-design",
+    href: "/contact?project=ollio",
     featuredWide: true,
   },
   {
@@ -81,8 +81,9 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     backgroundImage: "/images/portfolio-kintsugi-bg.png",
     logoMark: "/icons/portfolio-coreos-mark.svg",
     logoText: "/icons/portfolio-coreos-text.svg",
-    href: "/services/web-development",
-  },  {
+    href: "/contact?project=coreos",
+  },
+  {
     slug: "convergence",
     client: "Convergence",
     title: "Organic Growth Strategy",
@@ -93,9 +94,8 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     backgroundImage: "/images/portfolio-convergence-bg.png",
     logoMark: "/icons/portfolio-convergence-mark.svg",
     logoText: "/icons/portfolio-convergence-text.svg",
-    href: "/services/seo-services",
+    href: "/contact?project=convergence",
   },
-
 ];
 
 export const CONTRASTAI_CASE_STUDY = {

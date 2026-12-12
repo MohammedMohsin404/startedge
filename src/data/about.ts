@@ -131,31 +131,55 @@ export const ABOUT_VALUES = {
 export const ABOUT_TEAM = {
   eyebrow: "The People Behind Startedge",
   heading: "A Team Driven by Ideas, Creativity & Results",
-  /**
-   * Only the 3 verified roles from Figma are rendered so we do not fabricate
-   * duplicate team cards or placeholder staff names.
-   */
+  // Figma-literal: 8 cards repeating the 3 portraits/roles, no personal names.
   roles: [
     {
-      id: "founder",
+      id: "founder-1",
       role: "Founder",
       department: "Leadership & Strategy",
       image: "/images/team-founder.png",
-      variant: "large",
     },
     {
-      id: "co-founder",
+      id: "co-founder-1",
       role: "Co-Founder",
       department: "Business & Operations",
       image: "/images/team-cofounder.png",
-      variant: "large",
     },
     {
-      id: "lead-developer",
+      id: "founder-2",
+      role: "Founder",
+      department: "Leadership & Strategy",
+      image: "/images/team-founder.png",
+    },
+    {
+      id: "co-founder-2",
+      role: "Co-Founder",
+      department: "Business & Operations",
+      image: "/images/team-cofounder.png",
+    },
+    {
+      id: "lead-developer-1",
       role: "Lead Developer",
       department: "Technology & Development",
       image: "/images/team-lead-dev.png",
-      variant: "standard",
+    },
+    {
+      id: "founder-3",
+      role: "Founder",
+      department: "Leadership & Strategy",
+      image: "/images/team-founder.png",
+    },
+    {
+      id: "co-founder-3",
+      role: "Co-Founder",
+      department: "Business & Operations",
+      image: "/images/team-cofounder.png",
+    },
+    {
+      id: "lead-developer-2",
+      role: "Lead Developer",
+      department: "Technology & Development",
+      image: "/images/team-lead-dev.png",
     },
   ] satisfies TeamRoleCard[],
 };

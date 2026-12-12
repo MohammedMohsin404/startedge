@@ -8,6 +8,7 @@ export function PortfolioGrid() {
         <div
           key={project.slug}
           className={
+            PORTFOLIO_PROJECTS.length % 2 === 1 &&
             idx === PORTFOLIO_PROJECTS.length - 1
               ? "md:col-span-2 md:max-w-[959px] md:mx-auto w-full"
               : ""

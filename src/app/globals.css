@@ -3,7 +3,7 @@
 :root {
   --background: #ffffff;
   --foreground: #121212;
-  --color-brand: #ff6a00;
+  --color-brand: #ff672c;
   --color-brand-hover: #f2581d;
   --color-brand-border: #fb5f22;
   --color-bg-white: #ffffff;
@@ -92,7 +92,7 @@ body {
   top: -100%;
   left: 16px;
   z-index: 100;
-  background: #ff6a00;
+  background: #ff672c;
   color: #ffffff;
   padding: 10px 16px;
   border-radius: 8px;

@@ -19,7 +19,7 @@ export function HomeBloodPreviewSection() {
             <div className="flex flex-col gap-[16px]">
               <Link
                 href="/blood-community"
-                className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff6a00] w-fit hover:underline"
+                className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff672c] w-fit hover:underline"
               >
                 {HOME_BLOOD_PREVIEW.eyebrow}
               </Link>

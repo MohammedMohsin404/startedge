@@ -1,20 +1,16 @@
 import type { Metadata } from "next";
-import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
-import { pageMetadata } from "@/lib/seo";
 import { Suspense } from "react";
 import { ContactForm } from "@/components/contact/ContactForm";
-import { CTASection } from "@/components/sections/CTASection";
 import { FAQAccordion } from "@/components/sections/FAQAccordion";
 import { Reveal } from "@/components/ui/Reveal";
 import { AGENCY_FAQS } from "@/data/faq";
 import { SITE_CONFIG } from "@/data/site";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Contact Startedge in Jatrabari, Dhaka",
+export const metadata: Metadata = {
+  title: "Contact",
   description:
-    "Contact Startedge in Jatrabari, Dhaka, Bangladesh for web development from ৳15,000, e-commerce, SEO, digital marketing, UI/UX design, and maintenance.",
-  path: "/contact",
-});
+    "Contact Startedge in Dhaka for web development, digital marketing, UI/UX design, SEO optimization, and website maintenance inquiries.",
+};
 
 function ContactFormFallback() {
   return (
@@ -25,7 +21,6 @@ function ContactFormFallback() {
 export default function ContactPage() {
   return (
     <>
-      <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: "Contact", path: "/contact" }]} />
       <section className="bg-white w-full">
         <div className="container-page pt-[48px] md:pt-[64px] pb-[72px] md:pb-[96px]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-[48px] lg:gap-[60px] items-start">
@@ -44,7 +39,7 @@ export default function ContactPage() {
                   <p className="text-[14px] font-medium text-[#5e626d]">Email</p>
                   <a
                     href={`mailto:${SITE_CONFIG.contact.email}`}
-                    className="font-display font-medium text-[20px] leading-[1.2] tracking-[-0.04px] text-[#121212] hover:text-[#ff6a00] transition-colors w-fit"
+                    className="font-display font-medium text-[20px] leading-[1.2] tracking-[-0.04px] text-[#121212] hover:text-[#ff672c] transition-colors w-fit"
                   >
                     {SITE_CONFIG.contact.email}
                   </a>
@@ -54,7 +49,7 @@ export default function ContactPage() {
                   <p className="text-[14px] font-medium text-[#5e626d]">Phone</p>
                   <a
                     href={SITE_CONFIG.contact.phoneHref}
-                    className="font-display font-medium text-[20px] leading-[1.2] tracking-[-0.04px] text-[#121212] hover:text-[#ff6a00] transition-colors w-fit tabular-nums"
+                    className="font-display font-medium text-[20px] leading-[1.2] tracking-[-0.04px] text-[#121212] hover:text-[#ff672c] transition-colors w-fit tabular-nums"
                   >
                     {SITE_CONFIG.contact.phone}
                   </a>
@@ -79,7 +74,6 @@ export default function ContactPage() {
       </section>
 
       <FAQAccordion items={AGENCY_FAQS} />
-      <CTASection heading="Ready to Build Something Great Together?" />
     </>
   );
 }

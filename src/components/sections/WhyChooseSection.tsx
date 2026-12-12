@@ -7,7 +7,7 @@ export function WhyChooseSection() {
     <section className="bg-[#171717] w-full text-white">
       <div className="container-page py-[72px] md:py-[80px] flex flex-col items-center gap-[48px] md:gap-[80px]">
         <Reveal className="flex flex-col items-center text-center gap-[16px] max-w-[568px]">
-          <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff6a00]">
+          <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff672c]">
             {WHY_CHOOSE_DATA.eyebrow}
           </p>
           <div className="flex flex-col items-center gap-[20px]">

@@ -5,7 +5,7 @@ export interface NavItem {
 
 export interface FooterLink {
   label: string;
-  href: string;
+  href?: string;
 }
 
 export interface FooterColumn {
@@ -14,7 +14,12 @@ export interface FooterColumn {
 }
 
 const RESOLVED_SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://startedge-agency.vercel.app";
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL}`
+      : "https://startedge.com");
 
 export const SITE_CONFIG = {
   name: "Startedge",
@@ -44,41 +49,36 @@ export const NAV_ITEMS: NavItem[] = [
   { label: "Services", href: "/services" },
   { label: "Portfolio", href: "/portfolio" },
   { label: "About Us", href: "/about" },
-  { label: "Pricing", href: "/pricing" },
+  { label: "Pricing", href: "/#pricing" },
   { label: "Blood Community", href: "/blood-community" },
   { label: "Contact", href: "/contact" },
 ];
 
 export const FOOTER_COLUMNS: FooterColumn[] = [
   {
-    heading: "Company",
+    heading: "Column Two \u2192 Product / Company",
     links: [
       { label: "Home", href: "/" },
       { label: "Services", href: "/services" },
       { label: "Portfolio", href: "/portfolio" },
-      { label: "Pricing", href: "/pricing" },
+      { label: "Pricing", href: "/#pricing" },
       { label: "About Us", href: "/about" },
       { label: "Blood Community", href: "/blood-community" },
       { label: "Contact", href: "/contact" },
     ],
   },
   {
-    heading: "Services",
+    heading: "Column Two \u2192 Product / Company",
     links: [
-      { label: "Web Development", href: "/services/web-development" },
-      { label: "E-commerce Websites", href: "/services/ecommerce-website-development" },
-      { label: "SEO Services", href: "/services/seo-services" },
-      { label: "Digital Marketing", href: "/services/digital-marketing" },
-      { label: "UI/UX Design", href: "/services/ui-ux-design" },
-      { label: "Website Maintenance", href: "/services/website-maintenance" },
+      { label: "Instagram" },
+      { label: "Facebook" },
+      { label: "X" },
+      { label: "LinkedIn" },
     ],
   },
   {
-    heading: "Resources",
+    heading: "Column Two \u2192 Product / Company",
     links: [
-      { label: "Blog", href: "/blog" },
-      { label: "FAQ", href: "/faq" },
-      { label: "Pricing", href: "/pricing" },
       { label: "Privacy Policy", href: "/privacy-policy" },
       { label: "Terms & Conditions", href: "/terms-and-conditions" },
     ],

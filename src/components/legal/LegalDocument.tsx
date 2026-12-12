@@ -1,5 +1,4 @@
 import type { LegalSection } from "@/data/legal";
-import { SITE_CONFIG } from "@/data/site";
 
 interface LegalDocumentProps {
   title: string;
@@ -64,21 +63,9 @@ export function LegalDocument({
                   )}
 
                   {section.showContactBlock && (
-                    <div className="mt-[4px] bg-[#fafafa] border border-[#f2f2f2] rounded-[12px] p-[20px] flex flex-col gap-[6px] text-[#121212]">
-                      <p className="font-medium">{SITE_CONFIG.name}</p>
-                      <p className="text-[#45474d]">{SITE_CONFIG.contact.address}</p>
-                      <p className="text-[#45474d]">
-                        Email:{" "}
-<a href={`mailto:${SITE_CONFIG.contact.email}`} className="hover:text-[#ff6a00]">
-                          {SITE_CONFIG.contact.email}
-                        </a>
-                      </p>
-                      <p className="text-[#45474d]">
-                        Phone:{" "}
-<a href={SITE_CONFIG.contact.phoneHref} className="hover:text-[#ff6a00]">
-                          {SITE_CONFIG.contact.phone}
-                        </a>
-                      </p>
+                    <div className="flex flex-col gap-[6px]">
+                      <p>Email:</p>
+                      <p>Phone:</p>
                     </div>
                   )}
                 </div>

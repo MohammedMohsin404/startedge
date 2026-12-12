@@ -10,7 +10,7 @@ export function SiteFooter() {
           <div className="flex flex-col gap-[24px] max-w-[336px]">
             <Link
               href="/"
-              className="inline-flex items-center gap-[8px] w-fit focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6a00] rounded-md"
+              className="inline-flex items-center gap-[8px] w-fit focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff672c] rounded-md"
               aria-label="Startedge home"
             >
               <Image
@@ -30,21 +30,12 @@ export function SiteFooter() {
             <p className="text-[16px] leading-[1.5] tracking-[-0.2px] text-[#aeaeae]">
               {SITE_CONFIG.footerDescription}
             </p>
-            <address className="not-italic flex flex-col gap-[6px] text-[15px] leading-[1.55] text-[#aeaeae]">
-              <span>{SITE_CONFIG.contact.address}</span>
-              <a href={SITE_CONFIG.contact.phoneHref} className="hover:text-white transition-colors w-fit">
-                {SITE_CONFIG.contact.phone}
-              </a>
-              <a href={`mailto:${SITE_CONFIG.contact.email}`} className="hover:text-white transition-colors w-fit">
-                {SITE_CONFIG.contact.email}
-              </a>
-            </address>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 gap-[32px] md:gap-[60px]">
-            {FOOTER_COLUMNS.map((column) => (
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-[32px] md:gap-[60px]">
+            {FOOTER_COLUMNS.map((column, columnIdx) => (
               <div
-                key={column.heading}
+                key={`${column.heading}-${columnIdx}`}
                 className="flex flex-col gap-[16px] sm:min-w-[130px] lg:w-[150px]"
               >
                 <h3 className="font-display font-medium text-[18px] leading-[28px] tracking-[-0.2px] text-white">
@@ -53,23 +44,24 @@ export function SiteFooter() {
                 <ul className="flex flex-col gap-[12px]">
                   {column.links.map((link) => (
                     <li key={link.label}>
-                      <Link
-                        href={link.href}
-                        className="text-[16px] leading-[1.5] tracking-[-0.2px] text-[#aeaeae] hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6a00] rounded"
-                      >
-                        {link.label}
-                      </Link>
+                      {link.href ? (
+                        <Link
+                          href={link.href}
+                          className="text-[16px] leading-[1.5] tracking-[-0.2px] text-[#aeaeae] hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff672c] rounded"
+                        >
+                          {link.label}
+                        </Link>
+                      ) : (
+                        <span className="text-[16px] leading-[1.5] tracking-[-0.2px] text-[#aeaeae]">
+                          {link.label}
+                        </span>
+                      )}
                     </li>
                   ))}
                 </ul>
               </div>
             ))}
           </div>
-        </div>
-
-        <div className="flex flex-col sm:flex-row justify-between gap-[8px] border-t border-white/10 pt-[20px] text-[14px] text-[#aeaeae]">
-          <p>© 2026 {SITE_CONFIG.name}. All rights reserved.</p>
-          <p>Digital agency in Jatrabari, Dhaka, Bangladesh</p>
         </div>
 
         <div

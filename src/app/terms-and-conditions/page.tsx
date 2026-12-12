@@ -1,14 +1,12 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/seo";
 import { LegalDocument } from "@/components/legal/LegalDocument";
 import { TERMS_AND_CONDITIONS_DATA } from "@/data/legal";
 
-export const metadata: Metadata = pageMetadata({
+export const metadata: Metadata = {
   title: "Terms & Conditions",
   description:
-    "Terms and conditions governing website usage, project agreements, intellectual property, and services provided by Startedge.",
-  path: "/terms-and-conditions",
-});
+    "Terms and conditions governing website usage, project agreements, intellectual property, and services provided by Start Edge.",
+};
 
 export default function TermsAndConditionsPage() {
   return (

@@ -13,7 +13,7 @@ export function HomeServicesSection() {
       <div className="container-page py-[72px] md:py-[80px] flex flex-col gap-[48px] md:gap-[80px]">
         <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-[24px]">
           <div className="flex flex-col gap-[16px]">
-            <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff6a00]">
+            <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff672c]">
               Our Services
             </p>
             <div className="flex flex-col gap-[20px]">
@@ -36,12 +36,12 @@ export function HomeServicesSection() {
             {rowOne.map((service, idx) => (
               <Reveal key={service.id} delay={idx * 0.05}>
                 <Link
-                  href={`/services/${service.id === "seo-optimization" ? "seo-services" : service.id}`}
-                  className="group relative flex flex-col justify-end h-[360px] md:h-[410px] rounded-[16px] p-[24px] overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6a00]"
+                  href={`/services#${service.id}`}
+                  className="group relative flex flex-col justify-end h-[360px] md:h-[410px] rounded-[16px] p-[24px] overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff672c]"
                 >
                   <Image
                     src={service.image}
-                    alt={`${service.title} services by Startedge in Dhaka, Bangladesh`}
+                    alt={service.title}
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 430px"
                     className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
@@ -67,12 +67,12 @@ export function HomeServicesSection() {
             {rowTwo.map((service, idx) => (
               <Reveal key={service.id} delay={0.12 + idx * 0.05}>
                 <Link
-                  href={`/services/${service.id === "seo-optimization" ? "seo-services" : service.id}`}
-                  className="group relative flex flex-col justify-end h-[360px] md:h-[410px] rounded-[16px] p-[24px] overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6a00]"
+                  href={`/services#${service.id}`}
+                  className="group relative flex flex-col justify-end h-[360px] md:h-[410px] rounded-[16px] p-[24px] overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff672c]"
                 >
                   <Image
                     src={service.image}
-                    alt={`${service.title} services by Startedge in Dhaka, Bangladesh`}
+                    alt={service.title}
                     fill
                     sizes="(max-width: 768px) 100vw, 650px"
                     className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"

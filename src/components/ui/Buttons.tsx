@@ -6,11 +6,11 @@ type ButtonSize = "sm" | "md" | "lg";
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    "bg-[#ff6a00] border border-[#fb5f22] text-white hover:bg-[#f2581d] hover:border-[#f2581d] focus-visible:ring-[#ff6a00]",
+    "bg-[#ff672c] border border-[#fb5f22] text-white hover:bg-[#f2581d] hover:border-[#f2581d] focus-visible:ring-[#ff672c]",
   outline:
-    "bg-white border border-[#fb5f22] text-[#ff6a00] hover:bg-[#fff5f0] focus-visible:ring-[#ff6a00]",
+    "bg-white border border-[#fb5f22] text-[#ff672c] hover:bg-[#fff5f0] focus-visible:ring-[#ff672c]",
   "white-solid":
-    "bg-white border border-white text-[#ff6a00] hover:bg-[#fff5f0] focus-visible:ring-white",
+    "bg-white border border-white text-[#ff672c] hover:bg-[#fff5f0] focus-visible:ring-white",
   "white-outline":
     "bg-transparent border border-white text-white hover:bg-white/10 focus-visible:ring-white",
 };

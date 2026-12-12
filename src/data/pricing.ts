@@ -19,7 +19,8 @@ export const PRICING_SECTION = {
     { id: "development" as const, label: "Development" },
     { id: "marketing" as const, label: "Marketing" },
   ],
-  confirmedProfessionalPrice: "৳35,000",
+  // Figma-literal: Professional price slot (node 41:636) shows ৳15,000 while
+  // its CTA button (node 41:662) shows ৳35,000. Reproduced as designed.
   developmentPlans: [
     {
       id: "basic",
@@ -42,7 +43,7 @@ export const PRICING_SECTION = {
       slug: "professional",
       name: "Professional",
       description: "Designed for growing businesses.",
-      priceDisplay: "৳35,000",
+      priceDisplay: "৳15,000",
       ctaLabel: "Get started — ৳35,000",
       variant: "light",
       features: [
@@ -54,11 +55,4 @@ export const PRICING_SECTION = {
       ],
     },
   ] satisfies PricingPlan[],
-  marketingQuote: {
-    heading: "Marketing Built Around Your Goals",
-    description:
-      "Every business grows differently, so marketing is quoted around your goals, channels, and content needs. Tell us where you want to grow and we will send a tailored proposal with clear deliverables and pricing.",
-    ctaLabel: "Request Marketing Quote",
-    ctaHref: "/contact?plan=marketing-custom",
-  },
 } as const;

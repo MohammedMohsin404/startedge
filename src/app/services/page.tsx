@@ -1,24 +1,18 @@
 import type { Metadata } from "next";
-import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
-import { faqJsonLd, pageMetadata } from "@/lib/seo";
-import { JsonLd } from "@/components/seo/JsonLd";
 import Image from "next/image";
 import { WhyChooseSection } from "@/components/sections/WhyChooseSection";
 import { ClientReviewsSection } from "@/components/sections/ClientReviewsSection";
 import { FAQAccordion } from "@/components/sections/FAQAccordion";
-import { CTASection } from "@/components/sections/CTASection";
 import { ButtonLink } from "@/components/ui/Buttons";
 import { Reveal } from "@/components/ui/Reveal";
 import { AGENCY_FAQS } from "@/data/faq";
 import { SERVICES_PAGE_LIST } from "@/data/services";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Digital Agency Services in Dhaka, Bangladesh",
+export const metadata: Metadata = {
+  title: "Services",
   description:
-    "Explore Startedge services in Dhaka: web development from ৳15,000, e-commerce websites, SEO, digital marketing, UI/UX design, and website maintenance.",
-  path: "/services",
-  image: "/images/services-hero-analytics.png",
-});
+    "Explore Startedge services: Web Development, Digital Marketing, Website Maintenance, SEO Optimization, and UI/UX Design.",
+};
 
 const HERO_MOSAIC_COL_1 = [
   "/images/service-webdev.png",
@@ -35,14 +29,12 @@ const HERO_MOSAIC_COL_2 = [
 export default function ServicesPage() {
   return (
     <>
-      <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: "Services", path: "/services" }]} />
-      <JsonLd data={faqJsonLd(AGENCY_FAQS)} />
       <section className="bg-white w-full overflow-hidden">
         <div className="container-page pt-[36px] md:pt-[48px] pb-[64px] md:pb-[80px]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-[40px] lg:gap-[48px] items-center">
             <Reveal className="lg:col-span-6 flex flex-col gap-[32px]">
               <div className="flex flex-col gap-[16px]">
-                <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff6a00]">
+                <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff672c]">
                   Services
                 </p>
                 <div className="flex flex-col gap-[20px]">
@@ -75,7 +67,7 @@ export default function ServicesPage() {
                     >
                       <Image
                         src={imgSrc}
-                        alt={["Web development project by Startedge in Dhaka","UI UX design work by Startedge","Digital marketing campaign by Startedge"][idx]}
+                        alt={`Startedge service showcase ${idx + 1}`}
                         fill
                         priority={idx === 0}
                         sizes="(max-width: 1024px) 45vw, 260px"
@@ -93,7 +85,7 @@ export default function ServicesPage() {
                     >
                       <Image
                         src={imgSrc}
-                        alt={["Digital marketing analytics dashboard","SEO optimization work by Startedge","Website maintenance and support by Startedge"][idx]}
+                        alt={`Startedge digital analytics and design ${idx + 1}`}
                         fill
                         sizes="(max-width: 1024px) 45vw, 260px"
                         className="object-cover"
@@ -138,7 +130,7 @@ export default function ServicesPage() {
                 </p>
                 <div className="pt-[4px]">
                   <ButtonLink href={service.href} variant="outline" size="sm">
-                    Learn more
+                    Get free consultation
                   </ButtonLink>
                 </div>
               </div>
@@ -150,7 +142,7 @@ export default function ServicesPage() {
               >
                 <Image
                   src={service.image}
-                  alt={`${service.title} services by Startedge in Dhaka, Bangladesh`}
+                  alt={service.title}
                   fill
                   sizes="(max-width: 1024px) 100vw, 600px"
                   className="object-cover"
@@ -161,47 +153,12 @@ export default function ServicesPage() {
         </div>
       </section>
 
-
-      <section className="bg-[#171717] w-full text-white">
-        <div className="container-page py-[72px] md:py-[80px] flex flex-col items-center gap-[48px] md:gap-[64px]">
-          <Reveal className="flex flex-col items-center text-center gap-[16px] max-w-[640px]">
-            <p className="text-[16px] font-medium text-[#ff6a00]">Our Process</p>
-            <h2 className="font-display font-medium text-[clamp(2rem,4vw,3rem)] leading-[1.1] tracking-[-1.2px]">
-              From Idea to Launch
-            </h2>
-            <p className="text-[16px] font-medium leading-[1.5] text-[#e0e0e0]">
-              A clear process from first conversation to ongoing support, so you always
-              know what happens next.
-            </p>
-          </Reveal>
-          <ol className="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[16px]">
-            {[
-              ["Discovery", "We learn about your business, customers, and goals."],
-              ["Strategy & Planning", "Scope, pages, features, timeline, and price confirmed in writing."],
-              ["Design", "You review designs and layouts before development begins."],
-              ["Development", "We build fast, responsive, search-ready pages and features."],
-              ["Testing & Launch", "You test the preview, we fix feedback, then launch."],
-              ["Ongoing Support", "Maintenance, marketing, and improvements after launch."],
-            ].map(([title, text], index) => (
-              <li key={title} className="bg-[#1a1a1a] border border-white/10 rounded-[16px] p-[24px] flex flex-col gap-[10px]">
-                <span className="font-display font-medium text-[28px] text-[#ff6a00]">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <h3 className="font-display font-medium text-[22px] leading-[1.15]">{title}</h3>
-                <p className="text-[15px] leading-[1.55] text-[#e0e0e0]">{text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
       <WhyChooseSection />
 
       <ClientReviewsSection />
 
       <FAQAccordion items={AGENCY_FAQS} />
 
-      <CTASection />
     </>
   );
 }

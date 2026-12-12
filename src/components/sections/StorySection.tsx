@@ -2,7 +2,7 @@ import Image from "next/image";
 import { STORY_SHARED_DATA } from "@/data/home";
 import { Reveal } from "@/components/ui/Reveal";
 
-export function StoryCardPair({ showStats = true }: { showStats?: boolean } = {}) {
+export function StoryCardPair({ showStats = true }: { showStats?: boolean }) {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-[24px] w-full items-stretch">
       <Reveal className="relative min-h-[320px] sm:min-h-[400px] lg:min-h-[465px] rounded-[24px] overflow-hidden">
