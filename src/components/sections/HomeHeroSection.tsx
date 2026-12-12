@@ -27,7 +27,7 @@ export function HomeHeroSection() {
                       />
                     </div>
                   ))}
-                  <div className="relative z-10 w-[36px] h-[36px] rounded-full bg-[#ff672c] border-2 border-white flex items-center justify-center shrink-0">
+                  <div className="relative z-10 w-[36px] h-[36px] rounded-full bg-[#ff6a00] border-2 border-white flex items-center justify-center shrink-0">
                     <span className="text-[10px] font-semibold tracking-tight text-white tabular-nums">
                       {HERO_DATA.badgeCount}
                     </span>

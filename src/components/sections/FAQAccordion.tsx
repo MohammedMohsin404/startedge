@@ -19,7 +19,7 @@ function renderFormattedAnswer(answer: string, emphasisPhrase?: string) {
   return (
     <>
       {parts[0]}
-      <span className="text-[#ff672c]">{emphasisPhrase}</span>
+      <span className="text-[#ff6a00]">{emphasisPhrase}</span>
       {parts.slice(1).join(emphasisPhrase)}
     </>
   );
@@ -37,7 +37,7 @@ export function FAQAccordion({
       <div className="container-band py-[72px] md:py-[100px]">
         <div className="flex flex-col lg:flex-row items-start gap-[36px] lg:gap-[40px] xl:gap-[60px]">
           <div className="flex flex-col gap-[16px] lg:w-[320px] xl:flex-1 xl:max-w-[420px] shrink-0">
-            <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff672c]">
+            <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff6a00]">
               {eyebrow}
             </p>
             <h2 className="font-display font-medium text-[#121212] text-[clamp(2rem,4vw,3rem)] leading-[1.1] tracking-[-1.2px] max-w-[345px]">
@@ -66,7 +66,7 @@ export function FAQAccordion({
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => setOpenIndex(isOpen ? null : idx)}
-                    className="w-full flex items-start justify-between gap-[24px] p-[20px] md:p-[24px] text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff672c] rounded-[16px]"
+                    className="w-full flex items-start justify-between gap-[24px] p-[20px] md:p-[24px] text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6a00] rounded-[16px]"
                   >
                     <span className="font-display font-medium text-[20px] leading-[1.2] tracking-[-0.2px] text-[#121212]">
                       {item.question}

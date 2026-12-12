@@ -1,0 +1,32 @@
+# Startedge
+
+> Startedge is a digital agency in Jatrabari, Dhaka, Bangladesh offering web development, e-commerce websites, UI/UX design, SEO, digital marketing, and website maintenance for businesses across Bangladesh.
+
+## Key facts
+- Location: Kalom Mansion, Jatrabari, Dhaka, Bangladesh
+- Phone: +880 164 444 4889
+- Email: Startedge@gmail.com
+- Website packages: Basic ৳15,000 (up to 5 pages), Professional ৳35,000 (up to 10 pages with CMS)
+- Timeline: most websites completed within 7-14 business days
+- Other services (e-commerce, SEO, digital marketing, UI/UX, maintenance) are quoted by scope
+
+## Services
+- [Web Development](https://startedge-website.vercel.app/services/web-development)
+- [E-commerce Website Development](https://startedge-website.vercel.app/services/ecommerce-website-development)
+- [SEO Services](https://startedge-website.vercel.app/services/seo-services)
+- [Digital Marketing](https://startedge-website.vercel.app/services/digital-marketing)
+- [UI/UX Design](https://startedge-website.vercel.app/services/ui-ux-design)
+- [Website Maintenance](https://startedge-website.vercel.app/services/website-maintenance)
+
+## Pricing and answers
+- [Pricing](https://startedge-website.vercel.app/pricing)
+- [FAQ](https://startedge-website.vercel.app/faq)
+- [Website design cost in Bangladesh](https://startedge-website.vercel.app/blog/website-design-cost-in-bangladesh)
+- [SEO services in Bangladesh](https://startedge-website.vercel.app/blog/seo-services-cost-in-bangladesh)
+- [Google Business Profile checklist](https://startedge-website.vercel.app/blog/google-business-profile-checklist-dhaka)
+
+## Company
+- [About](https://startedge-website.vercel.app/about)
+- [Portfolio](https://startedge-website.vercel.app/portfolio)
+- [Contact](https://startedge-website.vercel.app/contact)
+- [Blog](https://startedge-website.vercel.app/blog)

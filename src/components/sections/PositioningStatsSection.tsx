@@ -23,7 +23,7 @@ export function PositioningStatsSection({
       <div className="container-page py-[64px] md:py-[80px] flex flex-col items-center gap-[48px] md:gap-[80px] text-center">
         <Reveal className={statementMaxWidthClass}>
           <p className="font-display font-medium text-[clamp(1.75rem,3.2vw,2.5rem)] leading-[1.15] tracking-[-1px] text-[#5e626d]">
-            <span className="text-[#ff672c]">{leadPhrase}</span>{" "}
+            <span className="text-[#ff6a00]">{leadPhrase}</span>{" "}
             <span>{restPhrase}</span>
           </p>
         </Reveal>

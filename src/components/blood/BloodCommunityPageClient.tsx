@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { BLOOD_COMMUNITY_DATA } from "@/data/blood-community";
 import { BLOOD_FAQS } from "@/data/faq";
+import { CTASection } from "@/components/sections/CTASection";
 import { FAQAccordion } from "@/components/sections/FAQAccordion";
 import { PositioningStatsSection } from "@/components/sections/PositioningStatsSection";
 import { ActionButton } from "@/components/ui/Buttons";
@@ -25,12 +26,13 @@ export function BloodCommunityPageClient() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-[40px] lg:gap-[48px] items-center">
             <Reveal className="lg:col-span-6 flex flex-col gap-[36px]">
               <div className="flex flex-col gap-[16px]">
-                <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff672c]">
+                <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff6a00]">
                   {BLOOD_COMMUNITY_DATA.hero.eyebrow}
                 </p>
                 <div className="flex flex-col gap-[20px]">
                   <h1 className="font-display font-medium text-[clamp(2.375rem,4.5vw,4rem)] leading-[1.1] tracking-[-1.6px] text-[#121212]">
-                    {BLOOD_COMMUNITY_DATA.hero.heading}
+                    <span className="text-[#ff6a00]">Connecting People</span>{" "}
+                    <span className="text-[#5e626d]">When Every Minute Matters</span>
                   </h1>
                   <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d] max-w-[537px]">
                     {BLOOD_COMMUNITY_DATA.hero.subtitle}
@@ -77,7 +79,7 @@ export function BloodCommunityPageClient() {
       <section className="bg-white w-full">
         <div className="container-page py-[72px] md:py-[80px] flex flex-col gap-[48px] md:gap-[80px]">
           <Reveal className="flex flex-col items-center text-center gap-[16px] max-w-[623px] mx-auto">
-            <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff672c]">
+            <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff6a00]">
               {BLOOD_COMMUNITY_DATA.howWeHelp.eyebrow}
             </p>
             <div className="flex flex-col gap-[20px]">
@@ -146,7 +148,7 @@ export function BloodCommunityPageClient() {
       <section className="bg-[#171717] w-full text-white">
         <div className="container-page py-[72px] md:py-[80px] flex flex-col items-center gap-[48px] md:gap-[80px]">
           <Reveal className="flex flex-col items-center text-center gap-[16px] max-w-[664px]">
-            <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff672c]">
+            <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff6a00]">
               {BLOOD_COMMUNITY_DATA.process.eyebrow}
             </p>
             <div className="flex flex-col gap-[20px]">
@@ -189,7 +191,7 @@ export function BloodCommunityPageClient() {
       <section className="bg-[#fafafa] w-full border-b border-[#f2f2f2]">
         <div className="container-band py-[72px] md:py-[100px] grid grid-cols-1 lg:grid-cols-12 gap-[40px] lg:gap-[60px] items-start">
           <Reveal className="lg:col-span-5 flex flex-col gap-[16px]">
-            <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff672c]">
+            <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff6a00]">
               {BLOOD_COMMUNITY_DATA.guidelines.eyebrow}
             </p>
             <div className="flex flex-col gap-[20px]">
@@ -245,6 +247,8 @@ export function BloodCommunityPageClient() {
       />
 
       <FAQAccordion items={BLOOD_FAQS} />
+
+      <CTASection heading="One Registration Could Help Save a Life" />
 
       <BloodModals openModal={openModal} onClose={() => setOpenModal(null)} />
     </>

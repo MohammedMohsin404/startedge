@@ -9,11 +9,6 @@ export interface PricingPlan {
   ctaLabel: string;
   features: string[];
   variant: "dark" | "light";
-  /**
-   * Owner confirmation note for the Figma discrepancy on the Professional tier
-   * where node 41:636 displays ৳15,000 and button 41:662 displays ৳35,000.
-   */
-  priceDiscrepancyNote?: string;
 }
 
 export const PRICING_SECTION = {
@@ -24,11 +19,6 @@ export const PRICING_SECTION = {
     { id: "development" as const, label: "Development" },
     { id: "marketing" as const, label: "Marketing" },
   ],
-  /**
-   * Flagged for owner decision:
-   * Figma node 41:636 has "৳15,000" while button 41:662 has "৳35,000".
-   * Updating this single constant updates both the card and documentation cleanly.
-   */
   confirmedProfessionalPrice: "৳35,000",
   developmentPlans: [
     {
@@ -55,8 +45,6 @@ export const PRICING_SECTION = {
       priceDisplay: "৳35,000",
       ctaLabel: "Get started — ৳35,000",
       variant: "light",
-      priceDiscrepancyNote:
-        "Owner confirmation pending: Figma shows ৳15,000 in header and ৳35,000 in CTA button.",
       features: [
         "Up to 10 Pages",
         "CMS Integration",
@@ -66,10 +54,10 @@ export const PRICING_SECTION = {
       ],
     },
   ] satisfies PricingPlan[],
-  marketingPending: {
-    heading: "Marketing Packages Coming Soon",
+  marketingQuote: {
+    heading: "Marketing Built Around Your Goals",
     description:
-      "In the supplied Figma file, the Marketing pricing tab reused Development copy. Final Marketing tier deliverables and pricing are awaiting owner confirmation—reach out for a tailored growth proposal.",
+      "Every business grows differently, so marketing is quoted around your goals, channels, and content needs. Tell us where you want to grow and we will send a tailored proposal with clear deliverables and pricing.",
     ctaLabel: "Request Marketing Quote",
     ctaHref: "/contact?plan=marketing-custom",
   },

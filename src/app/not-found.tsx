@@ -1,4 +1,11 @@
+import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ui/Buttons";
+
+export const metadata: Metadata = {
+  title: "Page Not Found",
+  description: "The page you are looking for could not be found on the Startedge website.",
+  robots: { index: false, follow: true },
+};
 
 export default function NotFound() {
   return (

@@ -69,17 +69,15 @@ export function LegalDocument({
                       <p className="text-[#45474d]">{SITE_CONFIG.contact.address}</p>
                       <p className="text-[#45474d]">
                         Email:{" "}
-                        <span className="text-[#5e626d] text-[14px]">
-                          [Pending owner confirmation — main inquiry email is{" "}
-                          {SITE_CONFIG.contact.email}]
-                        </span>
+<a href={`mailto:${SITE_CONFIG.contact.email}`} className="hover:text-[#ff6a00]">
+                          {SITE_CONFIG.contact.email}
+                        </a>
                       </p>
                       <p className="text-[#45474d]">
                         Phone:{" "}
-                        <span className="text-[#5e626d] text-[14px]">
-                          [Pending owner confirmation — main phone is{" "}
-                          {SITE_CONFIG.contact.phone}]
-                        </span>
+<a href={SITE_CONFIG.contact.phoneHref} className="hover:text-[#ff6a00]">
+                          {SITE_CONFIG.contact.phone}
+                        </a>
                       </p>
                     </div>
                   )}

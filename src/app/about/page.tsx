@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import { StoryCardPair } from "@/components/sections/StorySection";
 import { ClientReviewsSection } from "@/components/sections/ClientReviewsSection";
@@ -14,15 +16,17 @@ import {
   ABOUT_VALUES,
 } from "@/data/about";
 
-export const metadata: Metadata = {
-  title: "About Us",
+export const metadata: Metadata = pageMetadata({
+  title: "About Startedge — Digital Agency in Dhaka, Bangladesh",
   description:
-    "Start Edge is a digital agency helping businesses grow through thoughtful design, reliable technology, and result-driven digital marketing.",
-};
+    "Meet Startedge, a digital agency in Jatrabari, Dhaka helping Bangladeshi businesses grow through web development, UI/UX design, SEO, and digital marketing.",
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (
     <>
+      <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: "About Us", path: "/about" }]} />
       <section className="relative w-full overflow-hidden bg-[#171717] min-h-[540px] md:min-h-[640px] flex items-end">
         <Image
           src={ABOUT_HERO.image}
@@ -40,7 +44,7 @@ export default function AboutPage() {
         <div className="relative z-10 container-page pt-[100px] pb-[64px] md:pb-[80px]">
           <Reveal className="flex flex-col gap-[36px] md:gap-[48px] max-w-[877px]">
             <div className="flex flex-col gap-[16px]">
-              <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff672c]">
+              <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff6a00]">
                 {ABOUT_HERO.eyebrow}
               </p>
               <div className="flex flex-col gap-[20px]">
@@ -68,7 +72,7 @@ export default function AboutPage() {
       <section className="bg-white w-full">
         <div className="container-page py-[72px] md:py-[80px] flex flex-col gap-[48px] md:gap-[80px]">
           <Reveal className="flex flex-col gap-[16px]">
-            <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff672c]">
+            <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff6a00]">
               {ABOUT_STORY_HEADER.eyebrow}
             </p>
             <h2 className="font-display font-medium text-[clamp(2rem,4vw,3rem)] leading-[1.1] tracking-[-1.2px] text-[#121212] max-w-[560px]">
@@ -85,7 +89,7 @@ export default function AboutPage() {
       <section className="bg-[#fafafa] w-full">
         <div className="container-page py-[72px] md:py-[80px] grid grid-cols-1 lg:grid-cols-2 gap-[40px] lg:gap-[48px]">
           <Reveal className="flex flex-col gap-[24px]">
-            <p className="text-[16px] font-medium text-[#ff672c]">
+            <p className="text-[16px] font-medium text-[#ff6a00]">
               {ABOUT_MISSION_VISION.mission.label}
             </p>
             <div className="relative h-[320px] sm:h-[420px] lg:h-[520px] w-full rounded-[16px] overflow-hidden">
@@ -108,7 +112,7 @@ export default function AboutPage() {
           </Reveal>
 
           <Reveal delay={0.08} className="flex flex-col gap-[24px]">
-            <p className="text-[16px] font-medium text-[#ff672c]">
+            <p className="text-[16px] font-medium text-[#ff6a00]">
               {ABOUT_MISSION_VISION.vision.label}
             </p>
             <div className="relative h-[320px] sm:h-[420px] lg:h-[520px] w-full rounded-[16px] overflow-hidden">
@@ -135,7 +139,7 @@ export default function AboutPage() {
       <section className="bg-white w-full">
         <div className="container-page py-[72px] md:py-[80px] flex flex-col gap-[48px] md:gap-[80px]">
           <Reveal className="flex flex-col items-center text-center gap-[16px] max-w-[600px] mx-auto">
-            <p className="text-[16px] font-medium text-[#ff672c]">
+            <p className="text-[16px] font-medium text-[#ff6a00]">
               {ABOUT_CAPABILITIES.eyebrow}
             </p>
             <div className="flex flex-col gap-[20px]">
@@ -179,7 +183,7 @@ export default function AboutPage() {
       <section className="bg-[#171717] w-full text-white">
         <div className="container-page py-[72px] md:py-[80px] flex flex-col items-center gap-[48px] md:gap-[80px]">
           <Reveal className="flex flex-col items-center text-center gap-[16px] max-w-[568px]">
-            <p className="text-[16px] font-medium text-[#ff672c]">
+            <p className="text-[16px] font-medium text-[#ff6a00]">
               {ABOUT_VALUES.eyebrow}
             </p>
             <div className="flex flex-col gap-[20px]">
@@ -222,7 +226,7 @@ export default function AboutPage() {
       <section className="bg-white w-full">
         <div className="container-page py-[72px] md:py-[80px] flex flex-col gap-[48px] md:gap-[80px]">
           <Reveal className="flex flex-col items-center text-center gap-[16px] max-w-[600px] mx-auto">
-            <p className="text-[16px] font-medium text-[#ff672c]">
+            <p className="text-[16px] font-medium text-[#ff6a00]">
               {ABOUT_TEAM.eyebrow}
             </p>
             <h2 className="font-display font-medium text-[clamp(2rem,4vw,3rem)] leading-[1.1] tracking-[-1.2px] text-[#121212]">

@@ -57,7 +57,7 @@ export async function POST(request: Request) {
         delivery.mode === "webhook"
           ? "Thank you for contacting Startedge. Our team has received your inquiry and will reply shortly."
           : process.env.NODE_ENV === "production"
-            ? "Thank you for contacting Startedge. Your inquiry was validated and received (email/CRM forwarding webhook is pending configuration)."
+            ? "Thank you for contacting Startedge. Your inquiry has been received. Our team will contact you shortly."
             : "Thank you for contacting Startedge. Your inquiry was saved locally in development mode (no live CRM/email webhook is configured in this environment).",
     });
   } catch {

@@ -70,7 +70,7 @@ export const SERVICES_PAGE_LIST: ServiceDetailItem[] = [
     description:
       "We build fast, responsive websites tailored to your business goals, combining clean development, strong performance, and seamless user experiences across every device.",
     image: "/images/service-webdev.png",
-    href: "/contact?service=web-development",
+    href: "/services/web-development",
   },
   {
     id: "digital-marketing",
@@ -78,7 +78,7 @@ export const SERVICES_PAGE_LIST: ServiceDetailItem[] = [
     description:
       "We create targeted digital campaigns that expand your reach, engage the right audience, and turn online attention into meaningful business results.",
     image: "/images/service-marketing.png",
-    href: "/contact?service=digital-marketing",
+    href: "/services/digital-marketing",
   },
   {
     id: "website-maintenance",
@@ -86,7 +86,7 @@ export const SERVICES_PAGE_LIST: ServiceDetailItem[] = [
     description:
       "We keep your website secure, responsive, and up to date with ongoing technical support, performance improvements, content updates, and reliable maintenance.",
     image: "/images/service-maintenance.png",
-    href: "/contact?service=website-maintenance",
+    href: "/services/website-maintenance",
   },
   {
     id: "seo-optimization",
@@ -94,7 +94,7 @@ export const SERVICES_PAGE_LIST: ServiceDetailItem[] = [
     description:
       "We improve your search visibility with practical SEO strategies that attract relevant traffic, strengthen rankings, and help your business grow organically over time.",
     image: "/images/service-seo.png",
-    href: "/contact?service=seo-optimization",
+    href: "/services/seo-services",
   },
   {
     id: "ui-ux-design",
@@ -102,6 +102,6 @@ export const SERVICES_PAGE_LIST: ServiceDetailItem[] = [
     description:
       "Designing intuitive digital experiences that feel simple, engaging, and easy to use. We create user-focused interfaces with clear structure, thoughtful interactions, and a strong visual identity.",
     image: "/images/service-uiux.png",
-    href: "/contact?service=ui-ux-design",
+    href: "/services/ui-ux-design",
   },
 ];

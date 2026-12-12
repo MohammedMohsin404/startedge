@@ -44,7 +44,7 @@ export function SiteHeader() {
       <div className="container-page h-[68px] flex items-center justify-between gap-4">
         <Link
           href="/"
-          className="inline-flex items-center gap-[8px] shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff672c] rounded-md"
+          className="inline-flex items-center gap-[8px] shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6a00] rounded-md"
           aria-label="Startedge home"
         >
           <Image
@@ -72,9 +72,9 @@ export function SiteHeader() {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`px-[10px] xl:px-[12px] py-[8px] text-[14px] font-medium leading-[1.5] tracking-[-0.028px] whitespace-nowrap rounded-[8px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff672c] ${
+                className={`px-[10px] xl:px-[12px] py-[8px] text-[14px] font-medium leading-[1.5] tracking-[-0.028px] whitespace-nowrap rounded-[8px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6a00] ${
                   active
-                    ? "text-[#ff672c]"
+                    ? "text-[#ff6a00]"
                     : "text-[#45474d] hover:text-[#121212]"
                 }`}
               >
@@ -96,7 +96,7 @@ export function SiteHeader() {
           aria-expanded={mobileOpen}
           aria-controls="mobile-navigation-drawer"
           aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-          className="lg:hidden inline-flex items-center justify-center w-[44px] h-[44px] rounded-[8px] text-[#121212] hover:bg-[#fafafa] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff672c]"
+          className="lg:hidden inline-flex items-center justify-center w-[44px] h-[44px] rounded-[8px] text-[#121212] hover:bg-[#fafafa] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6a00]"
         >
           {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </button>
@@ -119,7 +119,7 @@ export function SiteHeader() {
                   aria-current={active ? "page" : undefined}
                   className={`px-4 py-3.5 text-[16px] font-medium rounded-[8px] transition-colors ${
                     active
-                      ? "bg-[#fff5f0] text-[#ff672c]"
+                      ? "bg-[#fff5f0] text-[#ff6a00]"
                       : "text-[#45474d] hover:bg-[#fafafa] hover:text-[#121212]"
                   }`}
                 >

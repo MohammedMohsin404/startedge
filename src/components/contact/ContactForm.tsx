@@ -38,7 +38,7 @@ const SERVICE_PARAM_MAP: Record<string, string> = {
 };
 
 const INPUT_CLASS =
-  "w-full h-[46px] bg-white border border-[#f2f2f2] rounded-[8px] px-[12px] text-[14px] text-[#121212] placeholder:text-[#a4a4a4] focus:outline-none focus:border-[#ff672c] focus:ring-1 focus:ring-[#ff672c]";
+  "w-full h-[46px] bg-white border border-[#f2f2f2] rounded-[8px] px-[12px] text-[14px] text-[#121212] placeholder:text-[#a4a4a4] focus:outline-none focus:border-[#ff6a00] focus:ring-1 focus:ring-[#ff6a00]";
 
 const LABEL_CLASS =
   "font-display font-medium text-[16px] leading-[1.1] tracking-[-0.032px] text-[#121212]";
@@ -224,7 +224,7 @@ export function ContactForm() {
           placeholder="How can we assist you"
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          className="w-full bg-white border border-[#f2f2f2] rounded-[8px] p-[12px] text-[14px] text-[#121212] placeholder:text-[#a4a4a4] focus:outline-none focus:border-[#ff672c] focus:ring-1 focus:ring-[#ff672c] resize-y min-h-[132px]"
+          className="w-full bg-white border border-[#f2f2f2] rounded-[8px] p-[12px] text-[14px] text-[#121212] placeholder:text-[#a4a4a4] focus:outline-none focus:border-[#ff6a00] focus:ring-1 focus:ring-[#ff6a00] resize-y min-h-[132px]"
         />
       </div>
 

@@ -7,7 +7,7 @@ export function ClientReviewsSection() {
     <section className="bg-[#fafafa] w-full overflow-hidden">
       <div className="container-page py-[72px] md:py-[80px] flex flex-col gap-[48px] md:gap-[80px]">
         <Reveal className="flex flex-col items-start gap-[16px]">
-          <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff672c]">
+          <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff6a00]">
             {CLIENT_REVIEWS_DATA.eyebrow}
           </p>
           <h2 className="font-display font-medium text-[clamp(2rem,4vw,3rem)] leading-[1.1] tracking-[-1.2px] text-[#121212] max-w-[546px]">

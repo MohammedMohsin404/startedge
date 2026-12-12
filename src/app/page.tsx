@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { faqJsonLd, pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { HomeHeroSection } from "@/components/sections/HomeHeroSection";
 import { PositioningStatsSection } from "@/components/sections/PositioningStatsSection";
 import { HomeServicesSection } from "@/components/sections/HomeServicesSection";
@@ -15,15 +17,18 @@ import { Reveal } from "@/components/ui/Reveal";
 import { AGENCY_POSITIONING, HOME_ABOUT_INTRO } from "@/data/home";
 import { AGENCY_FAQS } from "@/data/faq";
 
-export const metadata: Metadata = {
-  title: "Startedge — Helping Businesses Build, Market & Grow Online",
+export const metadata: Metadata = pageMetadata({
+  title: "Startedge — Website Design & Digital Marketing Agency in Dhaka",
   description:
-    "From stunning websites to result-driven digital marketing, Startedge helps businesses establish a strong online presence and achieve sustainable growth.",
-};
+    "Startedge is a digital agency in Jatrabari, Dhaka, Bangladesh. Business websites from ৳15,000 in 7–14 business days, plus e-commerce, UI/UX, SEO, and digital marketing.",
+  path: "/",
+  absoluteTitle: true,
+});
 
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={faqJsonLd(AGENCY_FAQS)} />
       <HomeHeroSection />
 
       <PositioningStatsSection
@@ -46,7 +51,7 @@ export default function HomePage() {
         <div className="container-page py-[72px] md:py-[80px] flex flex-col gap-[48px] md:gap-[80px]">
           <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-[24px]">
             <div className="flex flex-col gap-[16px]">
-              <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff672c]">
+              <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff6a00]">
                 {HOME_ABOUT_INTRO.eyebrow}
               </p>
               <div className="flex flex-col gap-[20px]">
@@ -69,7 +74,7 @@ export default function HomePage() {
             </ButtonLink>
           </Reveal>
 
-          <StoryCardPair />
+          <StoryCardPair showStats={false} />
         </div>
       </section>
 

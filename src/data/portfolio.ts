@@ -54,7 +54,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     backgroundImage: "/images/portfolio-kintsugi-bg.png",
     logoMark: "/icons/portfolio-kintsugi-mark.svg",
     logoText: "/icons/portfolio-kintsugi-text.svg",
-    href: "/contact?project=kintsugi",
+    href: "/services/ecommerce-website-development",
   },
   {
     slug: "ollio",
@@ -67,21 +67,8 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     backgroundImage: "/images/portfolio-ollio-bg.png",
     logoMark: "/icons/portfolio-ollio-mark.svg",
     logoText: "/icons/portfolio-ollio-text.svg",
-    href: "/contact?project=ollio",
+    href: "/services/ui-ux-design",
     featuredWide: true,
-  },
-  {
-    slug: "convergence",
-    client: "Convergence",
-    title: "Organic Growth Strategy",
-    description:
-      "A comprehensive SEO solution that improved search rankings and long-term organic traffic.",
-    categories: ["SEO"],
-    tags: ["SEO"],
-    backgroundImage: "/images/portfolio-convergence-bg.png",
-    logoMark: "/icons/portfolio-convergence-mark.svg",
-    logoText: "/icons/portfolio-convergence-text.svg",
-    href: "/contact?project=convergence",
   },
   {
     slug: "coreos",
@@ -94,8 +81,21 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     backgroundImage: "/images/portfolio-kintsugi-bg.png",
     logoMark: "/icons/portfolio-coreos-mark.svg",
     logoText: "/icons/portfolio-coreos-text.svg",
-    href: "/contact?project=coreos",
+    href: "/services/web-development",
+  },  {
+    slug: "convergence",
+    client: "Convergence",
+    title: "Organic Growth Strategy",
+    description:
+      "A comprehensive SEO solution that improved search rankings and long-term organic traffic.",
+    categories: ["SEO"],
+    tags: ["SEO"],
+    backgroundImage: "/images/portfolio-convergence-bg.png",
+    logoMark: "/icons/portfolio-convergence-mark.svg",
+    logoText: "/icons/portfolio-convergence-text.svg",
+    href: "/services/seo-services",
   },
+
 ];
 
 export const CONTRASTAI_CASE_STUDY = {

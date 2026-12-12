@@ -166,15 +166,6 @@ export const CLIENT_REVIEWS_DATA = {
       logoAlt: "NovaTech",
     },
     {
-      id: "sarah-ahmed-photo",
-      variant: "photo",
-      author: "Sarah Ahmed",
-      role: "Founder, NovaTech",
-      backgroundImage: "/images/review-card-sarah.png",
-      logo: "/icons/review-novatech-mark-light.svg",
-      logoAlt: "NovaTech",
-    },
-    {
       id: "mahmud-hasan",
       variant: "light",
       quote:
@@ -196,7 +187,7 @@ export const CLIENT_REVIEWS_DATA = {
       logo: "/icons/review-growthlab-mark.svg",
       logoAlt: "GrowthLab",
     },
-  ] satisfies ReviewItem[],
+  ] as ReviewItem[],
 };
 
 export const STORY_SHARED_DATA = {

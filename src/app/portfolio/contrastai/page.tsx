@@ -1,15 +1,20 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { pageMetadata } from "@/lib/seo";
 import { CONTRASTAI_CASE_STUDY, PORTFOLIO_PROJECTS } from "@/data/portfolio";
 import { PortfolioCard } from "@/components/sections/PortfolioCard";
 import { CTASection } from "@/components/sections/CTASection";
 import { ButtonLink } from "@/components/ui/Buttons";
 import { Reveal } from "@/components/ui/Reveal";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "ContrastAI Case Study — Corporate Business Website",
   description:
-    "A modern, responsive corporate website built for ContrastAI combining clear information architecture, modern UI, and performance-focused development.",
-};
+    "How Startedge designed and built a modern, responsive corporate website for ContrastAI with clear information architecture and performance-focused development.",
+  path: "/portfolio/contrastai",
+  image: "/images/portfolio-contrastai-bg.png",
+});
 
 export default function ContrastAiCaseStudyPage() {
   const relatedProjects = PORTFOLIO_PROJECTS.filter(
@@ -18,10 +23,11 @@ export default function ContrastAiCaseStudyPage() {
 
   return (
     <>
+      <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: "Portfolio", path: "/portfolio" }, { name: "ContrastAI", path: "/portfolio/contrastai" }]} />
       <section className="bg-white w-full">
         <div className="container-page pt-[48px] md:pt-[64px] pb-[48px] md:pb-[72px] flex flex-col gap-[48px]">
           <Reveal className="flex flex-col gap-[24px] max-w-[820px]">
-            <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff672c]">
+            <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff6a00]">
               {CONTRASTAI_CASE_STUDY.title}
             </p>
             <h1 className="font-display font-medium text-[clamp(2.25rem,4.5vw,4rem)] leading-[1.1] tracking-[-1.6px] text-[#121212]">
@@ -48,14 +54,9 @@ export default function ContrastAiCaseStudyPage() {
             ))}
           </Reveal>
 
-          <div
-            aria-label="ContrastAI primary visual placeholder from Figma specification"
-            className="w-full h-[260px] sm:h-[420px] lg:h-[615px] rounded-[24px] bg-[#c5c5c5] flex items-center justify-center p-6 text-center"
-          >
-            <span className="text-[14px] font-medium text-[#45474d] bg-white/80 px-4 py-2 rounded-[8px]">
-              ContrastAI Showcase Visual Slot (Awaiting Final Screenshots)
-            </span>
-          </div>
+          <figure className="relative w-full h-[260px] sm:h-[420px] lg:h-[615px] rounded-[24px] overflow-hidden">
+            <Image src="/images/portfolio-contrastai-bg.png" alt="ContrastAI corporate website homepage designed by Startedge" fill priority sizes="(max-width: 1440px) 100vw, 1360px" className="object-cover" />
+          </figure>
         </div>
       </section>
 
@@ -63,7 +64,7 @@ export default function ContrastAiCaseStudyPage() {
         <div className="container-page flex justify-center">
           <div className="w-full max-w-[732px] flex flex-col gap-[56px] md:gap-[72px]">
             <Reveal className="flex flex-col gap-[20px]">
-              <p className="text-[16px] font-medium text-[#ff672c]">
+              <p className="text-[16px] font-medium text-[#ff6a00]">
                 {CONTRASTAI_CASE_STUDY.overview.eyebrow}
               </p>
               <h2 className="font-display font-medium text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.1] tracking-[-0.8px] text-[#121212]">
@@ -77,7 +78,7 @@ export default function ContrastAiCaseStudyPage() {
             </Reveal>
 
             <Reveal className="flex flex-col gap-[20px]">
-              <p className="text-[16px] font-medium text-[#ff672c]">
+              <p className="text-[16px] font-medium text-[#ff6a00]">
                 {CONTRASTAI_CASE_STUDY.challenge.eyebrow}
               </p>
               <h2 className="font-display font-medium text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.1] tracking-[-0.8px] text-[#121212]">
@@ -98,15 +99,13 @@ export default function ContrastAiCaseStudyPage() {
               </div>
             </Reveal>
 
-            <div className="w-full h-[220px] sm:h-[320px] md:h-[369px] rounded-[16px] bg-[#c5c5c5] flex items-center justify-center p-6 text-center">
-              <span className="text-[14px] font-medium text-[#45474d] bg-white/80 px-4 py-2 rounded-[8px]">
-                ContrastAI Architecture & Discovery Visual Slot
-              </span>
-            </div>
+            <figure className="relative w-full h-[220px] sm:h-[320px] md:h-[369px] rounded-[16px] overflow-hidden">
+              <Image src="/images/portfolio-contrastai-bg.png" alt="ContrastAI Architecture & Discovery" fill sizes="(max-width: 800px) 100vw, 732px" className="object-cover" />
+            </figure>
 
             <Reveal className="flex flex-col gap-[24px]">
               <div className="flex flex-col gap-[16px]">
-                <p className="text-[16px] font-medium text-[#ff672c]">
+                <p className="text-[16px] font-medium text-[#ff6a00]">
                   {CONTRASTAI_CASE_STUDY.approach.eyebrow}
                 </p>
                 <h2 className="font-display font-medium text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.1] tracking-[-0.8px] text-[#121212]">
@@ -135,7 +134,7 @@ export default function ContrastAiCaseStudyPage() {
             </Reveal>
 
             <Reveal className="flex flex-col gap-[20px]">
-              <p className="text-[16px] font-medium text-[#ff672c]">
+              <p className="text-[16px] font-medium text-[#ff6a00]">
                 {CONTRASTAI_CASE_STUDY.solution.eyebrow}
               </p>
               <h2 className="font-display font-medium text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.1] tracking-[-0.8px] text-[#121212]">
@@ -159,20 +158,16 @@ export default function ContrastAiCaseStudyPage() {
             </Reveal>
 
             <div className="flex flex-col gap-[24px]">
-              <div className="w-full h-[220px] sm:h-[320px] md:h-[369px] rounded-[16px] bg-[#c5c5c5] flex items-center justify-center p-6 text-center">
-                <span className="text-[14px] font-medium text-[#45474d] bg-white/80 px-4 py-2 rounded-[8px]">
-                  ContrastAI Responsive Interface Preview Slot 1
-                </span>
-              </div>
-              <div className="w-full h-[220px] sm:h-[320px] md:h-[369px] rounded-[16px] bg-[#c5c5c5] flex items-center justify-center p-6 text-center">
-                <span className="text-[14px] font-medium text-[#45474d] bg-white/80 px-4 py-2 rounded-[8px]">
-                  ContrastAI Responsive Interface Preview Slot 2
-                </span>
-              </div>
+              <figure className="relative w-full h-[220px] sm:h-[320px] md:h-[369px] rounded-[16px] overflow-hidden">
+                <Image src="/images/portfolio-contrastai-bg.png" alt="ContrastAI responsive website interface — desktop view" fill sizes="(max-width: 800px) 100vw, 732px" className="object-cover" />
+              </figure>
+              <figure className="relative w-full h-[220px] sm:h-[320px] md:h-[369px] rounded-[16px] overflow-hidden">
+                <Image src="/images/portfolio-contrastai-bg.png" alt="ContrastAI responsive website interface — mobile view" fill sizes="(max-width: 800px) 100vw, 732px" className="object-cover" />
+              </figure>
             </div>
 
             <Reveal className="flex flex-col gap-[24px]">
-              <p className="text-[16px] font-medium text-[#ff672c]">
+              <p className="text-[16px] font-medium text-[#ff6a00]">
                 {CONTRASTAI_CASE_STUDY.impact.eyebrow}
               </p>
               <div className="flex flex-col gap-[16px] text-[16px] leading-[1.6] text-[#45474d]">
@@ -187,7 +182,7 @@ export default function ContrastAiCaseStudyPage() {
                     key={metric.label}
                     className="bg-[#fafafa] border border-[#f2f2f2] rounded-[16px] p-[24px] flex flex-col gap-[8px]"
                   >
-                    <p className="font-display font-medium tabular-nums text-[40px] md:text-[48px] leading-[1.1] tracking-[-1.2px] text-[#ff672c]">
+                    <p className="font-display font-medium tabular-nums text-[40px] md:text-[48px] leading-[1.1] tracking-[-1.2px] text-[#ff6a00]">
                       {metric.value}
                     </p>
                     <p className="text-[16px] font-medium text-[#121212]">

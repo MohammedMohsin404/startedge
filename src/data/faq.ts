@@ -36,6 +36,30 @@ export const AGENCY_FAQS: FAQItem[] = [
     answer:
       "Yes. We can support post-launch marketing with SEO, content, analytics, and conversion-focused improvements to help your website grow.",
   },
+  {
+    id: "website-cost",
+    question: "How much does a website cost at Startedge?",
+    answer:
+      "Website packages start at ৳15,000 for Basic (up to 5 pages) and ৳35,000 for Professional (up to 10 pages with CMS). E-commerce and custom features are quoted after scoping.",
+  },
+  {
+    id: "location",
+    question: "Where is Startedge located?",
+    answer:
+      "Startedge is based at Kalom Mansion, Jatrabari, Dhaka, Bangladesh, and works with businesses across Bangladesh.",
+  },
+  {
+    id: "google-visibility",
+    question: "Will my website appear on Google?",
+    answer:
+      "Every package includes an SEO foundation — titles, descriptions, headings, and a sitemap — so Google can index your pages. Ranking for competitive searches also needs ongoing SEO, content, and reviews.",
+  },
+  {
+    id: "start-project",
+    question: "What do you need from me to start?",
+    answer:
+      "Your logo, service list, prices, photos, contact details, and any text you already have. We guide you through anything missing during discovery.",
+  },
 ];
 
 export const BLOOD_FAQS: FAQItem[] = [

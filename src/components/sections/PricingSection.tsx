@@ -13,7 +13,7 @@ export function PricingSection() {
     <section id="pricing" className="bg-[#171717] w-full text-white scroll-mt-[68px]">
       <div className="container-page py-[72px] md:py-[80px] flex flex-col items-center gap-[48px] md:gap-[80px]">
         <Reveal className="flex flex-col items-center text-center gap-[16px] max-w-[568px]">
-          <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff672c]">
+          <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff6a00]">
             {PRICING_SECTION.eyebrow}
           </p>
           <div className="flex flex-col items-center gap-[20px]">
@@ -41,9 +41,9 @@ export function PricingSection() {
                   type="button"
                   aria-selected={selected}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`px-[16px] py-[10px] rounded-[8px] text-[14px] font-medium leading-[1.5] tracking-[-0.028px] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff672c] ${
+                  className={`px-[16px] py-[10px] rounded-[8px] text-[14px] font-medium leading-[1.5] tracking-[-0.028px] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6a00] ${
                     selected
-                      ? "bg-[#ff672c] border border-[#ff672c] text-white"
+                      ? "bg-[#ff6a00] border border-[#ff6a00] text-white"
                       : "bg-transparent border border-transparent text-[#45474d] hover:text-[#121212]"
                   }`}
                 >
@@ -97,11 +97,6 @@ export function PricingSection() {
                           >
                             {plan.priceDisplay}
                           </p>
-                          {plan.priceDiscrepancyNote && (
-                            <p className="mt-1 text-[12px] leading-[1.4] text-[#5e626d]">
-                              * {plan.priceDiscrepancyNote}
-                            </p>
-                          )}
                         </div>
 
                         <ul className="flex flex-col gap-[16px]">
@@ -146,21 +141,21 @@ export function PricingSection() {
             </div>
           ) : (
             <div className="w-full max-w-[766px] bg-[#1a1a1a] border border-white/10 rounded-[24px] p-[28px] md:p-[48px] text-center flex flex-col items-center gap-[24px]">
-              <span className="inline-flex items-center px-[12px] py-[6px] rounded-[8px] bg-[#ff672c]/15 text-[#ff672c] text-[14px] font-medium">
-                Content Pending Owner Confirmation
+              <span className="inline-flex items-center px-[12px] py-[6px] rounded-[8px] bg-[#ff6a00]/15 text-[#ff6a00] text-[14px] font-medium">
+                Custom Quote
               </span>
               <h3 className="font-display font-medium text-[28px] md:text-[32px] leading-[1.15] tracking-[-0.6px] text-white max-w-[460px]">
-                {PRICING_SECTION.marketingPending.heading}
+                {PRICING_SECTION.marketingQuote.heading}
               </h3>
               <p className="text-[16px] leading-[1.5] text-[#e0e0e0] max-w-[540px]">
-                {PRICING_SECTION.marketingPending.description}
+                {PRICING_SECTION.marketingQuote.description}
               </p>
               <ButtonLink
-                href={PRICING_SECTION.marketingPending.ctaHref}
+                href={PRICING_SECTION.marketingQuote.ctaHref}
                 variant="primary"
                 size="lg"
               >
-                {PRICING_SECTION.marketingPending.ctaLabel}
+                {PRICING_SECTION.marketingQuote.ctaLabel}
               </ButtonLink>
             </div>
           )}
