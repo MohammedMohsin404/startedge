@@ -143,9 +143,9 @@ export default async function BlogPostPage({
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-[16px]">
             {more.map((item) => (
-              <Link key={item.slug} href={`/blog/${item.slug}`} className="bg-white border border-[#f2f2f2] rounded-[16px] p-[24px] flex flex-col gap-[8px] hover:border-[#ff6a00] transition-colors">
+              <Link key={item.slug} href={`/blog/${item.slug}`} className="group bg-white border border-[#f2f2f2] rounded-[16px] p-[24px] h-full flex flex-col gap-[8px] transition-transform duration-300 ease-out hover:-translate-y-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6a00]">
                 <span className="text-[14px] font-medium text-[#ff6a00]">{item.category}</span>
-                <span className="font-display font-medium text-[20px] leading-[1.25] text-[#121212]">{item.h1}</span>
+                <span className="font-display font-medium text-[20px] leading-[1.25] text-[#121212] group-hover:text-[#ff6a00] transition-colors line-clamp-2 min-h-[50px]">{item.h1}</span>
               </Link>
             ))}
           </div>

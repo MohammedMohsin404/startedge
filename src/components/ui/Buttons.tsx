@@ -4,21 +4,29 @@ import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "reac
 type ButtonVariant = "primary" | "outline" | "white-solid" | "white-outline";
 type ButtonSize = "sm" | "md" | "lg";
 
+/**
+ * Client feedback (2026-12-14): one secondary-button rule site-wide.
+ * - `outline` = secondary on light sections: gray background.
+ * - `white-solid` / `white-outline` = secondary on dark sections: white background.
+ * Secondary text is black; on hover ONLY the text turns orange —
+ * the background never changes.
+ */
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
     "bg-[#ff6a00] border border-[#fb5f22] text-white hover:bg-[#f2581d] hover:border-[#f2581d] focus-visible:ring-[#ff6a00]",
   outline:
-    "bg-white border border-[#fb5f22] text-[#ff6a00] hover:bg-[#fff5f0] focus-visible:ring-[#ff6a00]",
+    "bg-[#f2f2f2] border border-[#f2f2f2] text-[#121212] hover:text-[#ff6a00] focus-visible:ring-[#ff6a00]",
   "white-solid":
-    "bg-white border border-white text-[#ff6a00] hover:bg-[#fff5f0] focus-visible:ring-white",
+    "bg-white border border-white text-[#121212] hover:text-[#ff6a00] focus-visible:ring-white",
   "white-outline":
-    "bg-transparent border border-white text-white hover:bg-white/10 focus-visible:ring-white",
+    "bg-white border border-white text-[#121212] hover:text-[#ff6a00] focus-visible:ring-white",
 };
 
+/* Button height brought to ~45px per client feedback (was 37px in Figma). */
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  sm: "px-[16px] py-[12px] text-[14px] tracking-[-0.028px] leading-[1.5]",
-  md: "px-[16px] py-[12px] text-[16px] tracking-[-0.032px] leading-[1.5]",
-  lg: "px-[24px] py-[12px] text-[16px] tracking-[-0.032px] leading-[1.5]",
+  sm: "min-h-[45px] px-[16px] py-[11px] text-[14px] tracking-[-0.028px] leading-[1.5]",
+  md: "min-h-[45px] px-[20px] py-[10px] text-[16px] tracking-[-0.032px] leading-[1.5]",
+  lg: "min-h-[45px] px-[24px] py-[10px] text-[16px] tracking-[-0.032px] leading-[1.5]",
 };
 
 const BASE_CLASSES =

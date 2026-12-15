@@ -138,3 +138,62 @@ body {
     padding-inline: 80px;
   }
 }
+
+/* Ticker / marquee animations (client feedback 2026-12-14).
+   The global prefers-reduced-motion rule above collapses these to a
+   single instant iteration, leaving the content static. */
+@keyframes ticker-x {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes ticker-y {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+@keyframes ticker-y-reverse {
+  from {
+    transform: translateY(-50%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.animate-ticker-x {
+  animation: ticker-x 30s linear infinite;
+}
+
+.animate-ticker-y {
+  animation: ticker-y 36s linear infinite;
+}
+
+.animate-ticker-y-reverse {
+  animation: ticker-y-reverse 36s linear infinite;
+}
+
+.ticker-hover-pause:hover .animate-ticker-x,
+.ticker-hover-pause:hover .animate-ticker-y,
+.ticker-hover-pause:hover .animate-ticker-y-reverse {
+  animation-play-state: paused;
+}
+
+/* Edge fade for horizontal tickers */
+.ticker-mask-x {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 64px,
+    black calc(100% - 64px),
+    transparent
+  );
+}

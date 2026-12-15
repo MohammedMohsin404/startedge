@@ -4,6 +4,7 @@ import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import type { FAQItem } from "@/data/faq";
+import { Reveal } from "@/components/ui/Reveal";
 
 interface FAQAccordionProps {
   items: FAQItem[];
@@ -52,8 +53,8 @@ export function FAQAccordion({
               const triggerId = `faq-trigger-${item.id}`;
 
               return (
+                <Reveal key={item.id} delay={idx * 0.04}>
                 <div
-                  key={item.id}
                   className={`rounded-[16px] transition-colors duration-200 ${
                     isOpen
                       ? "bg-[#fafafa] border border-[#f2f2f2]"
@@ -104,6 +105,7 @@ export function FAQAccordion({
                     )}
                   </AnimatePresence>
                 </div>
+                </Reveal>
               );
             })}
           </div>

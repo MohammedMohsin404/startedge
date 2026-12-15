@@ -118,7 +118,7 @@ export function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-[#fafafa] border border-[#f2f2f2] rounded-[24px] p-[24px] md:p-[32px] flex flex-col gap-[24px] w-full"
+      className="bg-[#fafafa] rounded-[24px] p-[24px] md:p-[32px] flex flex-col gap-[24px] w-full"
     >
       <div className="hidden" aria-hidden="true">
         <label htmlFor="contact-website-trap">Website</label>

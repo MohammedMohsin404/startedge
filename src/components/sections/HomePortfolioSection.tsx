@@ -4,8 +4,6 @@ import { ButtonLink } from "@/components/ui/Buttons";
 import { Reveal } from "@/components/ui/Reveal";
 
 export function HomePortfolioSection() {
-  const [first, second, third, fourth, fifth] = PORTFOLIO_PROJECTS;
-
   return (
     <section className="bg-[#fafafa] w-full">
       <div className="container-page py-[72px] md:py-[80px] flex flex-col gap-[48px] md:gap-[80px]">
@@ -29,24 +27,13 @@ export function HomePortfolioSection() {
           </ButtonLink>
         </Reveal>
 
-        <div className="flex flex-col gap-[48px]">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-[16px] gap-y-[48px] items-start">
-            <Reveal>{first && <PortfolioCard project={first} />}</Reveal>
-            <Reveal delay={0.08} className="md:pt-[120px]">
-              {second && <PortfolioCard project={second} />}
+        {/* Uniform aligned grid — same card ratio/height (client feedback) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-[16px] gap-y-[48px] items-stretch">
+          {PORTFOLIO_PROJECTS.map((project, idx) => (
+            <Reveal key={project.slug} delay={(idx % 2) * 0.08} className="h-full">
+              <PortfolioCard project={project} />
             </Reveal>
-          </div>
-
-          {third && (
-            <Reveal className="w-full max-w-[959px]">
-              <PortfolioCard project={third} />
-            </Reveal>
-          )}
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-[16px] gap-y-[48px] items-start">
-            <Reveal className="md:pt-[80px]">{fourth && <PortfolioCard project={fourth} />}</Reveal>
-            <Reveal delay={0.08}>{fifth && <PortfolioCard project={fifth} />}</Reveal>
-          </div>
+          ))}
         </div>
       </div>
     </section>

@@ -2,35 +2,20 @@ import Image from "next/image";
 import Link from "next/link";
 import type { PortfolioProject } from "@/data/portfolio";
 
-interface PortfolioCardProps {
-  project: PortfolioProject;
-  imageHeightClass?: string;
-}
-
-export function PortfolioCard({
-  project,
-  imageHeightClass = "h-[360px] sm:h-[440px] lg:h-[547px]",
-}: PortfolioCardProps) {
+/**
+ * Client feedback (2026-12-14): no extra color/gradient on portfolio
+ * cards — plain gray background, same aspect ratio on every card,
+ * slight pop on hover only, description clamped to 2 lines.
+ */
+export function PortfolioCard({ project }: { project: PortfolioProject }) {
   return (
-    <article className="group flex flex-col gap-[24px] w-full">
+    <article className="group flex flex-col gap-[24px] w-full h-full">
       <Link
         href={project.href}
         aria-label={`${project.client} — ${project.title}`}
-        className={`relative w-full ${imageHeightClass} rounded-[16px] p-[24px] overflow-hidden flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6a00]`}
+        className="relative w-full aspect-[6/5] rounded-[16px] p-[24px] overflow-hidden flex items-center justify-center bg-[#f2f2f2] transition-transform duration-300 ease-out group-hover:-translate-y-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6a00]"
       >
-        <Image
-          src={project.backgroundImage}
-          alt={`${project.client} — ${project.title} by Startedge`}
-          fill
-          sizes="(max-width: 768px) 100vw, 660px"
-          className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[#171717]/45 transition-colors duration-300 group-hover:bg-[#171717]/35"
-        />
-
-        <div className="relative z-10 flex items-center justify-center gap-[12px] md:gap-[14px] max-w-[85%] bg-white rounded-[16px] px-[28px] py-[22px] shadow-[0_24px_60px_rgba(0,0,0,0.35)]">
+        <div className="relative z-10 flex items-center justify-center gap-[12px] md:gap-[14px] max-w-[85%] bg-white rounded-[16px] px-[28px] py-[22px]">
           <Image
             src={project.logoMark}
             alt=""
@@ -62,7 +47,7 @@ export function PortfolioCard({
         <p className="text-[16px] font-medium leading-[1.5] text-[#ff6a00]">
           {project.title}
         </p>
-        <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d]">
+        <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d] line-clamp-2 min-h-[48px]">
           {project.description}
         </p>
       </div>

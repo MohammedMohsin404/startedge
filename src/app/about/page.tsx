@@ -88,11 +88,11 @@ export default function AboutPage() {
 
       <section className="bg-[#fafafa] w-full">
         <div className="container-page py-[72px] md:py-[80px] grid grid-cols-1 lg:grid-cols-2 gap-[40px] lg:gap-[48px]">
-          <Reveal className="flex flex-col gap-[24px]">
+          <Reveal className="flex flex-col items-center text-center gap-[24px]">
             <p className="text-[16px] font-medium text-[#ff6a00]">
               {ABOUT_MISSION_VISION.mission.label}
             </p>
-            <div className="relative h-[320px] sm:h-[420px] lg:h-[520px] w-full rounded-[16px] overflow-hidden">
+            <div className="relative aspect-[4/3] w-full rounded-[16px] overflow-hidden">
               <Image
                 src={ABOUT_MISSION_VISION.mission.image}
                 alt={ABOUT_MISSION_VISION.mission.label}
@@ -101,7 +101,7 @@ export default function AboutPage() {
                 className="object-cover"
               />
             </div>
-            <div className="flex flex-col gap-[12px]">
+            <div className="flex flex-col items-center gap-[12px] max-w-[560px]">
               <h2 className="font-display font-medium text-[clamp(1.5rem,2.8vw,2rem)] leading-[1.15] tracking-[-0.4px] text-[#121212]">
                 {ABOUT_MISSION_VISION.mission.heading}
               </h2>
@@ -111,11 +111,11 @@ export default function AboutPage() {
             </div>
           </Reveal>
 
-          <Reveal delay={0.08} className="flex flex-col gap-[24px]">
+          <Reveal delay={0.08} className="flex flex-col items-center text-center gap-[24px]">
             <p className="text-[16px] font-medium text-[#ff6a00]">
               {ABOUT_MISSION_VISION.vision.label}
             </p>
-            <div className="relative h-[320px] sm:h-[420px] lg:h-[520px] w-full rounded-[16px] overflow-hidden">
+            <div className="relative aspect-[4/3] w-full rounded-[16px] overflow-hidden">
               <Image
                 src={ABOUT_MISSION_VISION.vision.image}
                 alt={ABOUT_MISSION_VISION.vision.label}
@@ -124,7 +124,7 @@ export default function AboutPage() {
                 className="object-cover"
               />
             </div>
-            <div className="flex flex-col gap-[12px]">
+            <div className="flex flex-col items-center gap-[12px] max-w-[560px]">
               <h2 className="font-display font-medium text-[clamp(1.5rem,2.8vw,2rem)] leading-[1.15] tracking-[-0.4px] text-[#121212]">
                 {ABOUT_MISSION_VISION.vision.heading}
               </h2>
@@ -154,17 +154,17 @@ export default function AboutPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-[24px]">
             {ABOUT_CAPABILITIES.items.map((item, idx) => (
-              <Reveal key={item.id} delay={idx * 0.05}>
-                <article className="bg-[#fafafa] border border-[#f2f2f2] rounded-[16px] p-[24px] flex flex-col gap-[24px] h-full">
+              <Reveal key={item.id} delay={idx * 0.05} className="h-full">
+                <article className="bg-[#fafafa] border border-[#f2f2f2] rounded-[16px] p-[24px] flex flex-col gap-[24px] h-full transition-transform duration-300 ease-out hover:-translate-y-[4px]">
                   <div className="flex flex-col gap-[8px]">
                     <h3 className="font-display font-medium text-[24px] leading-[1.1] tracking-[-0.24px] text-[#121212]">
                       {item.title}
                     </h3>
-                    <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d]">
+                    <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d] line-clamp-2 min-h-[48px]">
                       {item.description}
                     </p>
                   </div>
-                  <div className="relative h-[240px] sm:h-[280px] w-full rounded-[12px] overflow-hidden mt-auto">
+                  <div className="relative aspect-[16/10] w-full rounded-[12px] overflow-hidden mt-auto">
                     <Image
                       src={item.image}
                       alt={item.title}
@@ -198,8 +198,8 @@ export default function AboutPage() {
 
           <div className="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-[16px]">
             {ABOUT_VALUES.items.map((item, idx) => (
-              <Reveal key={item.id} delay={idx * 0.05}>
-                <article className="bg-white border border-[#f2f2f2] rounded-[16px] p-[24px] min-h-[260px] flex flex-col justify-between gap-[32px]">
+              <Reveal key={item.id} delay={idx * 0.05} className="h-full">
+                <article className="bg-white border border-[#f2f2f2] rounded-[16px] p-[24px] h-full min-h-[260px] flex flex-col justify-between gap-[32px] transition-transform duration-300 ease-out hover:-translate-y-[4px]">
                   <Image
                     src={item.icon}
                     alt=""
@@ -212,7 +212,7 @@ export default function AboutPage() {
                     <h3 className="font-display font-medium text-[24px] leading-[1.1] tracking-[-0.24px] text-[#121212]">
                       {item.label}
                     </h3>
-                    <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d]">
+                    <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d] line-clamp-3 min-h-[72px]">
                       {item.description}
                     </p>
                   </div>
@@ -238,7 +238,7 @@ export default function AboutPage() {
             {ABOUT_TEAM.roles.map((member, idx) => (
               <Reveal key={member.id} delay={idx * 0.06}>
                 <article className="flex flex-col gap-[16px]">
-                  <div className="relative h-[380px] sm:h-[420px] lg:h-[460px] w-full rounded-[16px] overflow-hidden bg-[#fafafa]">
+                  <div className="relative aspect-[4/5] w-full rounded-[16px] overflow-hidden bg-[#fafafa]">
                     <Image
                       src={member.image}
                       alt={`${member.role} — ${member.department}`}

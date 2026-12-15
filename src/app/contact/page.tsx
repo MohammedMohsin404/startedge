@@ -18,7 +18,7 @@ export const metadata: Metadata = pageMetadata({
 
 function ContactFormFallback() {
   return (
-    <div className="bg-[#fafafa] border border-[#f2f2f2] rounded-[24px] p-[24px] md:p-[32px] h-[640px] w-full animate-pulse" />
+    <div className="bg-[#fafafa] rounded-[24px] p-[24px] md:p-[32px] h-[640px] w-full animate-pulse" />
   );
 }
 
@@ -40,7 +40,7 @@ export default function ContactPage() {
               </div>
 
               <div className="flex flex-col gap-[28px] pt-[8px]">
-                <div className="flex flex-col gap-[6px]">
+                <Reveal delay={0.05} className="flex flex-col gap-[6px]">
                   <p className="text-[14px] font-medium text-[#5e626d]">Email</p>
                   <a
                     href={`mailto:${SITE_CONFIG.contact.email}`}
@@ -48,9 +48,9 @@ export default function ContactPage() {
                   >
                     {SITE_CONFIG.contact.email}
                   </a>
-                </div>
+                </Reveal>
 
-                <div className="flex flex-col gap-[6px]">
+                <Reveal delay={0.1} className="flex flex-col gap-[6px]">
                   <p className="text-[14px] font-medium text-[#5e626d]">Phone</p>
                   <a
                     href={SITE_CONFIG.contact.phoneHref}
@@ -58,14 +58,14 @@ export default function ContactPage() {
                   >
                     {SITE_CONFIG.contact.phone}
                   </a>
-                </div>
+                </Reveal>
 
-                <div className="flex flex-col gap-[6px]">
+                <Reveal delay={0.15} className="flex flex-col gap-[6px]">
                   <p className="text-[14px] font-medium text-[#5e626d]">Address</p>
                   <p className="font-display font-medium text-[20px] leading-[1.25] tracking-[-0.04px] text-[#121212] max-w-[360px]">
                     {SITE_CONFIG.contact.address}
                   </p>
-                </div>
+                </Reveal>
               </div>
             </Reveal>
 

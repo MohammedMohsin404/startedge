@@ -37,7 +37,7 @@ export function HomeServicesSection() {
               <Reveal key={service.id} delay={idx * 0.05}>
                 <Link
                   href={`/services/${service.id === "seo-optimization" ? "seo-services" : service.id}`}
-                  className="group relative flex flex-col justify-end h-[360px] md:h-[410px] rounded-[16px] p-[24px] overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6a00]"
+                  className="group relative flex flex-col justify-end h-[360px] md:h-[410px] rounded-[16px] p-[24px] overflow-hidden transition-transform duration-300 ease-out hover:-translate-y-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6a00]"
                 >
                   <Image
                     src={service.image}
@@ -54,7 +54,7 @@ export function HomeServicesSection() {
                     <h3 className="font-display font-medium text-[24px] leading-[1.1] tracking-[-0.24px] text-white">
                       {service.title}
                     </h3>
-                    <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#e8e8e8]">
+                    <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#e8e8e8] line-clamp-2 min-h-[48px]">
                       {service.description}
                     </p>
                   </div>
@@ -68,7 +68,7 @@ export function HomeServicesSection() {
               <Reveal key={service.id} delay={0.12 + idx * 0.05}>
                 <Link
                   href={`/services/${service.id === "seo-optimization" ? "seo-services" : service.id}`}
-                  className="group relative flex flex-col justify-end h-[360px] md:h-[410px] rounded-[16px] p-[24px] overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6a00]"
+                  className="group relative flex flex-col justify-end h-[360px] md:h-[410px] rounded-[16px] p-[24px] overflow-hidden transition-transform duration-300 ease-out hover:-translate-y-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6a00]"
                 >
                   <Image
                     src={service.image}
@@ -85,7 +85,7 @@ export function HomeServicesSection() {
                     <h3 className="font-display font-medium text-[24px] leading-[1.1] tracking-[-0.24px] text-white">
                       {service.title}
                     </h3>
-                    <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#e8e8e8]">
+                    <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#e8e8e8] line-clamp-2 min-h-[48px]">
                       {service.description}
                     </p>
                   </div>

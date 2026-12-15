@@ -179,7 +179,8 @@ export const CONTRASTAI_CASE_STUDY = {
     ],
   },
   impact: {
-    eyebrow: "The Impact",
+    eyebrow: "Impact",
+    heading: "Impact in Numbers",
     paragraphs: [
       "The new ContrastAI website creates a stronger and more confident digital presence for the brand, bringing together a distinctive visual identity, clear content structure, and a seamless user experience.",
       "The redesigned experience makes it easier for visitors to understand the business, explore its services, and take meaningful action. With responsive layouts, consistent design patterns, and a performance-focused approach, the website is built to support ContrastAI's growth across every device and touchpoint.",

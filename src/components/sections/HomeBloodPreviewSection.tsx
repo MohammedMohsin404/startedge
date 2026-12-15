@@ -43,10 +43,10 @@ export function HomeBloodPreviewSection() {
                 {HOME_BLOOD_PREVIEW.needBloodLabel}
               </ActionButton>
               <ActionButton
-                variant="white-solid"
+                variant="primary"
                 size="sm"
                 onClick={() => setOpenModal("donor")}
-                className="w-full border border-[#f2f2f2]"
+                className="w-full"
               >
                 {HOME_BLOOD_PREVIEW.becomeDonorLabel}
               </ActionButton>

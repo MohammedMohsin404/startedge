@@ -78,40 +78,41 @@ export function HomeHeroSection() {
               </div>
             </div>
 
-            <div className="relative pt-[8px]">
-              <div className="flex items-center justify-between gap-[16px] md:gap-[24px] overflow-x-auto pb-1 opacity-80">
-                {HERO_DATA.clientLogos.map((logo) => (
+            {/* Client-logo ticker with edge fade (client feedback 2026-12-14) */}
+            <div className="relative pt-[8px] overflow-hidden ticker-mask-x ticker-hover-pause">
+              <div className="flex w-max items-center opacity-80 animate-ticker-x">
+                {[0, 1].map((copy) => (
                   <div
-                    key={logo.id}
-                    className="inline-flex items-center gap-[6px] shrink-0 py-[6px]"
+                    key={copy}
+                    aria-hidden={copy === 1}
+                    className="flex items-center gap-[40px] md:gap-[56px] pr-[40px] md:pr-[56px]"
                   >
-                    <Image
-                      src={logo.markSrc}
-                      alt=""
-                      width={20}
-                      height={24}
-                      unoptimized
-                      className="h-[22px] w-auto object-contain"
-                    />
-                    <Image
-                      src={logo.textSrc}
-                      alt={logo.name}
-                      width={84}
-                      height={22}
-                      unoptimized
-                      className="h-[20px] w-auto object-contain"
-                    />
+                    {HERO_DATA.clientLogos.map((logo) => (
+                      <div
+                        key={logo.id}
+                        className="inline-flex items-center gap-[6px] shrink-0 py-[6px]"
+                      >
+                        <Image
+                          src={logo.markSrc}
+                          alt=""
+                          width={20}
+                          height={24}
+                          unoptimized
+                          className="h-[22px] w-auto object-contain"
+                        />
+                        <Image
+                          src={logo.textSrc}
+                          alt={copy === 0 ? logo.name : ""}
+                          width={84}
+                          height={22}
+                          unoptimized
+                          className="h-[20px] w-auto object-contain"
+                        />
+                      </div>
+                    ))}
                   </div>
                 ))}
               </div>
-              <div
-                aria-hidden="true"
-                className="hidden sm:block pointer-events-none absolute inset-y-0 left-0 w-[64px] bg-gradient-to-r from-white to-transparent"
-              />
-              <div
-                aria-hidden="true"
-                className="hidden sm:block pointer-events-none absolute inset-y-0 right-0 w-[88px] bg-gradient-to-l from-white to-transparent"
-              />
             </div>
           </Reveal>
 

@@ -19,7 +19,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const PRICING_FAQS: FAQItem[] = [
-  { id: "bangla-price", question: "ওয়েবসাইট বানাতে কত টাকা লাগে?", answer: "Startedge-এ Basic প্যাকেজ ৳15,000 (৫ পেজ পর্যন্ত) এবং Professional প্যাকেজ ৳35,000 (CMS সহ ১০ পেজ পর্যন্ত)। বেশিরভাগ ওয়েবসাইট ৭–১৪ কর্মদিবসে সম্পন্ন হয়।" },
+  { id: "website-cost", question: "How much does a website cost?", answer: "At Startedge, the Basic package is ৳15,000 (up to 5 pages) and the Professional package is ৳35,000 (up to 10 pages with CMS). Most websites are completed within 7–14 business days." },
   { id: "timeline", question: "How long will my website take?", answer: "Most websites are completed within 7–14 business days, depending on size, features, and content readiness." },
   { id: "seo-included", question: "Is SEO included in the packages?", answer: "Basic includes basic SEO setup and Professional includes on-page SEO. Ongoing SEO campaigns are quoted separately after an audit." },
   { id: "custom", question: "What if I need e-commerce or custom features?", answer: "E-commerce, booking, payments, and custom features are quoted after a short scoping discussion so the price matches the actual work." },
@@ -81,29 +81,26 @@ export default function PricingPage() {
               number that grows later.
             </p>
           </Reveal>
-          <div className="overflow-x-auto rounded-[16px] border border-[#f2f2f2]">
-            <table className="w-full min-w-[640px] text-left">
-              <thead className="bg-[#fafafa]">
-                <tr>
-                  <th className="p-[18px] font-display font-medium text-[#121212]">Service</th>
-                  <th className="p-[18px] font-display font-medium text-[#121212]">Pricing</th>
-                  <th className="p-[18px] font-display font-medium text-[#121212]">How it works</th>
-                </tr>
-              </thead>
-              <tbody>
-                {OTHER_SERVICES.map((service) => (
-                  <tr key={service.href} className="border-t border-[#f2f2f2]">
-                    <td className="p-[18px]">
-                      <Link href={service.href} className="font-medium text-[#121212] hover:text-[#ff6a00]">
-                        {service.name}
-                      </Link>
-                    </td>
-                    <td className="p-[18px] text-[#45474d]">{service.price}</td>
-                    <td className="p-[18px] text-[#45474d]">{service.note}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          {/* Other-services pricing as consistent equal cards */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[16px] items-stretch">
+            {OTHER_SERVICES.map((service, idx) => (
+              <Reveal key={service.href} delay={(idx % 3) * 0.05} className="h-full">
+                <Link
+                  href={service.href}
+                  className="group bg-[#fafafa] border border-[#f2f2f2] rounded-[16px] p-[24px] h-full flex flex-col gap-[12px] transition-transform duration-300 ease-out hover:-translate-y-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6a00]"
+                >
+                  <span className="font-display font-medium text-[20px] leading-[1.2] text-[#121212] group-hover:text-[#ff6a00] transition-colors">
+                    {service.name}
+                  </span>
+                  <span className="inline-flex w-fit items-center px-[12px] py-[6px] rounded-[8px] bg-[#f2f2f2] text-[14px] font-medium text-[#121212]">
+                    {service.price}
+                  </span>
+                  <span className="text-[15px] leading-[1.55] text-[#45474d] line-clamp-2 min-h-[46px]">
+                    {service.note}
+                  </span>
+                </Link>
+              </Reveal>
+            ))}
           </div>
           <Reveal className="bg-[#fafafa] border border-[#f2f2f2] rounded-[20px] p-[28px] md:p-[36px] flex flex-col md:flex-row md:items-center justify-between gap-[24px]">
             <div className="flex flex-col gap-[10px] max-w-[700px]">

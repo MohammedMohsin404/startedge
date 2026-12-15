@@ -43,7 +43,7 @@ export const PRICING_SECTION = {
       name: "Professional",
       description: "Designed for growing businesses.",
       priceDisplay: "৳35,000",
-      ctaLabel: "Get started — ৳35,000",
+      ctaLabel: "Get started",
       variant: "light",
       features: [
         "Up to 10 Pages",

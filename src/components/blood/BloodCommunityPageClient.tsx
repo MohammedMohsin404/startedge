@@ -32,7 +32,7 @@ export function BloodCommunityPageClient() {
                 <div className="flex flex-col gap-[20px]">
                   <h1 className="font-display font-medium text-[clamp(2.375rem,4.5vw,4rem)] leading-[1.1] tracking-[-1.6px] text-[#121212]">
                     <span className="text-[#ff6a00]">Connecting People</span>{" "}
-                    <span className="text-[#5e626d]">When Every Minute Matters</span>
+                    <span className="text-[#121212]">When Every Minute Matters</span>
                   </h1>
                   <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d] max-w-[537px]">
                     {BLOOD_COMMUNITY_DATA.hero.subtitle}
@@ -50,7 +50,7 @@ export function BloodCommunityPageClient() {
                   {BLOOD_COMMUNITY_DATA.hero.needBloodLabel}
                 </ActionButton>
                 <ActionButton
-                  variant="outline"
+                  variant="primary"
                   size="lg"
                   onClick={() => setOpenModal("donor")}
                   className="w-full sm:w-[200px]"
@@ -78,7 +78,7 @@ export function BloodCommunityPageClient() {
 
       <section className="bg-white w-full">
         <div className="container-page py-[72px] md:py-[80px] flex flex-col gap-[48px] md:gap-[80px]">
-          <Reveal className="flex flex-col items-center text-center gap-[16px] max-w-[623px] mx-auto">
+          <Reveal className="flex flex-col items-start text-left gap-[16px] max-w-[623px]">
             <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff6a00]">
               {BLOOD_COMMUNITY_DATA.howWeHelp.eyebrow}
             </p>
@@ -86,7 +86,7 @@ export function BloodCommunityPageClient() {
               <h2 className="font-display font-medium text-[clamp(2rem,4vw,3rem)] leading-[1.1] tracking-[-1.2px] text-[#121212]">
                 {BLOOD_COMMUNITY_DATA.howWeHelp.heading}
               </h2>
-              <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d] max-w-[545px] mx-auto">
+              <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d] max-w-[545px]">
                 {BLOOD_COMMUNITY_DATA.howWeHelp.subtitle}
               </p>
             </div>
@@ -116,7 +116,7 @@ export function BloodCommunityPageClient() {
                   </div>
 
                   <div
-                    className={`lg:col-span-5 flex flex-col justify-end gap-[32px] md:gap-[48px] ${
+                    className={`lg:col-span-5 flex flex-col justify-end gap-[32px] md:gap-[48px] lg:pb-[8px] ${
                       reversed ? "lg:order-1" : ""
                     }`}
                   >
@@ -130,7 +130,7 @@ export function BloodCommunityPageClient() {
                     </div>
 
                     <ActionButton
-                      variant={idx === 0 ? "primary" : "outline"}
+                      variant="primary"
                       size="lg"
                       onClick={() => setOpenModal(card.modalType)}
                       className="w-full sm:w-[210px]"
@@ -146,8 +146,8 @@ export function BloodCommunityPageClient() {
       </section>
 
       <section className="bg-[#171717] w-full text-white">
-        <div className="container-page py-[72px] md:py-[80px] flex flex-col items-center gap-[48px] md:gap-[80px]">
-          <Reveal className="flex flex-col items-center text-center gap-[16px] max-w-[664px]">
+        <div className="container-page py-[72px] md:py-[80px] flex flex-col gap-[48px] md:gap-[80px]">
+          <Reveal className="flex flex-col items-start text-left gap-[16px] max-w-[664px]">
             <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff6a00]">
               {BLOOD_COMMUNITY_DATA.process.eyebrow}
             </p>
@@ -155,7 +155,7 @@ export function BloodCommunityPageClient() {
               <h2 className="font-display font-medium text-[clamp(2rem,4vw,3rem)] leading-[1.1] tracking-[-1.2px] text-white">
                 {BLOOD_COMMUNITY_DATA.process.heading}
               </h2>
-              <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#e0e0e0] max-w-[476px] mx-auto">
+              <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#e0e0e0] max-w-[476px]">
                 {BLOOD_COMMUNITY_DATA.process.subtitle}
               </p>
             </div>
@@ -163,8 +163,8 @@ export function BloodCommunityPageClient() {
 
           <div className="w-full grid grid-cols-1 md:grid-cols-3 gap-[16px]">
             {BLOOD_COMMUNITY_DATA.process.steps.map((step, idx) => (
-              <Reveal key={step.id} delay={idx * 0.05}>
-                <article className="bg-white border border-[#f2f2f2] rounded-[16px] p-[24px] min-h-[260px] md:min-h-[298px] flex flex-col justify-between gap-[32px]">
+              <Reveal key={step.id} delay={idx * 0.05} className="h-full">
+                <article className="bg-white border border-[#f2f2f2] rounded-[16px] p-[24px] h-full min-h-[260px] md:min-h-[298px] flex flex-col justify-between gap-[32px] transition-transform duration-300 ease-out hover:-translate-y-[4px]">
                   <Image
                     src={step.icon}
                     alt=""
@@ -177,7 +177,7 @@ export function BloodCommunityPageClient() {
                     <h3 className="font-display font-medium text-[24px] leading-[1.1] tracking-[-0.24px] text-[#121212]">
                       {step.title}
                     </h3>
-                    <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d]">
+                    <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d] line-clamp-2 min-h-[48px]">
                       {step.description}
                     </p>
                   </div>

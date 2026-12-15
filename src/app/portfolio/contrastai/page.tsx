@@ -16,6 +16,52 @@ export const metadata: Metadata = pageMetadata({
   image: "/images/portfolio-contrastai-bg.png",
 });
 
+/**
+ * Portfolio Details layout (client feedback 2026-12-14):
+ * left-aligned throughout (not centered), consistent spacing,
+ * alternating white/gray sections, gray media panels instead of
+ * colored gradient imagery, Impact metrics as gray cards.
+ */
+function GrayMediaPanel({ label, large = false }: { label: string; large?: boolean }) {
+  return (
+    <figure
+      role="img"
+      aria-label={label}
+      className="relative w-full aspect-[16/9] rounded-[16px] bg-[#f2f2f2] overflow-hidden flex items-center justify-center"
+    >
+      <div className="flex items-center justify-center gap-[12px] md:gap-[14px] max-w-[85%] bg-white rounded-[16px] px-[28px] py-[22px]">
+        <Image
+          src="/icons/portfolio-contrastai-mark.svg"
+          alt=""
+          width={74}
+          height={84}
+          unoptimized
+          className={`${large ? "h-[56px] sm:h-[72px] lg:h-[84px]" : "h-[48px] sm:h-[64px]"} w-auto object-contain shrink-0`}
+        />
+        <Image
+          src="/icons/portfolio-contrastai-text.svg"
+          alt="ContrastAI"
+          width={240}
+          height={84}
+          unoptimized
+          className={`${large ? "h-[56px] sm:h-[72px] lg:h-[84px]" : "h-[48px] sm:h-[64px]"} w-auto object-contain`}
+        />
+      </div>
+    </figure>
+  );
+}
+
+function SectionHeading({ eyebrow, heading }: { eyebrow: string; heading: string }) {
+  return (
+    <div className="flex flex-col gap-[16px]">
+      <p className="text-[16px] font-medium text-[#ff6a00]">{eyebrow}</p>
+      <h2 className="font-display font-medium text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.1] tracking-[-0.8px] text-[#121212]">
+        {heading}
+      </h2>
+    </div>
+  );
+}
+
 export default function ContrastAiCaseStudyPage() {
   const relatedProjects = PORTFOLIO_PROJECTS.filter(
     (project) => project.slug === "kintsugi" || project.slug === "ollio"
@@ -24,9 +70,11 @@ export default function ContrastAiCaseStudyPage() {
   return (
     <>
       <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: "Portfolio", path: "/portfolio" }, { name: "ContrastAI", path: "/portfolio/contrastai" }]} />
+
+      {/* Hero — left-aligned */}
       <section className="bg-white w-full">
-        <div className="container-page pt-[48px] md:pt-[64px] pb-[48px] md:pb-[72px] flex flex-col gap-[48px]">
-          <Reveal className="flex flex-col gap-[24px] max-w-[820px]">
+        <div className="container-page pt-[48px] md:pt-[64px] pb-[64px] md:pb-[80px] flex flex-col gap-[48px]">
+          <Reveal className="flex flex-col items-start text-left gap-[24px] max-w-[820px]">
             <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff6a00]">
               {CONTRASTAI_CASE_STUDY.title}
             </p>
@@ -54,22 +102,19 @@ export default function ContrastAiCaseStudyPage() {
             ))}
           </Reveal>
 
-          <figure className="relative w-full h-[260px] sm:h-[420px] lg:h-[615px] rounded-[24px] overflow-hidden">
-            <Image src="/images/portfolio-contrastai-bg.png" alt="ContrastAI corporate website homepage designed by Startedge" fill priority sizes="(max-width: 1440px) 100vw, 1360px" className="object-cover" />
-          </figure>
+          <GrayMediaPanel label="ContrastAI corporate website homepage designed by Startedge" large />
         </div>
       </section>
 
-      <section className="bg-white w-full pb-[80px] md:pb-[100px]">
-        <div className="container-page flex justify-center">
-          <div className="w-full max-w-[732px] flex flex-col gap-[56px] md:gap-[72px]">
+      {/* Overview + Challenge — white, left-aligned column */}
+      <section className="bg-white w-full">
+        <div className="container-page pb-[72px] md:pb-[80px]">
+          <div className="w-full max-w-[820px] flex flex-col gap-[56px] md:gap-[72px]">
             <Reveal className="flex flex-col gap-[20px]">
-              <p className="text-[16px] font-medium text-[#ff6a00]">
-                {CONTRASTAI_CASE_STUDY.overview.eyebrow}
-              </p>
-              <h2 className="font-display font-medium text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.1] tracking-[-0.8px] text-[#121212]">
-                {CONTRASTAI_CASE_STUDY.overview.heading}
-              </h2>
+              <SectionHeading
+                eyebrow={CONTRASTAI_CASE_STUDY.overview.eyebrow}
+                heading={CONTRASTAI_CASE_STUDY.overview.heading}
+              />
               <div className="flex flex-col gap-[16px] text-[16px] leading-[1.6] text-[#45474d]">
                 {CONTRASTAI_CASE_STUDY.overview.paragraphs.map((p) => (
                   <p key={p}>{p}</p>
@@ -78,12 +123,10 @@ export default function ContrastAiCaseStudyPage() {
             </Reveal>
 
             <Reveal className="flex flex-col gap-[20px]">
-              <p className="text-[16px] font-medium text-[#ff6a00]">
-                {CONTRASTAI_CASE_STUDY.challenge.eyebrow}
-              </p>
-              <h2 className="font-display font-medium text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.1] tracking-[-0.8px] text-[#121212]">
-                {CONTRASTAI_CASE_STUDY.challenge.heading}
-              </h2>
+              <SectionHeading
+                eyebrow={CONTRASTAI_CASE_STUDY.challenge.eyebrow}
+                heading={CONTRASTAI_CASE_STUDY.challenge.heading}
+              />
               <p className="text-[16px] leading-[1.6] text-[#45474d]">
                 {CONTRASTAI_CASE_STUDY.challenge.intro}
               </p>
@@ -99,33 +142,36 @@ export default function ContrastAiCaseStudyPage() {
               </div>
             </Reveal>
 
-            <figure className="relative w-full h-[220px] sm:h-[320px] md:h-[369px] rounded-[16px] overflow-hidden">
-              <Image src="/images/portfolio-contrastai-bg.png" alt="ContrastAI Architecture & Discovery" fill sizes="(max-width: 800px) 100vw, 732px" className="object-cover" />
-            </figure>
+            <GrayMediaPanel label="ContrastAI architecture and discovery" />
+          </div>
+        </div>
+      </section>
 
+      {/* Approach + Solution — gray section, same left-aligned pattern */}
+      <section className="bg-[#fafafa] w-full">
+        <div className="container-page py-[72px] md:py-[80px]">
+          <div className="w-full max-w-[820px] flex flex-col gap-[56px] md:gap-[72px]">
             <Reveal className="flex flex-col gap-[24px]">
               <div className="flex flex-col gap-[16px]">
-                <p className="text-[16px] font-medium text-[#ff6a00]">
-                  {CONTRASTAI_CASE_STUDY.approach.eyebrow}
-                </p>
-                <h2 className="font-display font-medium text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.1] tracking-[-0.8px] text-[#121212]">
-                  {CONTRASTAI_CASE_STUDY.approach.heading}
-                </h2>
+                <SectionHeading
+                  eyebrow={CONTRASTAI_CASE_STUDY.approach.eyebrow}
+                  heading={CONTRASTAI_CASE_STUDY.approach.heading}
+                />
                 <p className="text-[16px] leading-[1.6] text-[#45474d]">
                   {CONTRASTAI_CASE_STUDY.approach.intro}
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-[16px]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-[16px] items-stretch">
                 {CONTRASTAI_CASE_STUDY.approach.steps.map((step) => (
                   <div
                     key={step.number}
-                    className="bg-[#fafafa] border border-[#f2f2f2] rounded-[16px] p-[20px] flex flex-col gap-[8px]"
+                    className="bg-white border border-[#f2f2f2] rounded-[16px] p-[20px] h-full flex flex-col gap-[8px] transition-transform duration-300 ease-out hover:-translate-y-[4px]"
                   >
                     <p className="font-display font-medium text-[20px] text-[#121212]">
-                      {step.number} — {step.title}
+                      <span className="text-[#ff6a00]">{step.number}</span> — {step.title}
                     </p>
-                    <p className="text-[16px] leading-[1.5] text-[#45474d]">
+                    <p className="text-[16px] leading-[1.5] text-[#45474d] line-clamp-2 min-h-[48px]">
                       {step.description}
                     </p>
                   </div>
@@ -134,12 +180,10 @@ export default function ContrastAiCaseStudyPage() {
             </Reveal>
 
             <Reveal className="flex flex-col gap-[20px]">
-              <p className="text-[16px] font-medium text-[#ff6a00]">
-                {CONTRASTAI_CASE_STUDY.solution.eyebrow}
-              </p>
-              <h2 className="font-display font-medium text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.1] tracking-[-0.8px] text-[#121212]">
-                {CONTRASTAI_CASE_STUDY.solution.heading}
-              </h2>
+              <SectionHeading
+                eyebrow={CONTRASTAI_CASE_STUDY.solution.eyebrow}
+                heading={CONTRASTAI_CASE_STUDY.solution.heading}
+              />
               <div className="flex flex-col gap-[16px] text-[16px] leading-[1.6] text-[#45474d]">
                 {CONTRASTAI_CASE_STUDY.solution.paragraphs.map((p) => (
                   <p key={p}>{p}</p>
@@ -157,42 +201,44 @@ export default function ContrastAiCaseStudyPage() {
               </div>
             </Reveal>
 
-            <div className="flex flex-col gap-[24px]">
-              <figure className="relative w-full h-[220px] sm:h-[320px] md:h-[369px] rounded-[16px] overflow-hidden">
-                <Image src="/images/portfolio-contrastai-bg.png" alt="ContrastAI responsive website interface — desktop view" fill sizes="(max-width: 800px) 100vw, 732px" className="object-cover" />
-              </figure>
-              <figure className="relative w-full h-[220px] sm:h-[320px] md:h-[369px] rounded-[16px] overflow-hidden">
-                <Image src="/images/portfolio-contrastai-bg.png" alt="ContrastAI responsive website interface — mobile view" fill sizes="(max-width: 800px) 100vw, 732px" className="object-cover" />
-              </figure>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-[16px]">
+              <GrayMediaPanel label="ContrastAI responsive website interface — desktop view" />
+              <GrayMediaPanel label="ContrastAI responsive website interface — mobile view" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Impact — small eyebrow, title, three gray metric cards */}
+      <section className="bg-white w-full">
+        <div className="container-page py-[72px] md:py-[80px]">
+          <Reveal className="w-full max-w-[820px] flex flex-col gap-[24px]">
+            <SectionHeading
+              eyebrow={CONTRASTAI_CASE_STUDY.impact.eyebrow}
+              heading={CONTRASTAI_CASE_STUDY.impact.heading}
+            />
+            <div className="flex flex-col gap-[16px] text-[16px] leading-[1.6] text-[#45474d]">
+              {CONTRASTAI_CASE_STUDY.impact.paragraphs.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
             </div>
 
-            <Reveal className="flex flex-col gap-[24px]">
-              <p className="text-[16px] font-medium text-[#ff6a00]">
-                {CONTRASTAI_CASE_STUDY.impact.eyebrow}
-              </p>
-              <div className="flex flex-col gap-[16px] text-[16px] leading-[1.6] text-[#45474d]">
-                {CONTRASTAI_CASE_STUDY.impact.paragraphs.map((p) => (
-                  <p key={p}>{p}</p>
-                ))}
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-[16px] pt-[12px]">
-                {CONTRASTAI_CASE_STUDY.impact.metrics.map((metric) => (
-                  <div
-                    key={metric.label}
-                    className="bg-[#fafafa] border border-[#f2f2f2] rounded-[16px] p-[24px] flex flex-col gap-[8px]"
-                  >
-                    <p className="font-display font-medium tabular-nums text-[40px] md:text-[48px] leading-[1.1] tracking-[-1.2px] text-[#ff6a00]">
-                      {metric.value}
-                    </p>
-                    <p className="text-[16px] font-medium text-[#121212]">
-                      {metric.label}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </Reveal>
-          </div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-[16px] pt-[12px] items-stretch">
+              {CONTRASTAI_CASE_STUDY.impact.metrics.map((metric) => (
+                <div
+                  key={metric.label}
+                  className="bg-[#f2f2f2] rounded-[16px] p-[24px] h-full flex flex-col gap-[8px] transition-transform duration-300 ease-out hover:-translate-y-[4px]"
+                >
+                  <p className="font-display font-medium tabular-nums text-[40px] md:text-[48px] leading-[1.1] tracking-[-1.2px] text-[#ff6a00]">
+                    {metric.value}
+                  </p>
+                  <p className="text-[16px] font-medium text-[#121212]">
+                    {metric.label}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </Reveal>
         </div>
       </section>
 
@@ -207,9 +253,11 @@ export default function ContrastAiCaseStudyPage() {
             </ButtonLink>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-[24px]">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-[24px] items-stretch">
             {relatedProjects.map((project) => (
-              <PortfolioCard key={project.slug} project={project} />
+              <Reveal key={project.slug} className="h-full">
+                <PortfolioCard project={project} />
+              </Reveal>
             ))}
           </div>
         </div>

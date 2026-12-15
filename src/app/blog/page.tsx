@@ -32,10 +32,10 @@ export default function BlogPage() {
           </Reveal>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[20px]">
             {BLOG_POSTS.map((post, index) => (
-              <Reveal key={post.slug} delay={(index % 3) * 0.05}>
+              <Reveal key={post.slug} delay={(index % 3) * 0.05} className="h-full">
                 <Link
                   href={`/blog/${post.slug}`}
-                  className="group flex h-full flex-col overflow-hidden rounded-[20px] border border-[#f2f2f2] bg-white hover:border-[#ff6a00] transition-colors"
+                  className="group flex h-full flex-col overflow-hidden rounded-[20px] border border-[#f2f2f2] bg-white transition-transform duration-300 ease-out hover:-translate-y-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6a00]"
                 >
                   <span className="relative block aspect-[16/10] w-full overflow-hidden">
                     <Image
@@ -50,10 +50,10 @@ export default function BlogPage() {
                     <span className="text-[14px] font-medium text-[#ff6a00]">
                       {post.category} · {post.readingTime}
                     </span>
-                    <span className="font-display font-medium text-[22px] leading-[1.2] tracking-[-0.3px] text-[#121212]">
+                    <span className="font-display font-medium text-[22px] leading-[1.2] tracking-[-0.3px] text-[#121212] group-hover:text-[#ff6a00] transition-colors line-clamp-2 min-h-[53px]">
                       {post.h1}
                     </span>
-                    <span className="text-[15px] leading-[1.55] text-[#45474d]">
+                    <span className="text-[15px] leading-[1.55] text-[#45474d] line-clamp-2 min-h-[46px]">
                       {post.description}
                     </span>
                   </span>

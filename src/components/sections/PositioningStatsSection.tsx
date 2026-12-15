@@ -1,4 +1,5 @@
 import { Reveal } from "@/components/ui/Reveal";
+import { CountUp } from "@/components/ui/CountUp";
 
 interface StatItem {
   value: string;
@@ -40,7 +41,7 @@ export function PositioningStatsSection({
               }`}
             >
               <p className="font-display font-medium tabular-nums text-[clamp(2.5rem,4.5vw,3.5rem)] leading-[1.1] tracking-[-1.4px] text-[#121212]">
-                {stat.value}
+                <CountUp value={stat.value} />
               </p>
               <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d]">
                 {stat.label}
