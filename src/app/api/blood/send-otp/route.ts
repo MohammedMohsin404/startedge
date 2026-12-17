@@ -1,16 +1,9 @@
 import { NextResponse } from "next/server";
 import { createOtpChallenge, refreshOtpChallenge } from "@/lib/server/otp";
 import { normalizeBangladeshMobile } from "@/lib/server/phone";
+import { getClientIp } from "@/lib/server/request";
 import { dispatchOtpSms } from "@/lib/server/sms-adapter";
 import { resendOtpSchema, sendOtpSchema } from "@/lib/server/validation";
-
-function getClientIp(request: Request): string {
-  const forwarded = request.headers.get("x-forwarded-for");
-  if (forwarded) {
-    return forwarded.split(",")[0]?.trim() || "unknown";
-  }
-  return request.headers.get("x-real-ip") || "unknown";
-}
 
 export async function POST(request: Request) {
   try {

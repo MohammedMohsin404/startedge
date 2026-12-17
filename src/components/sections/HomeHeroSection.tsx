@@ -101,6 +101,7 @@ export function HomeHeroSection() {
                           width={20}
                           height={24}
                           unoptimized
+                          loading="eager"
                           className="h-[24px] w-auto object-contain"
                         />
                         <Image
@@ -109,6 +110,7 @@ export function HomeHeroSection() {
                           width={84}
                           height={24}
                           unoptimized
+                          loading="eager"
                           className="h-[24px] w-auto object-contain"
                         />
                       </div>

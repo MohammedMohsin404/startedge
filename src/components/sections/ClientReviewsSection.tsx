@@ -27,6 +27,7 @@ function ReviewCard({ review }: { review: ReviewItem }) {
           src={review.backgroundImage}
           alt={`${review.author}, ${review.role}`}
           fill
+          loading="eager"
           sizes="360px"
           className="object-cover"
         />
@@ -46,6 +47,7 @@ function ReviewCard({ review }: { review: ReviewItem }) {
             width={32}
             height={38}
             unoptimized
+            loading="eager"
             className="w-[32px] h-[38px] object-contain shrink-0"
           />
         </div>
@@ -57,15 +59,16 @@ function ReviewCard({ review }: { review: ReviewItem }) {
     <article className="review-card shrink-0 w-[320px] sm:w-[360px] h-[413px] bg-white border border-[#f2f2f2] rounded-[16px] p-[24px] flex flex-col items-start justify-between gap-4">
       <div className="flex flex-col gap-[20px] items-start w-full">
         {review.avatar && (
-          <div className="relative w-[40px] h-[40px] rounded-full overflow-hidden shrink-0">
-            <Image
-              src={review.avatar}
-              alt={review.author}
-              fill
-              sizes="40px"
-              className="object-cover"
-            />
-          </div>
+            <div className="relative w-[40px] h-[40px] rounded-full overflow-hidden shrink-0">
+              <Image
+                src={review.avatar}
+                alt={review.author}
+                fill
+                loading="eager"
+                sizes="40px"
+                className="object-cover"
+              />
+            </div>
         )}
         <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#121212]">
           {review.quote}
@@ -87,6 +90,7 @@ function ReviewCard({ review }: { review: ReviewItem }) {
           width={32}
           height={38}
           unoptimized
+          loading="eager"
           className="w-[32px] h-[38px] object-contain shrink-0"
         />
       </div>

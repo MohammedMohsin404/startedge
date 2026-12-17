@@ -101,7 +101,7 @@ export default async function ServiceDetailPage({
                   See pricing
                 </ButtonLink>
               </div>
-              <p className="text-[15px] text-[#5e626d]">
+              <p className="text-[14px] font-medium tracking-[-0.028px] text-[#5e626d]">
                 Based in Jatrabari, Dhaka · Serving businesses across Bangladesh ·{" "}
                 <a href={SITE_CONFIG.contact.phoneHref} className="font-medium text-[#121212] hover:text-[#ff672c]">
                   {SITE_CONFIG.contact.phone}
@@ -180,13 +180,13 @@ export default async function ServiceDetailPage({
               <li key={step.title} className="bg-[#1a1a1a] border border-white/10 rounded-[16px] p-[24px] h-full flex flex-col gap-[10px] transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-[4px] hover:shadow-[0_12px_32px_rgba(0,0,0,0.35)]">
                 <span className="font-display font-medium text-[28px] leading-[1.1] tracking-[-0.5px] text-[#ff672c] tabular-nums">{index + 1}</span>
                 <h3 className="font-display font-medium text-[20px]">{step.title}</h3>
-                <p className="text-[15px] leading-[1.55] text-[#e0e0e0] min-h-[70px]">{step.text}</p>
+                <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#e0e0e0] min-h-[70px]">{step.text}</p>
               </li>
             ))}
           </ol>
-          <Reveal className="bg-white text-[#121212] rounded-[20px] p-[28px] md:p-[36px] flex flex-col md:flex-row md:items-center justify-between gap-[24px]">
+          <Reveal className="bg-white text-[#121212] rounded-[24px] p-[28px] md:p-[36px] flex flex-col md:flex-row md:items-center justify-between gap-[24px]">
             <div className="flex flex-col gap-[10px] max-w-[720px]">
-              <h2 className="font-display font-medium text-[26px] leading-[1.15] tracking-[-0.5px]">{service.priceHeading}</h2>
+              <h2 className="font-display font-medium text-[24px] md:text-[32px] leading-[1.1] tracking-[-0.32px]">{service.priceHeading}</h2>
               <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d]">{service.priceText}</p>
             </div>
             <ButtonLink href={`/contact?service=${service.slug}`} variant="primary" size="lg" className="shrink-0">
@@ -207,7 +207,7 @@ export default async function ServiceDetailPage({
             {related.map((item) => (
               <Link key={item.slug} href={`/services/${item.slug}`} className="group bg-white border border-[#f2f2f2] rounded-[16px] p-[24px] h-full flex flex-col gap-[8px] transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-[4px] hover:shadow-[0_12px_32px_rgba(18,18,18,0.06)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff672c]">
                 <span className="font-display font-medium text-[20px] leading-[1.2] text-[#121212] group-hover:text-[#ff672c] transition-colors">{item.name}</span>
-                <span className="text-[15px] leading-[1.55] text-[#45474d] min-h-[46px]">{item.description}</span>
+                <span className="text-[16px] leading-[1.5] tracking-[-0.032px] text-[#45474d] min-h-[48px]">{item.description}</span>
               </Link>
             ))}
           </div>

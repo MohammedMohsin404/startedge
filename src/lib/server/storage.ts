@@ -1,7 +1,10 @@
 import { promises as fs } from "node:fs";
+import os from "node:os";
 import path from "node:path";
 
-const DATA_DIR = path.join(process.cwd(), ".data");
+const DATA_DIR = process.env.VERCEL
+  ? path.join(os.tmpdir(), ".startedge-data")
+  : path.join(process.cwd(), ".data");
 
 const globalMemoryFallback = globalThis as unknown as {
   __startedgeStore?: Map<string, unknown[]>;

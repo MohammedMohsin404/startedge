@@ -7,6 +7,7 @@ import { ActionButton } from "@/components/ui/Buttons";
 
 const SERVICE_OPTIONS = [
   { value: "Web Development", label: "Web Development" },
+  { value: "E-commerce Website Development", label: "E-commerce Website Development" },
   { value: "UI/UX Design", label: "UI/UX Design" },
   { value: "Digital Marketing", label: "Digital Marketing" },
   { value: "SEO Optimization", label: "SEO Optimization" },
@@ -31,9 +32,11 @@ const PLAN_TO_DEFAULT_MESSAGE: Record<string, { service: string; message: string
 
 const SERVICE_PARAM_MAP: Record<string, string> = {
   "web-development": "Web Development",
+  "ecommerce-website-development": "E-commerce Website Development",
   "digital-marketing": "Digital Marketing",
   "website-maintenance": "Website Maintenance",
   "seo-optimization": "SEO Optimization",
+  "seo-services": "SEO Optimization",
   "ui-ux-design": "UI/UX Design",
 };
 

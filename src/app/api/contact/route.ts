@@ -1,8 +1,12 @@
 import crypto from "node:crypto";
 import { NextResponse } from "next/server";
 import { forwardContactInquiry } from "@/lib/server/contact-adapter";
+import { consumeSlidingWindowLimit, getClientIp } from "@/lib/server/request";
 import { appendJsonRecord } from "@/lib/server/storage";
 import { contactInquirySchema } from "@/lib/server/validation";
+
+const CONTACT_WINDOW_MS = 10 * 60 * 1000;
+const MAX_CONTACT_SUBMISSIONS_PER_IP = 5;
 
 export async function POST(request: Request) {
   try {
@@ -35,6 +39,24 @@ export async function POST(request: Request) {
       });
     }
 
+    const rate = await consumeSlidingWindowLimit({
+      storeFile: "contact-rate-limits.json",
+      key: `contact:${getClientIp(request)}`,
+      maxHits: MAX_CONTACT_SUBMISSIONS_PER_IP,
+      windowMs: CONTACT_WINDOW_MS,
+    });
+
+    if (!rate.allowed) {
+      return NextResponse.json(
+        {
+          ok: false,
+          message:
+            "Too many inquiries submitted recently. Please try again in a few minutes.",
+        },
+        { status: 429 }
+      );
+    }
+
     const record = {
       id: crypto.randomUUID(),
       name: parsed.data.name,
@@ -57,7 +79,7 @@ export async function POST(request: Request) {
         delivery.mode === "webhook"
           ? "Thank you for contacting Startedge. Our team has received your inquiry and will reply shortly."
           : process.env.NODE_ENV === "production"
-            ? "Thank you for contacting Startedge. Your inquiry has been received. Our team will contact you shortly."
+            ? "Thank you for contacting Startedge. Your inquiry was validated and logged (configure CONTACT_WEBHOOK_URL for live CRM forwarding)."
             : "Thank you for contacting Startedge. Your inquiry was saved locally in development mode (no live CRM/email webhook is configured in this environment).",
     });
   } catch {

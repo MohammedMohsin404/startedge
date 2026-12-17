@@ -52,7 +52,7 @@ export default function ServicesPage() {
                   <div key={copy} className="flex flex-col gap-[16px] pb-[16px]">
                     {HERO_MOSAIC_COL_1.map((imgSrc) => (
                       <div key={imgSrc} className="relative h-[197px] w-full rounded-[16px] overflow-hidden shrink-0">
-                        <Image src={imgSrc} alt="" fill sizes="247px" className="object-cover" />
+                        <Image src={imgSrc} alt="" fill loading="eager" sizes="247px" className="object-cover" />
                       </div>
                     ))}
                   </div>
@@ -94,7 +94,7 @@ export default function ServicesPage() {
                   <div key={copy} className="flex flex-col gap-[16px] pb-[16px]">
                     {HERO_MOSAIC_COL_2.map((imgSrc) => (
                       <div key={imgSrc} className="relative h-[197px] w-full rounded-[16px] overflow-hidden shrink-0">
-                        <Image src={imgSrc} alt="" fill sizes="247px" className="object-cover" />
+                        <Image src={imgSrc} alt="" fill loading="eager" sizes="247px" className="object-cover" />
                       </div>
                     ))}
                   </div>
@@ -114,7 +114,7 @@ export default function ServicesPage() {
                         src={imgSrc}
                         alt={["Web development project by Startedge in Dhaka", "UI UX design work by Startedge", "Digital marketing campaign by Startedge"][idx]}
                         fill
-                        priority={idx === 0}
+                        loading="eager"
                         sizes="45vw"
                         className="object-cover"
                       />
@@ -128,6 +128,7 @@ export default function ServicesPage() {
                         src={imgSrc}
                         alt={["Digital marketing analytics dashboard", "SEO optimization work by Startedge", "Website maintenance and support by Startedge"][idx]}
                         fill
+                        loading="eager"
                         sizes="45vw"
                         className="object-cover"
                       />

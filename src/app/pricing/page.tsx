@@ -51,18 +51,20 @@ export default function PricingPage() {
         }}
       />
       <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: "Pricing", path: "/pricing" }]} />
-      <section className="bg-white w-full">
-        <div className="container-page pt-[32px] md:pt-[48px] pb-[64px] md:pb-[80px] flex flex-col items-start text-left gap-[16px]">
-          <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff672c]">Pricing in Bangladesh</p>
-          <h1 className="font-display font-medium text-[clamp(2.375rem,4.5vw,4rem)] leading-[1.1] tracking-[-1.6px] text-[#121212] max-w-[820px]">
-            Website Packages from ৳15,000
-          </h1>
-          <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d] max-w-[720px]">
-            Startedge website packages start at ৳15,000 for Basic (up to 5 pages) and ৳35,000
-            for Professional (up to 10 pages with CMS). Most websites are completed within
-            7–14 business days. No hidden pricing games — scope and price are confirmed in
-            writing before work begins.
-          </p>
+      <section className="bg-[#fafafa] w-full">
+        <div className="container-page py-[64px] md:py-[80px] flex flex-col items-start text-left gap-[16px]">
+          <Reveal className="flex flex-col items-start gap-[16px] max-w-[877px]">
+            <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff672c]">Pricing in Bangladesh</p>
+            <h1 className="font-display font-medium text-[clamp(2.375rem,4.5vw,4rem)] leading-[1.1] tracking-[-1.6px] text-[#121212]">
+              Website Packages from ৳15,000
+            </h1>
+            <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d] max-w-[628px]">
+              Startedge website packages start at ৳15,000 for Basic (up to 5 pages) and ৳35,000
+              for Professional (up to 10 pages with CMS). Most websites are completed within
+              7–14 business days. No hidden pricing games — scope and price are confirmed in
+              writing before work begins.
+            </p>
+          </Reveal>
         </div>
       </section>
 
