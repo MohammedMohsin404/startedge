@@ -1,7 +1,12 @@
 import Link from "next/link";
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
 
-type ButtonVariant = "primary" | "outline" | "white-solid" | "white-outline";
+type ButtonVariant =
+  | "primary"
+  | "outline"
+  | "white-solid"
+  | "white-outline"
+  | "orange-outline";
 type ButtonSize = "sm" | "md" | "lg";
 
 /**
@@ -20,6 +25,11 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
     "bg-white border border-white text-[#121212] hover:text-[#ff6a00] focus-visible:ring-white",
   "white-outline":
     "bg-white border border-white text-[#121212] hover:text-[#ff6a00] focus-visible:ring-white",
+  /* Hero-only "View our work" (user instruction 2026-12-18): orange
+     border at rest, fills orange with white text on hover. The base
+     transition-all duration-200 animates background + text color. */
+  "orange-outline":
+    "bg-white border border-[#FF6A00] text-[#121212] hover:bg-[#FF6A00] hover:text-white focus-visible:ring-[#FF6A00]",
 };
 
 /* Button height brought to ~45px per client feedback (was 37px in Figma). */

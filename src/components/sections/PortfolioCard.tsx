@@ -7,7 +7,79 @@ import type { PortfolioProject } from "@/data/portfolio";
  * cards — plain gray background, same aspect ratio on every card,
  * slight pop on hover only, description clamped to 2 lines.
  */
-export function PortfolioCard({ project }: { project: PortfolioProject }) {
+export function PortfolioCard({
+  project,
+  variant = "default",
+  wide = false,
+}: {
+  project: PortfolioProject;
+  variant?: "default" | "figma-home";
+  wide?: boolean;
+}) {
+  if (variant === "figma-home") {
+    /*
+     * Homepage "Our Portfolio" — pixel-matched to Figma copy file
+     * gYK5c9EutcnptYVANkFr2B, section node 41:119 (1440px frame):
+     * image area 652x547 (wide card 959x547), radius 16, padding 24,
+     * logo centered at 84px height with no pill, 24px gap to text,
+     * title 24px #121212, description 16px #45474d, 8px text gap.
+     * Card background is the Figma gradient image from project data.
+     */
+    return (
+      <article className="group flex flex-col gap-[24px] w-full">
+        <Link
+          href={project.href}
+          aria-label={`${project.client} — ${project.title}`}
+          className={`relative w-full ${
+            wide
+              ? "aspect-[652/547] lg:aspect-auto lg:w-[959px] lg:max-w-full lg:h-[547px]"
+              : "aspect-[652/547] lg:aspect-auto lg:h-[547px]"
+          } rounded-[16px] p-[24px] overflow-hidden flex items-center justify-center transition-transform duration-300 ease-out group-hover:-translate-y-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6a00]`}
+        >
+          <Image
+            src={project.backgroundImage}
+            alt=""
+            fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1440px) 50vw, 959px"
+            className="object-cover rounded-[16px]"
+          />
+          <div className="relative z-10 flex items-center justify-center gap-[14px] max-w-[90%]">
+            <Image
+              src={project.logoMark}
+              alt=""
+              width={74}
+              height={84}
+              unoptimized
+              className="h-[48px] sm:h-[64px] lg:h-[84px] w-auto object-contain shrink-0"
+            />
+            <Image
+              src={project.logoText}
+              alt={project.client}
+              width={240}
+              height={84}
+              unoptimized
+              className="h-[48px] sm:h-[64px] lg:h-[84px] w-auto object-contain"
+            />
+          </div>
+        </Link>
+
+        <div className="flex flex-col gap-[8px]">
+          <h3 className="font-display font-medium text-[24px] leading-[1.1] tracking-[-0.24px] text-[#121212]">
+            <Link
+              href={project.href}
+              className="hover:text-[#ff6a00] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6a00] rounded"
+            >
+              {project.title}
+            </Link>
+          </h3>
+          <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d]">
+            {project.description}
+          </p>
+        </div>
+      </article>
+    );
+  }
+
   return (
     <article className="group flex flex-col gap-[24px] w-full h-full">
       <Link

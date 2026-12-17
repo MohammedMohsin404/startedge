@@ -73,7 +73,7 @@ export function HomeHeroSection() {
                 <ButtonLink href={HERO_DATA.primaryCta.href} variant="primary" size="lg">
                   {HERO_DATA.primaryCta.label}
                 </ButtonLink>
-                <ButtonLink href={HERO_DATA.secondaryCta.href} variant="outline" size="lg">
+                <ButtonLink href={HERO_DATA.secondaryCta.href} variant="orange-outline" size="lg">
                   {HERO_DATA.secondaryCta.label}
                 </ButtonLink>
               </div>
