@@ -173,6 +173,12 @@ body {
   animation: ticker-x 30s linear infinite;
 }
 
+/* Client Reviews card ticker (user instruction 2026-12-18) — slower
+   than the logo ticker so quotes stay readable while moving. */
+.animate-ticker-reviews {
+  animation: ticker-x 60s linear infinite;
+}
+
 .animate-ticker-y {
   animation: ticker-y 36s linear infinite;
 }
@@ -182,6 +188,7 @@ body {
 }
 
 .ticker-hover-pause:hover .animate-ticker-x,
+.ticker-hover-pause:hover .animate-ticker-reviews,
 .ticker-hover-pause:hover .animate-ticker-y,
 .ticker-hover-pause:hover .animate-ticker-y-reverse {
   animation-play-state: paused;

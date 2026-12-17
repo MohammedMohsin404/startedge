@@ -6,7 +6,8 @@ type ButtonVariant =
   | "outline"
   | "white-solid"
   | "white-outline"
-  | "orange-outline";
+  | "orange-outline"
+  | "white-orange";
 type ButtonSize = "sm" | "md" | "lg";
 
 /**
@@ -30,6 +31,10 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
      transition-all duration-200 animates background + text color. */
   "orange-outline":
     "bg-white border border-[#FF6A00] text-[#121212] hover:bg-[#FF6A00] hover:text-white focus-visible:ring-[#FF6A00]",
+  /* Pricing Basic plan (user instruction 2026-12-18): secondary style,
+     white background with orange text; subtle tint on hover. */
+  "white-orange":
+    "bg-white border border-white text-[#ff6a00] hover:bg-[#fff3eb] hover:border-[#fff3eb] hover:text-[#f2581d] focus-visible:ring-[#ff6a00]",
 };
 
 /* Button height brought to ~45px per client feedback (was 37px in Figma). */

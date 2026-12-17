@@ -13,10 +13,10 @@ export function PortfolioCard({
   wide = false,
 }: {
   project: PortfolioProject;
-  variant?: "default" | "figma-home";
+  variant?: "default" | "figma-home" | "figma-page";
   wide?: boolean;
 }) {
-  if (variant === "figma-home") {
+  if (variant === "figma-home" || variant === "figma-page") {
     /*
      * Homepage "Our Portfolio" — pixel-matched to Figma copy file
      * gYK5c9EutcnptYVANkFr2B, section node 41:119 (1440px frame):
@@ -72,7 +72,11 @@ export function PortfolioCard({
               {project.title}
             </Link>
           </h3>
-          <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d]">
+          <p
+            className={`text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d] ${
+              variant === "figma-page" ? "max-w-[568px]" : ""
+            }`}
+          >
             {project.description}
           </p>
         </div>

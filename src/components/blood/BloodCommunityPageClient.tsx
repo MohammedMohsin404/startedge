@@ -50,7 +50,7 @@ export function BloodCommunityPageClient() {
                   {BLOOD_COMMUNITY_DATA.hero.needBloodLabel}
                 </ActionButton>
                 <ActionButton
-                  variant="primary"
+                  variant="outline"
                   size="lg"
                   onClick={() => setOpenModal("donor")}
                   className="w-full sm:w-[200px]"

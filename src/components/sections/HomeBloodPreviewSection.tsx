@@ -43,7 +43,7 @@ export function HomeBloodPreviewSection() {
                 {HOME_BLOOD_PREVIEW.needBloodLabel}
               </ActionButton>
               <ActionButton
-                variant="primary"
+                variant="outline"
                 size="sm"
                 onClick={() => setOpenModal("donor")}
                 className="w-full"

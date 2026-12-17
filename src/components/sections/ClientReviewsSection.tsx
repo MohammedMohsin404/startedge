@@ -1,112 +1,137 @@
 import Image from "next/image";
-import { CLIENT_REVIEWS_DATA } from "@/data/home";
+import { CLIENT_REVIEWS_DATA, type ReviewItem } from "@/data/home";
 import { Reveal } from "@/components/ui/Reveal";
 
-export function ClientReviewsSection() {
+/**
+ * Client Reviews — look & feel pixel-matched to Figma copy file
+ * gYK5c9EutcnptYVANkFr2B, homepage section node 91:167 (1440 frame):
+ * bg #fafafa, py 80, header eyebrow #ff672c 16px + title 48px/546px,
+ * 80px gap to cards; cards 360x413, p 24, radius 16, white bg with
+ * #f2f2f2 border (photo card: image + black 40% overlay), avatar 40px,
+ * quote 16px #121212, author 16px medium, role 16px regular #45474d
+ * (#e8e8e8 on photo), logomark 32px wide, 24px card gap, edge fades.
+ * User instruction 2026-12-18: all cards move as a continuous ticker
+ * (seamless loop, pause on hover, reduced-motion respected via the
+ * global rule in globals.css). Review content unchanged.
+ */
+function ReviewCard({ review }: { review: ReviewItem }) {
+  if (review.variant === "photo" && review.backgroundImage) {
+    return (
+      <article className="relative shrink-0 w-[320px] sm:w-[360px] h-[413px] rounded-[16px] p-[24px] overflow-hidden flex flex-col justify-end">
+        <Image
+          src={review.backgroundImage}
+          alt={`${review.author}, ${review.role}`}
+          fill
+          sizes="360px"
+          className="object-cover"
+        />
+        <div aria-hidden="true" className="absolute inset-0 bg-black/40" />
+        <div className="relative z-10 flex items-center justify-between gap-4 w-full">
+          <div>
+            <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-white">
+              {review.author}
+            </p>
+            <p className="text-[16px] font-normal leading-[1.5] tracking-[-0.032px] text-[#e8e8e8]">
+              {review.role}
+            </p>
+          </div>
+          <Image
+            src={review.logo}
+            alt={review.logoAlt}
+            width={32}
+            height={38}
+            unoptimized
+            className="w-[32px] h-[38px] object-contain shrink-0"
+          />
+        </div>
+      </article>
+    );
+  }
+
   return (
-    <section className="bg-[#fafafa] w-full overflow-hidden">
-      <div className="container-page py-[72px] md:py-[80px] flex flex-col gap-[48px] md:gap-[80px]">
+    <article className="shrink-0 w-[320px] sm:w-[360px] h-[413px] bg-white border border-[#f2f2f2] rounded-[16px] p-[24px] flex flex-col items-start justify-between gap-4">
+      <div className="flex flex-col gap-[20px] items-start w-full">
+        {review.avatar && (
+          <div className="relative w-[40px] h-[40px] rounded-full overflow-hidden shrink-0">
+            <Image
+              src={review.avatar}
+              alt={review.author}
+              fill
+              sizes="40px"
+              className="object-cover"
+            />
+          </div>
+        )}
+        <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#121212]">
+          {review.quote}
+        </p>
+      </div>
+
+      <div className="flex items-center justify-between gap-4 w-full">
+        <div>
+          <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#121212]">
+            {review.author}
+          </p>
+          <p className="text-[16px] font-normal leading-[1.5] tracking-[-0.032px] text-[#45474d]">
+            {review.role}
+          </p>
+        </div>
+        <Image
+          src={review.logo}
+          alt={review.logoAlt}
+          width={32}
+          height={38}
+          unoptimized
+          className="w-[32px] h-[38px] object-contain shrink-0"
+        />
+      </div>
+    </article>
+  );
+}
+
+export function ClientReviewsSection() {
+  /* One ticker half repeats the set twice so it always covers the
+     viewport; the track holds two identical halves and translates
+     -50% for a seamless loop. The second half is aria-hidden. */
+  const half = [...CLIENT_REVIEWS_DATA.items, ...CLIENT_REVIEWS_DATA.items];
+
+  return (
+    <section className="bg-[#fafafa] w-full overflow-hidden py-[72px] md:py-[80px]">
+      <div className="container-page">
         <Reveal className="flex flex-col items-start gap-[16px]">
-          <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff6a00]">
+          <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff672c]">
             {CLIENT_REVIEWS_DATA.eyebrow}
           </p>
           <h2 className="font-display font-medium text-[clamp(2rem,4vw,3rem)] leading-[1.1] tracking-[-1.2px] text-[#121212] max-w-[546px]">
             {CLIENT_REVIEWS_DATA.heading}
           </h2>
         </Reveal>
+      </div>
 
-        <div className="relative -mx-5 px-5 md:mx-0 md:px-0">
-          <div className="flex gap-[24px] overflow-x-auto pb-2 snap-x snap-mandatory xl:overflow-visible">
-            {CLIENT_REVIEWS_DATA.items.map((review) => {
-              if (review.variant === "photo" && review.backgroundImage) {
-                return (
-                  <article
-                    key={review.id}
-                    className="relative snap-start shrink-0 w-[300px] sm:w-[340px] xl:w-[360px] h-[390px] sm:h-[413px] rounded-[16px] p-[24px] overflow-hidden flex flex-col justify-end"
-                  >
-                    <Image
-                      src={review.backgroundImage}
-                      alt={`${review.author}, ${review.role}`}
-                      fill
-                      sizes="360px"
-                      className="object-cover"
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="absolute inset-0 bg-[#000000]/40"
-                    />
-                    <div className="relative z-10 flex items-center justify-between gap-4 w-full">
-                      <div>
-                        <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-white">
-                          {review.author}
-                        </p>
-                        <p className="text-[14px] font-medium leading-[1.5] tracking-[-0.028px] text-[#e0e0e0]">
-                          {review.role}
-                        </p>
-                      </div>
-                      <Image
-                        src={review.logo}
-                        alt={review.logoAlt}
-                        width={88}
-                        height={28}
-                        unoptimized
-                        className="h-[28px] w-auto object-contain shrink-0"
-                      />
-                    </div>
-                  </article>
-                );
-              }
-
-              return (
-                <article
-                  key={review.id}
-                  className="snap-start shrink-0 w-[300px] sm:w-[340px] xl:w-[360px] h-[390px] sm:h-[413px] bg-white border border-[#f2f2f2] rounded-[16px] p-[24px] flex flex-col items-start justify-between gap-4"
-                >
-                  <div className="flex flex-col gap-[20px] items-start w-full">
-                    {review.avatar && (
-                      <div className="relative w-[40px] h-[40px] rounded-full overflow-hidden shrink-0">
-                        <Image
-                          src={review.avatar}
-                          alt={review.author}
-                          fill
-                          sizes="40px"
-                          className="object-cover"
-                        />
-                      </div>
-                    )}
-                    <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#121212]">
-                      {review.quote}
-                    </p>
-                  </div>
-
-                  <div className="flex items-center justify-between gap-4 w-full">
-                    <div>
-                      <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#121212]">
-                        {review.author}
-                      </p>
-                      <p className="text-[14px] font-medium leading-[1.5] tracking-[-0.028px] text-[#45474d]">
-                        {review.role}
-                      </p>
-                    </div>
-                    <Image
-                      src={review.logo}
-                      alt={review.logoAlt}
-                      width={88}
-                      height={28}
-                      unoptimized
-                      className="h-[28px] w-auto object-contain shrink-0"
-                    />
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-
-          <div
-            aria-hidden="true"
-            className="hidden xl:block pointer-events-none absolute inset-y-0 -right-[60px] w-[140px] bg-gradient-to-r from-[#fafafa]/0 to-[#fafafa]"
-          />
+      <div className="relative overflow-hidden ticker-hover-pause mt-[48px] md:mt-[80px] pl-5 md:pl-10 xl:pl-[60px]">
+        <div className="flex w-max animate-ticker-reviews">
+          {[0, 1].map((copy) => (
+            <div
+              key={copy}
+              aria-hidden={copy === 1}
+              className="flex gap-[24px] pr-[24px]"
+            >
+              {half.map((review, idx) => (
+                <ReviewCard key={`${copy}-${idx}-${review.id}`} review={review} />
+              ))}
+            </div>
+          ))}
         </div>
+
+        {/* Figma edge fades (317px wide gradient frames, both sides) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-[80px] md:w-[200px] xl:w-[317px] bg-gradient-to-r from-[#fafafa] to-[#fafafa]/0"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-[80px] md:w-[200px] xl:w-[317px] bg-gradient-to-l from-[#fafafa] to-[#fafafa]/0"
+        />
       </div>
     </section>
   );

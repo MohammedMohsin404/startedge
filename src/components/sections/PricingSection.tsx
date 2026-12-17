@@ -128,7 +128,7 @@ export function PricingSection() {
 
                       <ButtonLink
                         href={`/contact?plan=${plan.slug}`}
-                        variant="primary"
+                        variant={plan.id === "basic" ? "white-orange" : "primary"}
                         size="sm"
                         className="w-full mt-auto"
                       >
