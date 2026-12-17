@@ -7,8 +7,8 @@ export function HomeHeroSection() {
   return (
     <section className="bg-white w-full overflow-hidden">
       <div className="container-page pt-[36px] md:pt-[48px] pb-[64px] md:pb-[80px]">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-[40px] lg:gap-[48px] items-center">
-          <Reveal className="lg:col-span-6 flex flex-col gap-[36px] md:gap-[48px] relative">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,694fr)_minmax(0,578fr)] gap-[40px] lg:gap-[48px] items-center">
+          <Reveal className="flex flex-col gap-[36px] md:gap-[48px] relative">
             <div className="flex flex-col gap-[24px]">
               <div className="flex flex-wrap items-center gap-[12px]">
                 <div className="flex items-center -space-x-[12px]">
@@ -59,11 +59,12 @@ export function HomeHeroSection() {
                 </div>
               </div>
 
-              <div className="flex flex-col gap-[16px]">
-                <h1 className="font-display font-medium text-[clamp(2.375rem,4.5vw,4rem)] leading-[1.1] tracking-[-1.6px] text-[#121212]">
+              {/* Figma hero text: heading 694px wide / 64px, subtitle 623px / 16px, 20px gap — both exactly two lines on desktop */}
+              <div className="flex flex-col gap-[20px]">
+                <h1 className="font-display font-medium text-[clamp(2.375rem,4.5vw,4rem)] leading-[1.1] tracking-[-1.6px] text-[#121212] max-w-[694px]">
                   {HERO_DATA.title}
                 </h1>
-                <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d] max-w-[537px]">
+                <p className="text-[16px] lg:text-[15px] xl:text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d] max-w-[623px]">
                   {HERO_DATA.subtitle}
                 </p>
               </div>
@@ -116,7 +117,7 @@ export function HomeHeroSection() {
             </div>
           </Reveal>
 
-          <Reveal delay={0.1} className="lg:col-span-6">
+          <Reveal delay={0.1}>
             <div className="relative w-full aspect-[600/576] rounded-[24px] overflow-hidden bg-[#fafafa]">
               <Image
                 src={HERO_DATA.heroImage}
