@@ -13,13 +13,13 @@ export function HomeBloodPreviewSection() {
 
   return (
     <section className="bg-white w-full">
-      <div className="container-page py-[64px] md:py-[80px]">
+      <div className="container-page py-[72px] md:py-[80px]">
         <Reveal className="bg-[#fafafa] border border-[#f2f2f2] rounded-[24px] p-[20px] md:p-[24px] grid grid-cols-1 lg:grid-cols-12 gap-[28px] items-stretch">
           <div className="lg:col-span-6 flex flex-col justify-between gap-[36px] py-[8px] md:py-[16px]">
             <div className="flex flex-col gap-[16px]">
               <Link
                 href="/blood-community"
-                className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff6a00] w-fit hover:underline"
+                className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff672c] w-fit hover:underline"
               >
                 {HOME_BLOOD_PREVIEW.eyebrow}
               </Link>

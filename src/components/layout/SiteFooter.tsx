@@ -10,7 +10,7 @@ export function SiteFooter() {
           <div className="flex flex-col gap-[24px] max-w-[336px]">
             <Link
               href="/"
-              className="inline-flex items-center gap-[8px] w-fit focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6a00] rounded-md"
+              className="inline-flex items-center gap-[8px] w-fit transition-opacity duration-200 hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff672c] rounded-md"
               aria-label="Startedge home"
             >
               <Image
@@ -32,10 +32,10 @@ export function SiteFooter() {
             </p>
             <address className="not-italic flex flex-col gap-[6px] text-[15px] leading-[1.55] text-[#aeaeae]">
               <span>{SITE_CONFIG.contact.address}</span>
-              <a href={SITE_CONFIG.contact.phoneHref} className="hover:text-white transition-colors w-fit">
+              <a href={SITE_CONFIG.contact.phoneHref} className="hover:text-white transition-colors duration-200 w-fit rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff672c]">
                 {SITE_CONFIG.contact.phone}
               </a>
-              <a href={`mailto:${SITE_CONFIG.contact.email}`} className="hover:text-white transition-colors w-fit">
+              <a href={`mailto:${SITE_CONFIG.contact.email}`} className="hover:text-white transition-colors duration-200 w-fit rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff672c]">
                 {SITE_CONFIG.contact.email}
               </a>
             </address>
@@ -55,7 +55,7 @@ export function SiteFooter() {
                     <li key={link.label}>
                       <Link
                         href={link.href}
-                        className="text-[16px] leading-[1.5] tracking-[-0.2px] text-[#aeaeae] hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6a00] rounded"
+                        className="text-[16px] leading-[1.5] tracking-[-0.2px] text-[#aeaeae] hover:text-white transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff672c] rounded"
                       >
                         {link.label}
                       </Link>

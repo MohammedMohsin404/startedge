@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   useEffect,
   useRef,
@@ -26,7 +26,7 @@ interface BloodModalsProps {
 }
 
 const INPUT_CLASS =
-  "w-full h-[46px] bg-white border border-[#f2f2f2] rounded-[8px] px-[12px] text-[14px] text-[#121212] placeholder:text-[#a4a4a4] focus:outline-none focus:border-[#ff6a00] focus:ring-1 focus:ring-[#ff6a00]";
+  "w-full h-[46px] bg-white border border-[#f2f2f2] rounded-[8px] px-[12px] text-[14px] text-[#121212] placeholder:text-[#a4a4a4] transition-[border-color,box-shadow] duration-200 focus:outline-none focus:border-[#ff672c] focus:ring-1 focus:ring-[#ff672c] hover:border-[#e0e0e0] focus:hover:border-[#ff672c]";
 
 const LABEL_CLASS =
   "font-display font-medium text-[16px] leading-[1.1] tracking-[-0.032px] text-[#121212]";
@@ -82,6 +82,7 @@ function BloodModalContent({
   const [resendCooldown, setResendCooldown] = useState(0);
   const [devPreviewCode, setDevPreviewCode] = useState<string | null>(null);
 
+  const reduceMotion = useReducedMotion();
   const otpInputRefs = useRef<Array<HTMLInputElement | null>>([]);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
 
@@ -308,7 +309,7 @@ function BloodModalContent({
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.2 }}
+      transition={{ duration: reduceMotion ? 0 : 0.2 }}
       className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#171717]/65 backdrop-blur-[2px] overflow-y-auto"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
@@ -321,7 +322,7 @@ function BloodModalContent({
         initial={{ opacity: 0, scale: 0.97, y: 12 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.97, y: 12 }}
-        transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: reduceMotion ? 0 : 0.22, ease: [0.22, 1, 0.36, 1] }}
         className="w-full max-w-[660px] max-h-[92vh] overflow-y-auto bg-[#fafafa] rounded-[24px] p-[24px] sm:p-[32px] shadow-xl flex flex-col gap-[24px] my-auto"
       >
             <div className="flex justify-end w-full">
@@ -330,7 +331,7 @@ function BloodModalContent({
                 type="button"
                 onClick={onClose}
                 aria-label="Close modal"
-                className="w-[36px] h-[36px] -mr-2 -mt-2 rounded-full inline-flex items-center justify-center hover:bg-black/5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6a00]"
+                className="w-[36px] h-[36px] -mr-2 -mt-2 rounded-full inline-flex items-center justify-center hover:bg-black/5 transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff672c]"
               >
                 <Image
                   src="/icons/modal-close.svg"
@@ -373,7 +374,7 @@ function BloodModalContent({
                 {openModal === "request" ? (
                   <>
                     <div className="flex flex-col gap-[20px] pb-[28px] border-b border-[#f2f2f2]">
-                      <h3 className="font-display font-medium text-[24px] leading-[1.1] tracking-[-0.24px] text-[#ff6a00]">
+                      <h3 className="font-display font-medium text-[24px] leading-[1.1] tracking-[-0.24px] text-[#ff672c]">
                         Your Information
                       </h3>
 
@@ -456,7 +457,7 @@ function BloodModalContent({
                     </div>
 
                     <div className="flex flex-col gap-[20px]">
-                      <h3 className="font-display font-medium text-[24px] leading-[1.1] tracking-[-0.24px] text-[#ff6a00]">
+                      <h3 className="font-display font-medium text-[24px] leading-[1.1] tracking-[-0.24px] text-[#ff672c]">
                         Patient Information
                       </h3>
 
@@ -546,7 +547,7 @@ function BloodModalContent({
                         required
                         checked={requestConsent}
                         onChange={(e) => setRequestConsent(e.target.checked)}
-                        className="mt-1 h-4 w-4 rounded border-[#e0e0e0] accent-[#ff6a00]"
+                        className="mt-1 h-4 w-4 rounded border-[#e0e0e0] accent-[#ff672c] transition-shadow duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff672c] cursor-pointer"
                       />
                       <span>
                         I confirm this is a genuine request and consent to mobile OTP verification for donor coordination.
@@ -555,7 +556,7 @@ function BloodModalContent({
                   </>
                 ) : (
                   <div className="flex flex-col gap-[20px]">
-                    <h3 className="font-display font-medium text-[24px] leading-[1.1] tracking-[-0.24px] text-[#ff6a00]">
+                    <h3 className="font-display font-medium text-[24px] leading-[1.1] tracking-[-0.24px] text-[#ff672c]">
                       Your Information
                     </h3>
 
@@ -642,7 +643,7 @@ function BloodModalContent({
                         required
                         checked={donorConsent}
                         onChange={(e) => setDonorConsent(e.target.checked)}
-                        className="mt-1 h-4 w-4 rounded border-[#e0e0e0] accent-[#ff6a00]"
+                        className="mt-1 h-4 w-4 rounded border-[#e0e0e0] accent-[#ff672c] transition-shadow duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff672c] cursor-pointer"
                       />
                       <span>
                         I consent to verifying my mobile number and being contacted privately when my blood group is needed.
@@ -663,7 +664,7 @@ function BloodModalContent({
                     variant="primary"
                     size="lg"
                     disabled={submitting}
-                    className="w-full h-[48px]"
+                    className="w-full h-[45px]"
                   >
                     {submitting ? "Sending verification code..." : activeConfig.submitLabel}
                   </ActionButton>
@@ -722,7 +723,7 @@ function BloodModalContent({
                       onChange={(e) => handleOtpDigitChange(index, e.target.value)}
                       onKeyDown={(e) => handleOtpKeyDown(index, e)}
                       onPaste={handleOtpPaste}
-                      className="w-[44px] h-[48px] sm:w-[48px] sm:h-[48px] bg-white border border-[#e7ebed] rounded-[8px] text-center text-[20px] font-semibold text-[#121212] tabular-nums focus:outline-none focus:border-[#ff6a00] focus:ring-1 focus:ring-[#ff6a00]"
+                      className="w-[44px] h-[48px] sm:w-[48px] sm:h-[48px] bg-white border border-[#e7ebed] rounded-[8px] text-center text-[20px] font-semibold text-[#121212] tabular-nums transition-[border-color,box-shadow] duration-200 hover:border-[#d9d9d9] focus:outline-none focus:border-[#ff672c] focus:ring-1 focus:ring-[#ff672c]"
                     />
                   ))}
                 </fieldset>
@@ -750,7 +751,7 @@ function BloodModalContent({
                       type="button"
                       disabled={resendCooldown > 0 || submitting}
                       onClick={handleResendOtp}
-                      className="text-[#ff6a00] font-medium hover:underline disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                      className="text-[#ff672c] font-medium transition-colors duration-200 hover:underline hover:text-[#f2581d] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                     >
                       {resendCooldown > 0
                         ? `${BLOOD_COMMUNITY_DATA.modals.otp.resendAction} (${resendCooldown}s)`

@@ -5,6 +5,7 @@ import { useState } from "react";
 import { PRICING_SECTION, type PricingTabKey } from "@/data/pricing";
 import { ButtonLink } from "@/components/ui/Buttons";
 import { Reveal } from "@/components/ui/Reveal";
+import { CountUp } from "@/components/ui/CountUp";
 
 export function PricingSection() {
   const [activeTab, setActiveTab] = useState<PricingTabKey>("development");
@@ -13,7 +14,7 @@ export function PricingSection() {
     <section id="pricing" className="bg-[#171717] w-full text-white scroll-mt-[68px]">
       <div className="container-page py-[72px] md:py-[80px] flex flex-col items-center gap-[48px] md:gap-[80px]">
         <Reveal className="flex flex-col items-center text-center gap-[16px] max-w-[568px]">
-          <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff6a00]">
+          <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff672c]">
             {PRICING_SECTION.eyebrow}
           </p>
           <div className="flex flex-col items-center gap-[20px]">
@@ -41,9 +42,9 @@ export function PricingSection() {
                   type="button"
                   aria-selected={selected}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`min-h-[45px] px-[16px] py-[10px] rounded-[8px] text-[14px] font-medium leading-[1.5] tracking-[-0.028px] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6a00] ${
+                  className={`min-h-[45px] px-[16px] py-[10px] rounded-[8px] text-[14px] font-medium leading-[1.5] tracking-[-0.028px] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff672c] ${
                     selected
-                      ? "bg-[#ff6a00] border border-[#ff6a00] text-white"
+                      ? "bg-[#ff672c] border border-[#ff672c] text-white"
                       : "bg-transparent border border-transparent text-[#45474d] hover:text-[#121212]"
                   }`}
                 >
@@ -95,7 +96,7 @@ export function PricingSection() {
                               isLight ? "text-[#121212]" : "text-white"
                             }`}
                           >
-                            {plan.priceDisplay}
+                            <CountUp value={plan.priceDisplay} />
                           </p>
                         </div>
 
@@ -109,10 +110,10 @@ export function PricingSection() {
                                     : "/icons/check-dark-card.svg"
                                 }
                                 alt=""
-                                width={18}
-                                height={18}
+                                width={20}
+                                height={20}
                                 unoptimized
-                                className="w-[18px] h-[18px] shrink-0 mt-[3px]"
+                                className="w-[20px] h-[20px] shrink-0 mt-[2px]"
                               />
                               <span
                                 className={`text-[16px] font-medium leading-[1.5] tracking-[-0.032px] ${
@@ -141,7 +142,7 @@ export function PricingSection() {
             </div>
           ) : (
             <div className="w-full max-w-[766px] bg-[#1a1a1a] border border-white/10 rounded-[24px] p-[28px] md:p-[48px] text-center flex flex-col items-center gap-[24px]">
-              <span className="inline-flex items-center px-[12px] py-[6px] rounded-[8px] bg-[#ff6a00]/15 text-[#ff6a00] text-[14px] font-medium">
+              <span className="inline-flex items-center px-[12px] py-[6px] rounded-[8px] bg-[#ff672c]/15 text-[#ff672c] text-[14px] font-medium">
                 Custom Quote
               </span>
               <h3 className="font-display font-medium text-[28px] md:text-[32px] leading-[1.15] tracking-[-0.6px] text-white max-w-[460px]">

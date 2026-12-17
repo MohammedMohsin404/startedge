@@ -1,5 +1,6 @@
 import type { LegalSection } from "@/data/legal";
 import { SITE_CONFIG } from "@/data/site";
+import { Reveal } from "@/components/ui/Reveal";
 
 interface LegalDocumentProps {
   title: string;
@@ -16,7 +17,7 @@ export function LegalDocument({
     <>
       <section className="bg-[#fafafa] w-full">
         <div className="container-band py-[64px] md:py-[80px] flex flex-col items-center text-center gap-[16px]">
-          <h1 className="font-display font-medium text-[clamp(2.25rem,4.5vw,3.5rem)] leading-[1.1] tracking-[-1.4px] text-[#121212]">
+          <h1 className="font-display font-medium text-[clamp(2rem,4vw,3rem)] leading-[1.1] tracking-[-1.2px] text-[#121212]">
             {title}
           </h1>
           <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d]">
@@ -27,10 +28,11 @@ export function LegalDocument({
       </section>
 
       <section className="bg-white w-full">
-        <div className="container-band pt-[48px] pb-[72px] md:pb-[100px] flex flex-col items-center">
+        <div className="container-band pt-[48px] pb-[72px] md:pb-[80px] flex flex-col items-center">
           <div className="w-full max-w-[852px] flex flex-col gap-[32px]">
-            {sections.map((section) => (
-              <article key={section.title} className="flex flex-col gap-[20px]">
+            {sections.map((section, idx) => (
+              <Reveal key={section.title} delay={Math.min(idx, 4) * 0.04}>
+              <article className="flex flex-col gap-[20px]">
                 <h2 className="font-display font-medium text-[24px] leading-[1.1] tracking-[-0.24px] text-[#121212]">
                   {section.title}
                 </h2>
@@ -64,18 +66,18 @@ export function LegalDocument({
                   )}
 
                   {section.showContactBlock && (
-                    <div className="mt-[4px] bg-[#fafafa] border border-[#f2f2f2] rounded-[12px] p-[20px] flex flex-col gap-[6px] text-[#121212]">
+                    <div className="mt-[4px] bg-[#fafafa] border border-[#f2f2f2] rounded-[16px] p-[20px] transition-transform duration-300 ease-out hover:-translate-y-[4px] flex flex-col gap-[6px] text-[#121212]">
                       <p className="font-medium">{SITE_CONFIG.name}</p>
                       <p className="text-[#45474d]">{SITE_CONFIG.contact.address}</p>
                       <p className="text-[#45474d]">
                         Email:{" "}
-<a href={`mailto:${SITE_CONFIG.contact.email}`} className="hover:text-[#ff6a00]">
+<a href={`mailto:${SITE_CONFIG.contact.email}`} className="hover:text-[#ff672c] transition-colors duration-200 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff672c]">
                           {SITE_CONFIG.contact.email}
                         </a>
                       </p>
                       <p className="text-[#45474d]">
                         Phone:{" "}
-<a href={SITE_CONFIG.contact.phoneHref} className="hover:text-[#ff6a00]">
+<a href={SITE_CONFIG.contact.phoneHref} className="hover:text-[#ff672c] transition-colors duration-200 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff672c]">
                           {SITE_CONFIG.contact.phone}
                         </a>
                       </p>
@@ -83,6 +85,7 @@ export function LegalDocument({
                   )}
                 </div>
               </article>
+              </Reveal>
             ))}
           </div>
         </div>

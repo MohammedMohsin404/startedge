@@ -2,6 +2,7 @@ import Image from "next/image";
 import { HERO_DATA } from "@/data/home";
 import { ButtonLink } from "@/components/ui/Buttons";
 import { Reveal } from "@/components/ui/Reveal";
+import { CountUp } from "@/components/ui/CountUp";
 
 export function HomeHeroSection() {
   return (
@@ -27,9 +28,9 @@ export function HomeHeroSection() {
                       />
                     </div>
                   ))}
-                  <div className="relative z-10 w-[36px] h-[36px] rounded-full bg-[#ff6a00] border-2 border-white flex items-center justify-center shrink-0">
+                  <div className="relative z-10 w-[36px] h-[36px] rounded-full bg-[#ff672c] border-2 border-white flex items-center justify-center shrink-0">
                     <span className="text-[10px] font-semibold tracking-tight text-white tabular-nums">
-                      {HERO_DATA.badgeCount}
+                      <CountUp value={HERO_DATA.badgeCount} />
                     </span>
                   </div>
                 </div>
@@ -50,7 +51,7 @@ export function HomeHeroSection() {
                       ))}
                     </div>
                     <span className="text-[12px] font-semibold text-[#121212] tabular-nums">
-                      {HERO_DATA.ratingValue}
+                      <CountUp value={HERO_DATA.ratingValue} />
                     </span>
                   </div>
                   <p className="text-[12px] font-medium text-[#45474d]">
@@ -99,15 +100,15 @@ export function HomeHeroSection() {
                           width={20}
                           height={24}
                           unoptimized
-                          className="h-[22px] w-auto object-contain"
+                          className="h-[24px] w-auto object-contain"
                         />
                         <Image
                           src={logo.textSrc}
                           alt={copy === 0 ? logo.name : ""}
                           width={84}
-                          height={22}
+                          height={24}
                           unoptimized
-                          className="h-[20px] w-auto object-contain"
+                          className="h-[24px] w-auto object-contain"
                         />
                       </div>
                     ))}

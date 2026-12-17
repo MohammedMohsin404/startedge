@@ -4,6 +4,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { CTASection } from "@/components/sections/CTASection";
 import { FAQAccordion } from "@/components/sections/FAQAccordion";
 import { AGENCY_FAQS } from "@/data/faq";
+import { Reveal } from "@/components/ui/Reveal";
 import { faqJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -19,16 +20,20 @@ export default function FaqPage() {
       <JsonLd data={faqJsonLd(AGENCY_FAQS)} />
       <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: "FAQ", path: "/faq" }]} />
       <section className="bg-white w-full">
-        <div className="container-page pt-[32px] md:pt-[48px] flex flex-col gap-[16px] max-w-[860px]">
-          <p className="text-[16px] font-medium text-[#ff6a00]">Frequently Asked Questions</p>
-          <h1 className="font-display font-medium text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[1.1] tracking-[-1.4px] text-[#121212]">
+        <div className="container-page pt-[36px] md:pt-[48px] pb-[8px] flex flex-col gap-[16px] max-w-[860px]">
+          <Reveal className="flex flex-col gap-[16px]">
+          <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff672c]">Frequently Asked Questions</p>
+          <h1 className="font-display font-medium text-[clamp(2.375rem,4.5vw,4rem)] leading-[1.1] tracking-[-1.6px] text-[#121212]">
             Questions Businesses Ask Startedge
           </h1>
-          <p className="text-[17px] leading-[1.65] text-[#45474d]">
+          </Reveal>
+          <Reveal delay={0.08}>
+          <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d] max-w-[720px]">
             Startedge is a digital agency in Jatrabari, Dhaka, Bangladesh. Website packages
             start at ৳15,000, most websites are completed within 7–14 business days, and we
             also provide SEO, digital marketing, UI/UX design, and website maintenance.
           </p>
+          </Reveal>
         </div>
       </section>
       <FAQAccordion items={AGENCY_FAQS} heading="Agency FAQs" />

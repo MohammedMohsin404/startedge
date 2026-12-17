@@ -19,13 +19,13 @@ type ButtonSize = "sm" | "md" | "lg";
  */
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    "bg-[#ff6a00] border border-[#fb5f22] text-white hover:bg-[#f2581d] hover:border-[#f2581d] focus-visible:ring-[#ff6a00]",
+    "bg-[#ff672c] border border-[#fb5f22] text-white hover:bg-[#f2581d] hover:border-[#f2581d] focus-visible:ring-[#ff672c]",
   outline:
-    "bg-[#f2f2f2] border border-[#f2f2f2] text-[#121212] hover:text-[#ff6a00] focus-visible:ring-[#ff6a00]",
+    "bg-[#f2f2f2] border border-[#f2f2f2] text-[#121212] hover:text-[#ff672c] focus-visible:ring-[#ff672c]",
   "white-solid":
-    "bg-white border border-white text-[#121212] hover:text-[#ff6a00] focus-visible:ring-white",
+    "bg-white border border-white text-[#121212] hover:text-[#ff672c] focus-visible:ring-white",
   "white-outline":
-    "bg-white border border-white text-[#121212] hover:text-[#ff6a00] focus-visible:ring-white",
+    "bg-white border border-white text-[#121212] hover:text-[#ff672c] focus-visible:ring-white",
   /* Hero-only "View our work" (user instruction 2026-12-18): orange
      border at rest, fills orange with white text on hover. The base
      transition-all duration-200 animates background + text color. */
@@ -34,7 +34,7 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   /* Pricing Basic plan (user instruction 2026-12-18): secondary style,
      white background with orange text; subtle tint on hover. */
   "white-orange":
-    "bg-white border border-white text-[#ff6a00] hover:bg-[#fff3eb] hover:border-[#fff3eb] hover:text-[#f2581d] focus-visible:ring-[#ff6a00]",
+    "bg-white border border-white text-[#ff672c] hover:bg-[#fff3eb] hover:border-[#fff3eb] hover:text-[#f2581d] focus-visible:ring-[#ff672c]",
 };
 
 /* Button height brought to ~45px per client feedback (was 37px in Figma). */

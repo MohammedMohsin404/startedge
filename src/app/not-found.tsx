@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ui/Buttons";
+import { Reveal } from "@/components/ui/Reveal";
 
 export const metadata: Metadata = {
   title: "Page Not Found",
@@ -11,6 +12,7 @@ export default function NotFound() {
   return (
     <section className="bg-white w-full">
       <div className="container-page pt-[36px] md:pt-[48px] pb-[64px] md:pb-[80px]">
+        <Reveal>
         <div className="bg-[#fafafa] border border-[#f2f2f2] rounded-[16px] px-[24px] md:px-[60px] py-[48px] md:py-[64px] flex flex-col items-center justify-center text-center gap-[32px] md:gap-[48px]">
           <p className="font-display font-medium tabular-nums text-[clamp(5.5rem,18vw,12.5rem)] leading-[1.05] tracking-[-5px] text-[#121212]">
             404
@@ -26,14 +28,20 @@ export default function NotFound() {
           </div>
 
           <div className="flex flex-col items-center gap-[24px]">
-            <ButtonLink href="/" variant="primary" size="lg" className="w-[200px]">
-              Back to home
-            </ButtonLink>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-[16px] w-full">
+              <ButtonLink href="/" variant="primary" size="lg" className="w-full sm:w-[200px]">
+                Back to home
+              </ButtonLink>
+              <ButtonLink href="/contact" variant="outline" size="lg" className="w-full sm:w-[200px]">
+                Contact us
+              </ButtonLink>
+            </div>
             <p className="text-[16px] font-medium italic leading-[1.5] tracking-[-0.032px] text-[#45474d]">
               Good things are still happening on the right page.
             </p>
           </div>
         </div>
+        </Reveal>
       </div>
     </section>
   );

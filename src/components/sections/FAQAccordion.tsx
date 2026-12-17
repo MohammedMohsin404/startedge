@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useState } from "react";
 import type { FAQItem } from "@/data/faq";
 import { Reveal } from "@/components/ui/Reveal";
@@ -20,7 +20,7 @@ function renderFormattedAnswer(answer: string, emphasisPhrase?: string) {
   return (
     <>
       {parts[0]}
-      <span className="text-[#ff6a00]">{emphasisPhrase}</span>
+      <span className="text-[#ff672c]">{emphasisPhrase}</span>
       {parts.slice(1).join(emphasisPhrase)}
     </>
   );
@@ -32,13 +32,14 @@ export function FAQAccordion({
   heading = "Frequently asked questions",
 }: FAQAccordionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const reduceMotion = useReducedMotion();
 
   return (
     <section className="bg-white w-full">
       <div className="container-band py-[72px] md:py-[100px]">
         <div className="flex flex-col lg:flex-row items-start gap-[36px] lg:gap-[40px] xl:gap-[60px]">
           <div className="flex flex-col gap-[16px] lg:w-[320px] xl:flex-1 xl:max-w-[420px] shrink-0">
-            <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff6a00]">
+            <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff672c]">
               {eyebrow}
             </p>
             <h2 className="font-display font-medium text-[#121212] text-[clamp(2rem,4vw,3rem)] leading-[1.1] tracking-[-1.2px] max-w-[345px]">
@@ -55,10 +56,10 @@ export function FAQAccordion({
               return (
                 <Reveal key={item.id} delay={idx * 0.04}>
                 <div
-                  className={`rounded-[16px] transition-colors duration-200 ${
+                  className={`rounded-[16px] transition-[background-color,border-color,transform] duration-300 ease-out ${
                     isOpen
                       ? "bg-[#fafafa] border border-[#f2f2f2]"
-                      : "bg-white border border-transparent hover:bg-[#fafafa]/60"
+                      : "bg-white border border-transparent hover:bg-[#fafafa]/60 hover:-translate-y-[4px]"
                   }`}
                 >
                   <button
@@ -67,19 +68,19 @@ export function FAQAccordion({
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => setOpenIndex(isOpen ? null : idx)}
-                    className="w-full flex items-start justify-between gap-[24px] p-[20px] md:p-[24px] text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6a00] rounded-[16px]"
+                    className="w-full flex items-start justify-between gap-[24px] p-[20px] md:p-[24px] text-left cursor-pointer transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff672c] rounded-[16px]"
                   >
                     <span className="font-display font-medium text-[20px] leading-[1.2] tracking-[-0.2px] text-[#121212]">
                       {item.question}
                     </span>
-                    <span className="shrink-0 mt-[2px] w-[20px] h-[20px] flex items-center justify-center">
+                    <span className="shrink-0 mt-[2px] w-[24px] h-[24px] flex items-center justify-center">
                       <Image
                         src={isOpen ? "/icons/faq-minus.svg" : "/icons/faq-plus.svg"}
                         alt=""
-                        width={20}
-                        height={20}
+                        width={24}
+                        height={24}
                         unoptimized
-                        className="w-[20px] h-[20px]"
+                        className="w-[24px] h-[24px] transition-transform duration-300 ease-out"
                       />
                     </span>
                   </button>
@@ -93,7 +94,7 @@ export function FAQAccordion({
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: "auto", opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                        transition={{ duration: reduceMotion ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] }}
                         className="overflow-hidden"
                       >
                         <div className="px-[20px] md:px-[24px] pb-[20px] md:pb-[24px] pr-[44px] md:pr-[68px]">

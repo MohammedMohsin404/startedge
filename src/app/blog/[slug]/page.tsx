@@ -79,9 +79,9 @@ export default async function BlogPostPage({
         ]}
       />
       <article className="bg-white w-full">
-        <div className="container-page pt-[32px] md:pt-[48px] pb-[64px] md:pb-[80px] flex flex-col items-center">
+        <div className="container-page pt-[48px] md:pt-[80px] pb-[64px] md:pb-[80px] flex flex-col items-center">
           <div className="w-full max-w-[820px] flex flex-col gap-[24px]">
-            <p className="text-[15px] font-medium text-[#ff6a00]">
+            <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff672c]">
               {post.category} · {post.readingTime}
             </p>
             <h1 className="font-display font-medium text-[clamp(2.1rem,4.5vw,3.5rem)] leading-[1.12] tracking-[-1.2px] text-[#121212]">
@@ -92,12 +92,12 @@ export default async function BlogPostPage({
               <time dateTime={post.published}>12 December 2026</time> · Updated{" "}
               <time dateTime={post.updated}>12 December 2026</time>
             </p>
-            <div className="bg-[#fff5f0] border border-[#ffd9c7] rounded-[16px] p-[24px]">
+            <div className="bg-[#fafafa] border border-[#f2f2f2] rounded-[16px] p-[24px]">
               <p className="text-[17px] leading-[1.65] text-[#121212]">
                 <strong>Short answer:</strong> {post.directAnswer}
               </p>
             </div>
-            <div className="relative aspect-[16/9] w-full rounded-[20px] overflow-hidden">
+            <div className="relative aspect-[16/9] w-full rounded-[16px] overflow-hidden">
               <Image src={post.image} alt={post.imageAlt} fill priority sizes="(max-width: 900px) 100vw, 820px" className="object-cover" />
             </div>
             {post.sections.map((section) => (
@@ -120,7 +120,7 @@ export default async function BlogPostPage({
               </section>
             ))}
             {service && (
-              <div className="bg-[#171717] text-white rounded-[20px] p-[28px] md:p-[36px] flex flex-col md:flex-row md:items-center justify-between gap-[24px] mt-[16px]">
+              <div className="bg-[#171717] text-white rounded-[16px] p-[28px] md:p-[36px] flex flex-col md:flex-row md:items-center justify-between gap-[24px] mt-[16px]">
                 <div className="flex flex-col gap-[8px]">
                   <h2 className="font-display font-medium text-[24px] leading-[1.2]">
                     Need help with {service.name.toLowerCase()}?
@@ -137,15 +137,15 @@ export default async function BlogPostPage({
       </article>
       <FAQAccordion items={post.faqs} heading="Related questions" />
       <section className="bg-[#fafafa] w-full">
-        <div className="container-page py-[56px] md:py-[72px] flex flex-col gap-[28px]">
-          <h2 className="font-display font-medium text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.1] text-[#121212]">
+        <div className="container-page py-[64px] md:py-[80px] flex flex-col gap-[48px]">
+          <h2 className="font-display font-medium text-[clamp(1.75rem,3.5vw,3rem)] leading-[1.1] tracking-[-0.96px] text-[#121212]">
             More guides
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-[16px]">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-[24px] items-stretch">
             {more.map((item) => (
-              <Link key={item.slug} href={`/blog/${item.slug}`} className="group bg-white border border-[#f2f2f2] rounded-[16px] p-[24px] h-full flex flex-col gap-[8px] transition-transform duration-300 ease-out hover:-translate-y-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6a00]">
-                <span className="text-[14px] font-medium text-[#ff6a00]">{item.category}</span>
-                <span className="font-display font-medium text-[20px] leading-[1.25] text-[#121212] group-hover:text-[#ff6a00] transition-colors line-clamp-2 min-h-[50px]">{item.h1}</span>
+              <Link key={item.slug} href={`/blog/${item.slug}`} className="group bg-white border border-[#f2f2f2] rounded-[16px] p-[24px] h-full flex flex-col gap-[8px] transition-transform duration-300 ease-out hover:-translate-y-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff672c]">
+                <span className="text-[14px] font-medium leading-[1.5] tracking-[-0.028px] text-[#ff672c]">{item.category} · {item.readingTime}</span>
+                <span className="font-display font-medium text-[24px] leading-[1.1] tracking-[-0.24px] text-[#121212] group-hover:text-[#ff672c] transition-colors line-clamp-2 min-h-[53px]">{item.h1}</span>
               </Link>
             ))}
           </div>

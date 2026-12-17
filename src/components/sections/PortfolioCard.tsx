@@ -34,7 +34,7 @@ export function PortfolioCard({
             wide
               ? "aspect-[652/547] lg:aspect-auto lg:w-[959px] lg:max-w-full lg:h-[547px]"
               : "aspect-[652/547] lg:aspect-auto lg:h-[547px]"
-          } rounded-[16px] p-[24px] overflow-hidden flex items-center justify-center transition-transform duration-300 ease-out group-hover:-translate-y-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6a00]`}
+          } rounded-[16px] p-[24px] overflow-hidden flex items-center justify-center transition-transform duration-300 ease-out group-hover:-translate-y-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff672c]`}
         >
           <Image
             src={project.backgroundImage}
@@ -67,7 +67,7 @@ export function PortfolioCard({
           <h3 className="font-display font-medium text-[24px] leading-[1.1] tracking-[-0.24px] text-[#121212]">
             <Link
               href={project.href}
-              className="hover:text-[#ff6a00] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6a00] rounded"
+              className="hover:text-[#ff672c] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff672c] rounded"
             >
               {project.title}
             </Link>
@@ -89,7 +89,7 @@ export function PortfolioCard({
       <Link
         href={project.href}
         aria-label={`${project.client} — ${project.title}`}
-        className="relative w-full aspect-[6/5] rounded-[16px] p-[24px] overflow-hidden flex items-center justify-center bg-[#f2f2f2] transition-transform duration-300 ease-out group-hover:-translate-y-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6a00]"
+        className="relative w-full aspect-[6/5] rounded-[16px] p-[24px] overflow-hidden flex items-center justify-center bg-[#f2f2f2] transition-transform duration-300 ease-out group-hover:-translate-y-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff672c]"
       >
         <div className="relative z-10 flex items-center justify-center gap-[12px] md:gap-[14px] max-w-[85%] bg-white rounded-[16px] px-[28px] py-[22px]">
           <Image
@@ -115,12 +115,12 @@ export function PortfolioCard({
         <h3 className="font-display font-medium text-[24px] leading-[1.1] tracking-[-0.24px] text-[#121212]">
           <Link
             href={project.href}
-            className="hover:text-[#ff6a00] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6a00] rounded"
+            className="hover:text-[#ff672c] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff672c] rounded"
           >
             {project.client}
           </Link>
         </h3>
-        <p className="text-[16px] font-medium leading-[1.5] text-[#ff6a00]">
+        <p className="text-[16px] font-medium leading-[1.5] text-[#ff672c]">
           {project.title}
         </p>
         <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d] line-clamp-2 min-h-[48px]">

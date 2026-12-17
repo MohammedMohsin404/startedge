@@ -20,7 +20,7 @@ export function Breadcrumbs({
                   {item.name}
                 </span>
               ) : (
-                <Link href={item.path} className="hover:text-[#ff6a00]">
+                <Link href={item.path} className="hover:text-[#ff672c]">
                   {item.name}
                 </Link>
               )}

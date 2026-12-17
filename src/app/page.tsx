@@ -12,7 +12,7 @@ import { StoryCardPair } from "@/components/sections/StorySection";
 import { HomeBloodPreviewSection } from "@/components/sections/HomeBloodPreviewSection";
 import { FAQAccordion } from "@/components/sections/FAQAccordion";
 import { CTASection } from "@/components/sections/CTASection";
-import { ButtonLink } from "@/components/ui/Buttons";
+import Link from "next/link";
 import { Reveal } from "@/components/ui/Reveal";
 import { AGENCY_POSITIONING, HOME_ABOUT_INTRO } from "@/data/home";
 import { AGENCY_FAQS } from "@/data/faq";
@@ -51,7 +51,7 @@ export default function HomePage() {
         <div className="container-page py-[72px] md:py-[80px] flex flex-col gap-[48px] md:gap-[80px]">
           <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-[24px]">
             <div className="flex flex-col gap-[16px]">
-              <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff6a00]">
+              <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff672c]">
                 {HOME_ABOUT_INTRO.eyebrow}
               </p>
               <div className="flex flex-col gap-[20px]">
@@ -64,14 +64,10 @@ export default function HomePage() {
               </div>
             </div>
 
-            <ButtonLink
-              href={HOME_ABOUT_INTRO.ctaHref}
-              variant="primary"
-              size="sm"
-              className="w-fit shrink-0"
-            >
+            {/* Figma header button: 48px tall, bg/border #ff672c, radius 8, px 16 (cf. Our Portfolio 41:119) */}
+            <Link href={HOME_ABOUT_INTRO.ctaHref} className="inline-flex items-center justify-center w-fit shrink-0 h-[48px] px-[16px] rounded-[8px] bg-[#ff672c] border border-[#ff672c] text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-white whitespace-nowrap transition-colors duration-200 hover:bg-[#f2581d] hover:border-[#f2581d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff672c] focus-visible:ring-offset-2">
               {HOME_ABOUT_INTRO.ctaLabel}
-            </ButtonLink>
+            </Link>
           </Reveal>
 
           <StoryCardPair showStats={false} />

@@ -44,7 +44,7 @@ export default function ContactPage() {
                   <p className="text-[14px] font-medium text-[#5e626d]">Email</p>
                   <a
                     href={`mailto:${SITE_CONFIG.contact.email}`}
-                    className="font-display font-medium text-[20px] leading-[1.2] tracking-[-0.04px] text-[#121212] hover:text-[#ff6a00] transition-colors w-fit"
+                    className="font-display font-medium text-[20px] leading-[1.2] tracking-[-0.04px] text-[#121212] hover:text-[#ff672c] transition-colors duration-200 w-fit rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff672c]"
                   >
                     {SITE_CONFIG.contact.email}
                   </a>
@@ -54,7 +54,7 @@ export default function ContactPage() {
                   <p className="text-[14px] font-medium text-[#5e626d]">Phone</p>
                   <a
                     href={SITE_CONFIG.contact.phoneHref}
-                    className="font-display font-medium text-[20px] leading-[1.2] tracking-[-0.04px] text-[#121212] hover:text-[#ff6a00] transition-colors w-fit tabular-nums"
+                    className="font-display font-medium text-[20px] leading-[1.2] tracking-[-0.04px] text-[#121212] hover:text-[#ff672c] transition-colors duration-200 w-fit tabular-nums rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff672c]"
                   >
                     {SITE_CONFIG.contact.phone}
                   </a>

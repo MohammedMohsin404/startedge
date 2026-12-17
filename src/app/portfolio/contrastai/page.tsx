@@ -7,6 +7,7 @@ import { PortfolioCard } from "@/components/sections/PortfolioCard";
 import { CTASection } from "@/components/sections/CTASection";
 import { ButtonLink } from "@/components/ui/Buttons";
 import { Reveal } from "@/components/ui/Reveal";
+import { CountUp } from "@/components/ui/CountUp";
 
 export const metadata: Metadata = pageMetadata({
   title: "ContrastAI Case Study — Corporate Business Website",
@@ -54,8 +55,8 @@ function GrayMediaPanel({ label, large = false }: { label: string; large?: boole
 function SectionHeading({ eyebrow, heading }: { eyebrow: string; heading: string }) {
   return (
     <div className="flex flex-col gap-[16px]">
-      <p className="text-[16px] font-medium text-[#ff6a00]">{eyebrow}</p>
-      <h2 className="font-display font-medium text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.1] tracking-[-0.8px] text-[#121212]">
+      <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff672c]">{eyebrow}</p>
+      <h2 className="font-display font-medium text-[clamp(1.75rem,3.5vw,3rem)] leading-[1.1] tracking-[-0.96px] text-[#121212]">
         {heading}
       </h2>
     </div>
@@ -73,9 +74,9 @@ export default function ContrastAiCaseStudyPage() {
 
       {/* Hero — left-aligned */}
       <section className="bg-white w-full">
-        <div className="container-page pt-[48px] md:pt-[64px] pb-[64px] md:pb-[80px] flex flex-col gap-[48px]">
+        <div className="container-page pt-[64px] md:pt-[80px] pb-[64px] md:pb-[80px] flex flex-col gap-[48px]">
           <Reveal className="flex flex-col items-start text-left gap-[24px] max-w-[820px]">
-            <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff6a00]">
+            <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff672c]">
               {CONTRASTAI_CASE_STUDY.title}
             </p>
             <h1 className="font-display font-medium text-[clamp(2.25rem,4.5vw,4rem)] leading-[1.1] tracking-[-1.6px] text-[#121212]">
@@ -169,7 +170,7 @@ export default function ContrastAiCaseStudyPage() {
                     className="bg-white border border-[#f2f2f2] rounded-[16px] p-[20px] h-full flex flex-col gap-[8px] transition-transform duration-300 ease-out hover:-translate-y-[4px]"
                   >
                     <p className="font-display font-medium text-[20px] text-[#121212]">
-                      <span className="text-[#ff6a00]">{step.number}</span> — {step.title}
+                      <span className="text-[#ff672c]">{step.number}</span> — {step.title}
                     </p>
                     <p className="text-[16px] leading-[1.5] text-[#45474d] line-clamp-2 min-h-[48px]">
                       {step.description}
@@ -229,8 +230,8 @@ export default function ContrastAiCaseStudyPage() {
                   key={metric.label}
                   className="bg-[#f2f2f2] rounded-[16px] p-[24px] h-full flex flex-col gap-[8px] transition-transform duration-300 ease-out hover:-translate-y-[4px]"
                 >
-                  <p className="font-display font-medium tabular-nums text-[40px] md:text-[48px] leading-[1.1] tracking-[-1.2px] text-[#ff6a00]">
-                    {metric.value}
+                  <p className="font-display font-medium tabular-nums text-[40px] md:text-[48px] leading-[1.1] tracking-[-1.2px] text-[#ff672c]">
+                    <CountUp value={metric.value} />
                   </p>
                   <p className="text-[16px] font-medium text-[#121212]">
                     {metric.label}

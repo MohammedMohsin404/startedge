@@ -52,12 +52,12 @@ export default function PricingPage() {
       />
       <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: "Pricing", path: "/pricing" }]} />
       <section className="bg-white w-full">
-        <div className="container-page pt-[32px] md:pt-[48px] pb-[24px] flex flex-col items-center text-center gap-[16px]">
-          <p className="text-[16px] font-medium text-[#ff6a00]">Pricing in Bangladesh</p>
-          <h1 className="font-display font-medium text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[1.1] tracking-[-1.4px] text-[#121212] max-w-[820px]">
+        <div className="container-page pt-[32px] md:pt-[48px] pb-[64px] md:pb-[80px] flex flex-col items-center text-center gap-[16px]">
+          <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff672c]">Pricing in Bangladesh</p>
+          <h1 className="font-display font-medium text-[clamp(2.375rem,4.5vw,4rem)] leading-[1.1] tracking-[-1.6px] text-[#121212] max-w-[820px]">
             Website Packages from ৳15,000
           </h1>
-          <p className="text-[17px] leading-[1.65] text-[#45474d] max-w-[720px]">
+          <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d] max-w-[720px]">
             Startedge website packages start at ৳15,000 for Basic (up to 5 pages) and ৳35,000
             for Professional (up to 10 pages with CMS). Most websites are completed within
             7–14 business days. No hidden pricing games — scope and price are confirmed in
@@ -68,14 +68,14 @@ export default function PricingPage() {
 
       <PricingSection />
 
-      <section className="bg-white w-full">
+      <section className="bg-[#fafafa] w-full">
         <div className="container-page py-[64px] md:py-[80px] flex flex-col gap-[36px]">
           <Reveal className="flex flex-col gap-[14px] max-w-[680px]">
-            <p className="text-[16px] font-medium text-[#ff6a00]">Other services</p>
-            <h2 className="font-display font-medium text-[clamp(1.9rem,3.5vw,2.75rem)] leading-[1.1] tracking-[-0.8px] text-[#121212]">
+            <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff672c]">Other services</p>
+            <h2 className="font-display font-medium text-[clamp(2rem,4vw,3rem)] leading-[1.1] tracking-[-1.2px] text-[#121212]">
               Honest pricing for every service
             </h2>
-            <p className="text-[16px] leading-[1.6] text-[#45474d]">
+            <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d]">
               Some services cannot be priced responsibly without understanding your business.
               For those, we scope first and quote in writing — instead of publishing a low
               number that grows later.
@@ -87,27 +87,27 @@ export default function PricingPage() {
               <Reveal key={service.href} delay={(idx % 3) * 0.05} className="h-full">
                 <Link
                   href={service.href}
-                  className="group bg-[#fafafa] border border-[#f2f2f2] rounded-[16px] p-[24px] h-full flex flex-col gap-[12px] transition-transform duration-300 ease-out hover:-translate-y-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6a00]"
+                  className="group bg-white border border-[#f2f2f2] rounded-[16px] p-[24px] h-full flex flex-col gap-[12px] transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-[4px] hover:shadow-[0_12px_32px_rgba(18,18,18,0.06)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff672c]"
                 >
-                  <span className="font-display font-medium text-[20px] leading-[1.2] text-[#121212] group-hover:text-[#ff6a00] transition-colors">
+                  <span className="font-display font-medium text-[20px] leading-[1.2] text-[#121212] group-hover:text-[#ff672c] transition-colors">
                     {service.name}
                   </span>
                   <span className="inline-flex w-fit items-center px-[12px] py-[6px] rounded-[8px] bg-[#f2f2f2] text-[14px] font-medium text-[#121212]">
                     {service.price}
                   </span>
-                  <span className="text-[15px] leading-[1.55] text-[#45474d] line-clamp-2 min-h-[46px]">
+                  <span className="text-[15px] leading-[1.55] text-[#45474d] min-h-[46px]">
                     {service.note}
                   </span>
                 </Link>
               </Reveal>
             ))}
           </div>
-          <Reveal className="bg-[#fafafa] border border-[#f2f2f2] rounded-[20px] p-[28px] md:p-[36px] flex flex-col md:flex-row md:items-center justify-between gap-[24px]">
+          <Reveal className="bg-white border border-[#f2f2f2] rounded-[20px] p-[28px] md:p-[36px] flex flex-col md:flex-row md:items-center justify-between gap-[24px]">
             <div className="flex flex-col gap-[10px] max-w-[700px]">
               <h2 className="font-display font-medium text-[26px] leading-[1.15] text-[#121212]">
                 Not sure which package fits?
               </h2>
-              <p className="text-[16px] leading-[1.6] text-[#45474d]">
+              <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d]">
                 Tell us about your business and goals. We will recommend the smallest package
                 that does the job — and explain the trade-offs in plain language.
               </p>
