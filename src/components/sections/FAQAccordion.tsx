@@ -10,6 +10,9 @@ interface FAQAccordionProps {
   items: FAQItem[];
   eyebrow?: string;
   heading?: string;
+  /** Override section padding when the preceding same-bg section
+      already supplies bottom spacing (default: spec FAQ py-100). */
+  paddingClassName?: string;
 }
 
 function renderFormattedAnswer(answer: string, emphasisPhrase?: string) {
@@ -30,13 +33,14 @@ export function FAQAccordion({
   items,
   eyebrow = "FAQ",
   heading = "Frequently asked questions",
+  paddingClassName = "py-[72px] md:py-[100px]",
 }: FAQAccordionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const reduceMotion = useReducedMotion();
 
   return (
     <section className="bg-white w-full">
-      <div className="container-band py-[72px] md:py-[100px]">
+      <div className={`container-band ${paddingClassName}`}>
         <div className="flex flex-col lg:flex-row items-start gap-[36px] lg:gap-[40px] xl:gap-[60px]">
           <div className="flex flex-col gap-[16px] lg:w-[320px] xl:flex-1 xl:max-w-[420px] shrink-0">
             <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff672c]">

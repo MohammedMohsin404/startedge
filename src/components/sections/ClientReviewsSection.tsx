@@ -13,11 +13,16 @@ import { Reveal } from "@/components/ui/Reveal";
  * User instruction 2026-12-18: all cards move as a continuous ticker
  * (seamless loop, pause on hover, reduced-motion respected via the
  * global rule in globals.css). Review content unchanged.
+ * Hover (user correction 2026-12-18): ticker pauses, hovered card
+ * lifts/scales slightly with shadow, siblings dim — see
+ * .reviews-ticker rules in globals.css. Rest state = Figma look
+ * above, unchanged. NOTE: Figma hover state unverifiable (Figma MCP
+ * quota exhausted); hover treatment is user-directed, not measured.
  */
 function ReviewCard({ review }: { review: ReviewItem }) {
   if (review.variant === "photo" && review.backgroundImage) {
     return (
-      <article className="relative shrink-0 w-[320px] sm:w-[360px] h-[413px] rounded-[16px] p-[24px] overflow-hidden flex flex-col justify-end">
+      <article className="review-card relative shrink-0 w-[320px] sm:w-[360px] h-[413px] rounded-[16px] p-[24px] overflow-hidden flex flex-col justify-end">
         <Image
           src={review.backgroundImage}
           alt={`${review.author}, ${review.role}`}
@@ -49,7 +54,7 @@ function ReviewCard({ review }: { review: ReviewItem }) {
   }
 
   return (
-    <article className="shrink-0 w-[320px] sm:w-[360px] h-[413px] bg-white border border-[#f2f2f2] rounded-[16px] p-[24px] flex flex-col items-start justify-between gap-4">
+    <article className="review-card shrink-0 w-[320px] sm:w-[360px] h-[413px] bg-white border border-[#f2f2f2] rounded-[16px] p-[24px] flex flex-col items-start justify-between gap-4">
       <div className="flex flex-col gap-[20px] items-start w-full">
         {review.avatar && (
           <div className="relative w-[40px] h-[40px] rounded-full overflow-hidden shrink-0">
@@ -108,7 +113,9 @@ export function ClientReviewsSection() {
         </Reveal>
       </div>
 
-      <div className="relative overflow-hidden ticker-hover-pause mt-[48px] md:mt-[80px] pl-5 md:pl-10 xl:pl-[60px]">
+      {/* pt/pb give the hover lift+shadow room inside overflow-hidden;
+          mt/-mb compensate so rest-state spacing is unchanged */}
+      <div className="reviews-ticker relative overflow-hidden ticker-hover-pause mt-[36px] md:mt-[68px] pt-[12px] pb-[20px] -mb-[20px] pl-5 md:pl-10 xl:pl-[60px]">
         <div className="flex w-max animate-ticker-reviews">
           {[0, 1].map((copy) => (
             <div

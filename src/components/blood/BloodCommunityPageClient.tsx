@@ -50,7 +50,7 @@ export function BloodCommunityPageClient() {
                   {BLOOD_COMMUNITY_DATA.hero.needBloodLabel}
                 </ActionButton>
                 <ActionButton
-                  variant="outline"
+                  variant="donor-outline"
                   size="lg"
                   onClick={() => setOpenModal("donor")}
                   className="w-full sm:w-[200px]"
@@ -164,7 +164,7 @@ export function BloodCommunityPageClient() {
           <div className="w-full grid grid-cols-1 md:grid-cols-3 gap-[16px]">
             {BLOOD_COMMUNITY_DATA.process.steps.map((step, idx) => (
               <Reveal key={step.id} delay={idx * 0.05} className="h-full">
-                <article className="bg-white border border-[#f2f2f2] rounded-[16px] p-[24px] h-full min-h-[260px] md:min-h-[298px] flex flex-col justify-between gap-[32px] transition-transform duration-300 ease-out hover:-translate-y-[4px]">
+                <article className="bg-white border border-[#f2f2f2] rounded-[16px] p-[24px] h-full min-h-[260px] md:min-h-[298px] flex flex-col justify-between gap-[32px] transition-transform duration-300 ease-out hover:-translate-y-[4px] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
                   <Image
                     src={step.icon}
                     alt=""
@@ -177,7 +177,7 @@ export function BloodCommunityPageClient() {
                     <h3 className="font-display font-medium text-[24px] leading-[1.1] tracking-[-0.24px] text-[#121212]">
                       {step.title}
                     </h3>
-                    <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d] line-clamp-2 min-h-[48px]">
+                    <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d]">
                       {step.description}
                     </p>
                   </div>
@@ -206,7 +206,7 @@ export function BloodCommunityPageClient() {
 
           <Reveal
             delay={0.08}
-            className="lg:col-span-7 bg-white border border-[#f2f2f2] rounded-[16px] p-[20px] md:p-[24px] flex flex-col gap-[20px] transition-transform duration-300 ease-out hover:-translate-y-[4px]"
+            className="lg:col-span-7 bg-white border border-[#f2f2f2] rounded-[16px] p-[20px] md:p-[24px] flex flex-col gap-[20px] transition-transform duration-300 ease-out hover:-translate-y-[4px] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
           >
             {BLOOD_COMMUNITY_DATA.guidelines.items.map((item, idx) => (
               <div

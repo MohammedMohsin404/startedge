@@ -4,12 +4,17 @@ import { useEffect, useRef, useState } from "react";
 import { useInView, useReducedMotion } from "motion/react";
 
 /**
- * Counts a stat/number up from 0 when it scrolls into view, like the
- * homepage stats (client feedback 2026-12-14; extended 2026-12-18 for
- * the full-site pass). Supported shapes: "100+", "98%", "+42%",
- * "150", "4.9/5", "৳15,000". Non-numeric values (e.g. "24/7") and
- * reduced-motion users see the final value immediately. The final
- * value is rendered first so no-JS/SSR output stays correct.
+ * Counts a stat up from 0 when it scrolls into view.
+ *
+ * RULE (user correction 2026-12-18): CountUp is ONLY for changeable
+ * numbers — happy clients, completed projects, businesses served,
+ * donors/community counts, years in a stats block. NEVER use it for
+ * prices (e.g. ৳15,000 / ৳35,000), ratings (e.g. 4.9/5), or fixed
+ * results (e.g. +42% impact figures); render those as fixed text.
+ *
+ * Supported shapes: "100+", "150+", "2+". Non-numeric values (e.g.
+ * "24/7") and reduced-motion users see the final value immediately.
+ * The final value is rendered first so no-JS/SSR output stays correct.
  */
 export function CountUp({ value, className }: { value: string; className?: string }) {
   const match = /^(\+|৳)?(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)(%|\+|\/5)?$/.exec(value);

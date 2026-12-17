@@ -20,8 +20,10 @@ export default function FaqPage() {
       <JsonLd data={faqJsonLd(AGENCY_FAQS)} />
       <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: "FAQ", path: "/faq" }]} />
       <section className="bg-white w-full">
-        <div className="container-page pt-[36px] md:pt-[48px] pb-[8px] flex flex-col gap-[16px] max-w-[860px]">
-          <Reveal className="flex flex-col gap-[16px]">
+        <div className="container-page pt-[36px] md:pt-[48px] pb-[8px] flex flex-col gap-[16px]">
+          {/* max-w on the Reveal, not container-page: unlayered
+              .container-page max-width:1440px beats the utility. */}
+          <Reveal className="flex flex-col gap-[16px] max-w-[860px]">
           <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff672c]">Frequently Asked Questions</p>
           <h1 className="font-display font-medium text-[clamp(2.375rem,4.5vw,4rem)] leading-[1.1] tracking-[-1.6px] text-[#121212]">
             Questions Businesses Ask Startedge

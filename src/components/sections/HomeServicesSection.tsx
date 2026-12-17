@@ -44,7 +44,7 @@ export function HomeServicesSection() {
                     alt={`${service.title} services by Startedge in Dhaka, Bangladesh`}
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 430px"
-                    className="object-cover"
+                    className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out motion-safe:group-hover:scale-[1.03]"
                   />
                   <div
                     aria-hidden="true"
@@ -75,7 +75,7 @@ export function HomeServicesSection() {
                     alt={`${service.title} services by Startedge in Dhaka, Bangladesh`}
                     fill
                     sizes="(max-width: 768px) 100vw, 650px"
-                    className="object-cover"
+                    className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out motion-safe:group-hover:scale-[1.03]"
                   />
                   <div
                     aria-hidden="true"

@@ -50,8 +50,9 @@ export function HomeHeroSection() {
                         />
                       ))}
                     </div>
+                    {/* Fixed rating — no CountUp (user correction 2026-12-18) */}
                     <span className="text-[12px] font-semibold text-[#121212] tabular-nums">
-                      <CountUp value={HERO_DATA.ratingValue} />
+                      {HERO_DATA.ratingValue}
                     </span>
                   </div>
                   <p className="text-[12px] font-medium text-[#45474d]">

@@ -346,7 +346,7 @@ function BloodModalContent({
 
             {stage === "form" && (
               <form onSubmit={handleFormSubmit} className="flex flex-col gap-[32px]">
-                <div className="flex flex-col items-center text-center gap-[16px]">
+                <div className="flex flex-col items-start text-left gap-[16px]">
                   <h2
                     id="blood-modal-title"
                     className="font-display font-medium text-[clamp(2rem,4vw,3rem)] leading-[1.1] tracking-[-1.2px] text-[#121212]"
@@ -658,7 +658,7 @@ function BloodModalContent({
                   </p>
                 )}
 
-                <div className="flex flex-col items-center gap-[12px]">
+                <div className="flex flex-col items-start gap-[12px]">
                   <ActionButton
                     type="submit"
                     variant="primary"
@@ -668,7 +668,7 @@ function BloodModalContent({
                   >
                     {submitting ? "Sending verification code..." : activeConfig.submitLabel}
                   </ActionButton>
-                  <p className="text-[14px] leading-[1.5] text-[#45474d] text-center">
+                  <p className="text-[14px] leading-[1.5] text-[#45474d] text-left">
                     {activeConfig.privacyNote}
                   </p>
                 </div>
@@ -751,7 +751,7 @@ function BloodModalContent({
                       type="button"
                       disabled={resendCooldown > 0 || submitting}
                       onClick={handleResendOtp}
-                      className="text-[#ff672c] font-medium transition-colors duration-200 hover:underline hover:text-[#f2581d] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                      className="text-[#ff672c] font-medium transition-colors duration-200 hover:underline hover:text-[#f2581d] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff672c]"
                     >
                       {resendCooldown > 0
                         ? `${BLOOD_COMMUNITY_DATA.modals.otp.resendAction} (${resendCooldown}s)`

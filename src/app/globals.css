@@ -194,6 +194,40 @@ body {
   animation-play-state: paused;
 }
 
+/* Client Reviews hover (user correction 2026-12-18): ticker already
+   pauses via .ticker-hover-pause; additionally the hovered card lifts
+   + scales slightly with a shadow while siblings dim. Rest state is
+   the Figma look, unchanged. Figma hover state unverifiable (Figma
+   MCP quota exhausted) — treatment is user-directed, not measured. */
+.reviews-ticker .review-card {
+  position: relative;
+  transition:
+    transform 0.3s ease-out,
+    box-shadow 0.3s ease-out,
+    opacity 0.3s ease-out;
+}
+
+.reviews-ticker:hover .review-card {
+  opacity: 0.55;
+}
+
+.reviews-ticker .review-card:hover {
+  opacity: 1;
+  z-index: 5;
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 16px 40px rgba(18, 18, 18, 0.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reviews-ticker .review-card {
+    transition: none;
+  }
+
+  .reviews-ticker .review-card:hover {
+    transform: none;
+  }
+}
+
 /* Edge fade for horizontal tickers */
 .ticker-mask-x {
   mask-image: linear-gradient(

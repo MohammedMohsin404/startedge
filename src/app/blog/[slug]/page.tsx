@@ -79,7 +79,10 @@ export default async function BlogPostPage({
         ]}
       />
       <article className="bg-white w-full">
-        <div className="container-page pt-[48px] md:pt-[80px] pb-[64px] md:pb-[80px] flex flex-col items-center">
+        {/* Left-aligned column (user correction 2026-12-18; no Figma
+            blog frame in design-spec, no centering evidence). pt-48
+            = spec hero top padding now breadcrumbs are schema-only. */}
+        <div className="container-page pt-[36px] md:pt-[48px] pb-[64px] md:pb-[80px] flex flex-col items-start">
           <div className="w-full max-w-[820px] flex flex-col gap-[24px]">
             <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff672c]">
               {post.category} · {post.readingTime}
@@ -135,7 +138,9 @@ export default async function BlogPostPage({
           </div>
         </div>
       </article>
-      <FAQAccordion items={post.faqs} heading="Related questions" />
+      {/* Article above is white with pb-80; default FAQ py-100 top
+          would stack to a 180px same-bg gap. */}
+      <FAQAccordion items={post.faqs} heading="Related questions" paddingClassName="pt-[8px] md:pt-[16px] pb-[72px] md:pb-[100px]" />
       <section className="bg-[#fafafa] w-full">
         <div className="container-page py-[64px] md:py-[80px] flex flex-col gap-[48px]">
           <h2 className="font-display font-medium text-[clamp(1.75rem,3.5vw,3rem)] leading-[1.1] tracking-[-0.96px] text-[#121212]">

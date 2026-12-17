@@ -71,7 +71,7 @@ export default function AboutPage() {
 
       <section className="bg-white w-full">
         <div className="container-page py-[72px] md:py-[80px] flex flex-col gap-[48px] md:gap-[80px]">
-          <Reveal className="flex flex-col items-center text-center gap-[16px] max-w-[578px] mx-auto">
+          <Reveal className="flex flex-col gap-[16px] max-w-[578px]">
             <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff672c]">
               {ABOUT_STORY_HEADER.eyebrow}
             </p>
@@ -88,7 +88,7 @@ export default function AboutPage() {
 
       <section className="bg-[#fafafa] w-full">
         <div className="container-page py-[72px] md:py-[80px] grid grid-cols-1 lg:grid-cols-2 gap-[48px] lg:gap-[80px]">
-          <Reveal className="flex flex-col items-center text-center gap-[24px]">
+          <Reveal className="flex flex-col gap-[24px]">
             <h2 className="font-display font-medium text-[clamp(2rem,4vw,3rem)] leading-[1.1] tracking-[-1.2px] text-[#121212]">
               {ABOUT_MISSION_VISION.mission.label}
             </h2>
@@ -101,7 +101,7 @@ export default function AboutPage() {
                 className="object-cover"
               />
             </div>
-            <div className="flex flex-col items-center gap-[16px] w-full">
+            <div className="flex flex-col gap-[16px] w-full">
               <h3 className="font-display font-medium text-[24px] leading-[26px] tracking-[-0.24px] text-[#121212]">
                 {ABOUT_MISSION_VISION.mission.heading}
               </h3>
@@ -111,7 +111,7 @@ export default function AboutPage() {
             </div>
           </Reveal>
 
-          <Reveal delay={0.08} className="flex flex-col items-center text-center gap-[24px]">
+          <Reveal delay={0.08} className="flex flex-col gap-[24px]">
             <h2 className="font-display font-medium text-[clamp(2rem,4vw,3rem)] leading-[1.1] tracking-[-1.2px] text-[#121212]">
               {ABOUT_MISSION_VISION.vision.label}
             </h2>
@@ -124,7 +124,7 @@ export default function AboutPage() {
                 className="object-cover"
               />
             </div>
-            <div className="flex flex-col items-center gap-[16px] w-full">
+            <div className="flex flex-col gap-[16px] w-full">
               <h3 className="font-display font-medium text-[24px] leading-[26px] tracking-[-0.24px] text-[#121212]">
                 {ABOUT_MISSION_VISION.vision.heading}
               </h3>
@@ -138,15 +138,15 @@ export default function AboutPage() {
 
       <section className="bg-white w-full">
         <div className="container-page py-[72px] md:py-[80px] flex flex-col gap-[48px] md:gap-[80px]">
-          <Reveal className="flex flex-col items-center text-center gap-[16px] max-w-[600px] mx-auto">
+          <Reveal className="flex flex-col gap-[16px] max-w-[600px]">
             <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff672c]">
               {ABOUT_CAPABILITIES.eyebrow}
             </p>
             <div className="flex flex-col gap-[20px]">
-              <h2 className="font-display font-medium text-[clamp(2rem,4vw,3rem)] leading-[1.1] tracking-[-1.2px] text-[#121212] max-w-[568px] mx-auto">
+              <h2 className="font-display font-medium text-[clamp(2rem,4vw,3rem)] leading-[1.1] tracking-[-1.2px] text-[#121212] max-w-[568px]">
                 {ABOUT_CAPABILITIES.heading}
               </h2>
-              <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d] max-w-[514px] mx-auto">
+              <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d] max-w-[514px]">
                 {ABOUT_CAPABILITIES.subtitle}
               </p>
             </div>
@@ -181,8 +181,8 @@ export default function AboutPage() {
       </section>
 
       <section className="bg-[#171717] w-full text-white">
-        <div className="container-page py-[72px] md:py-[80px] flex flex-col items-center gap-[48px] md:gap-[80px]">
-          <Reveal className="flex flex-col items-center text-center gap-[16px] max-w-[568px]">
+        <div className="container-page py-[72px] md:py-[80px] flex flex-col gap-[48px] md:gap-[80px]">
+          <Reveal className="flex flex-col gap-[16px] max-w-[568px]">
             <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff672c]">
               {ABOUT_VALUES.eyebrow}
             </p>
@@ -190,13 +190,13 @@ export default function AboutPage() {
               <h2 className="font-display font-medium text-[clamp(2rem,4vw,3rem)] leading-[1.1] tracking-[-1.2px] text-white">
                 {ABOUT_VALUES.heading}
               </h2>
-              <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#e0e0e0] max-w-[476px] mx-auto">
+              <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#e0e0e0] max-w-[476px]">
                 {ABOUT_VALUES.subtitle}
               </p>
             </div>
           </Reveal>
 
-          <div className="w-full max-w-[1192px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-[16px]">
+          <div className="w-full max-w-[1192px] grid grid-cols-1 md:grid-cols-2 gap-[16px]">
             {ABOUT_VALUES.items.map((item, idx) => (
               <Reveal key={item.id} delay={idx * 0.05} className="h-full">
                 <article className="bg-white border border-[#f2f2f2] rounded-[16px] p-[24px] h-full min-h-[298px] flex flex-col justify-between gap-[32px] transition-transform duration-300 ease-out hover:-translate-y-[4px]">
@@ -212,7 +212,7 @@ export default function AboutPage() {
                     <h3 className="font-display font-medium text-[24px] leading-[26px] tracking-[-0.24px] text-[#121212]">
                       {item.label}
                     </h3>
-                    <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d] line-clamp-2 min-h-[48px]">
+                    <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d] min-h-[48px]">
                       {item.description}
                     </p>
                   </div>
@@ -225,7 +225,7 @@ export default function AboutPage() {
 
       <section className="bg-white w-full">
         <div className="container-page py-[72px] md:py-[80px] flex flex-col gap-[48px] md:gap-[80px]">
-          <Reveal className="flex flex-col items-center text-center gap-[16px] max-w-[578px] mx-auto">
+          <Reveal className="flex flex-col gap-[16px] max-w-[578px]">
             <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff672c]">
               {ABOUT_TEAM.eyebrow}
             </p>

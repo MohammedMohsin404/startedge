@@ -123,7 +123,7 @@ export default async function ServiceDetailPage({
       </section>
 
       <section className="bg-[#fafafa] w-full">
-        <div className="container-page py-[64px] md:py-[80px] grid grid-cols-1 lg:grid-cols-12 gap-[40px]">
+        <div className="container-page py-[72px] md:py-[80px] grid grid-cols-1 lg:grid-cols-12 gap-[40px]">
           <Reveal className="lg:col-span-5 flex flex-col gap-[16px]">
             <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff672c]">Who this is for</p>
             <h2 className="font-display font-medium text-[clamp(2rem,4vw,3rem)] leading-[1.1] tracking-[-1.2px] text-[#121212]">
@@ -142,7 +142,7 @@ export default async function ServiceDetailPage({
       </section>
 
       <section className="bg-white w-full">
-        <div className="container-page py-[64px] md:py-[80px] flex flex-col gap-[40px]">
+        <div className="container-page py-[72px] md:py-[80px] flex flex-col gap-[40px]">
           <Reveal className="flex flex-col gap-[14px] max-w-[640px]">
             <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff672c]">What you get</p>
             <h2 className="font-display font-medium text-[clamp(2rem,4vw,3rem)] leading-[1.1] tracking-[-1.2px] text-[#121212]">
@@ -168,7 +168,7 @@ export default async function ServiceDetailPage({
       </section>
 
       <section className="bg-[#171717] w-full text-white">
-        <div className="container-page py-[64px] md:py-[80px] flex flex-col gap-[40px]">
+        <div className="container-page py-[72px] md:py-[80px] flex flex-col gap-[40px]">
           <Reveal className="flex flex-col gap-[14px] max-w-[640px]">
             <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff672c]">Our process</p>
             <h2 className="font-display font-medium text-[clamp(2rem,4vw,3rem)] leading-[1.1] tracking-[-1.2px]">
@@ -199,7 +199,7 @@ export default async function ServiceDetailPage({
       <FAQAccordion items={service.faqs} heading={`${service.name} FAQs`} />
 
       <section className="bg-[#fafafa] w-full">
-        <div className="container-page py-[64px] md:py-[80px] flex flex-col gap-[28px]">
+        <div className="container-page py-[72px] md:py-[80px] flex flex-col gap-[28px]">
           <h2 className="font-display font-medium text-[clamp(2rem,4vw,3rem)] leading-[1.1] tracking-[-1.2px] text-[#121212]">
             Related services
           </h2>

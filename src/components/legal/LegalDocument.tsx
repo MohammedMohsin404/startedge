@@ -16,7 +16,12 @@ export function LegalDocument({
   return (
     <>
       <section className="bg-[#fafafa] w-full">
-        <div className="container-band py-[64px] md:py-[80px] flex flex-col items-center text-center gap-[16px]">
+        {/* Header text left-aligned (user correction 2026-12-18; no
+            centering evidence in design-spec for Figma 359:2909/359:3170
+            — unverified). It sits in the same spec'd 852px centered
+            reading column as the body below, text flush left. */}
+        <div className="container-band py-[64px] md:py-[80px] flex flex-col items-center">
+          <div className="w-full max-w-[852px] flex flex-col items-start gap-[16px]">
           <h1 className="font-display font-medium text-[clamp(2rem,4vw,3rem)] leading-[1.1] tracking-[-1.2px] text-[#121212]">
             {title}
           </h1>
@@ -24,6 +29,7 @@ export function LegalDocument({
             Last Updated:{" "}
             <span className="text-[#121212]">{lastUpdated}</span>
           </p>
+          </div>
         </div>
       </section>
 

@@ -7,6 +7,7 @@ type ButtonVariant =
   | "white-solid"
   | "white-outline"
   | "orange-outline"
+  | "donor-outline"
   | "white-orange";
 type ButtonSize = "sm" | "md" | "lg";
 
@@ -26,11 +27,17 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
     "bg-white border border-white text-[#121212] hover:text-[#ff672c] focus-visible:ring-white",
   "white-outline":
     "bg-white border border-white text-[#121212] hover:text-[#ff672c] focus-visible:ring-white",
-  /* Hero-only "View our work" (user instruction 2026-12-18): orange
-     border at rest, fills orange with white text on hover. The base
+  /* Hero-only "View our work" (user correction 2026-12-18): orange
+     border AND orange text at rest, fills orange with white text on
+     hover. #FF6A00 kept for this variant per user direction. The base
      transition-all duration-200 animates background + text color. */
   "orange-outline":
-    "bg-white border border-[#FF6A00] text-[#121212] hover:bg-[#FF6A00] hover:text-white focus-visible:ring-[#FF6A00]",
+    "bg-white border border-[#FF6A00] text-[#FF6A00] hover:bg-[#FF6A00] hover:text-white focus-visible:ring-[#FF6A00]",
+  /* Blood "Become a Donor" (user correction 2026-12-18): white bg,
+     orange border + orange text at rest; hover fills orange with
+     BLACK text. Brand orange #ff672c (not hero #FF6A00). */
+  "donor-outline":
+    "bg-white border border-[#ff672c] text-[#ff672c] hover:bg-[#ff672c] hover:text-[#121212] focus-visible:ring-[#ff672c]",
   /* Pricing Basic plan (user instruction 2026-12-18): secondary style,
      white background with orange text; subtle tint on hover. */
   "white-orange":

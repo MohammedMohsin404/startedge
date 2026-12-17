@@ -52,7 +52,7 @@ export default function PricingPage() {
       />
       <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: "Pricing", path: "/pricing" }]} />
       <section className="bg-white w-full">
-        <div className="container-page pt-[32px] md:pt-[48px] pb-[64px] md:pb-[80px] flex flex-col items-center text-center gap-[16px]">
+        <div className="container-page pt-[32px] md:pt-[48px] pb-[64px] md:pb-[80px] flex flex-col items-start text-left gap-[16px]">
           <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff672c]">Pricing in Bangladesh</p>
           <h1 className="font-display font-medium text-[clamp(2.375rem,4.5vw,4rem)] leading-[1.1] tracking-[-1.6px] text-[#121212] max-w-[820px]">
             Website Packages from ৳15,000
@@ -95,16 +95,16 @@ export default function PricingPage() {
                   <span className="inline-flex w-fit items-center px-[12px] py-[6px] rounded-[8px] bg-[#f2f2f2] text-[14px] font-medium text-[#121212]">
                     {service.price}
                   </span>
-                  <span className="text-[15px] leading-[1.55] text-[#45474d] min-h-[46px]">
+                  <span className="text-[16px] leading-[1.5] text-[#45474d] min-h-[48px]">
                     {service.note}
                   </span>
                 </Link>
               </Reveal>
             ))}
           </div>
-          <Reveal className="bg-white border border-[#f2f2f2] rounded-[20px] p-[28px] md:p-[36px] flex flex-col md:flex-row md:items-center justify-between gap-[24px]">
+          <Reveal className="bg-white border border-[#f2f2f2] rounded-[16px] p-[28px] md:p-[36px] flex flex-col md:flex-row md:items-center justify-between gap-[24px]">
             <div className="flex flex-col gap-[10px] max-w-[700px]">
-              <h2 className="font-display font-medium text-[26px] leading-[1.15] text-[#121212]">
+              <h2 className="font-display font-medium text-[24px] leading-[1.1] tracking-[-0.24px] text-[#121212]">
                 Not sure which package fits?
               </h2>
               <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d]">

@@ -43,7 +43,7 @@ export default function ServicesPage() {
       <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: "Services", path: "/services" }]} />
       <JsonLd data={faqJsonLd(AGENCY_FAQS)} />
       <section className="bg-white w-full overflow-hidden">
-        <div className="container-page pt-[36px] md:pt-[48px] pb-[64px] md:pb-[80px] lg:py-0 lg:min-h-[576px]">
+        <div className="container-page pt-[32px] md:pt-[48px] pb-[64px] md:pb-[80px] lg:py-0 lg:min-h-[576px]">
           <div className="grid grid-cols-1 lg:grid-cols-[247px_minmax(0,1fr)_247px] gap-[40px] lg:gap-[32px] items-center lg:min-h-[576px]">
             {/* Left image column — tickers upward */}
             <div className="hidden lg:block relative h-[576px] overflow-hidden ticker-hover-pause" aria-hidden="true">
@@ -62,12 +62,12 @@ export default function ServicesPage() {
               <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[225px] bg-gradient-to-t from-white to-transparent" />
             </div>
 
-            <Reveal className="flex flex-col items-center text-center gap-[32px]">
-              <div className="flex flex-col items-center gap-[16px]">
+            <Reveal className="flex flex-col gap-[32px]">
+              <div className="flex flex-col gap-[16px]">
                 <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff672c]">
                   Services
                 </p>
-                <div className="flex flex-col items-center gap-[20px]">
+                <div className="flex flex-col gap-[20px]">
                   <h1 className="font-display font-medium text-[clamp(2.375rem,4.5vw,4rem)] leading-[1.1] tracking-[-1.6px] text-[#121212] max-w-[694px]">
                     Digital Solutions Built Around Your Business
                   </h1>
@@ -77,7 +77,7 @@ export default function ServicesPage() {
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center justify-center gap-[16px]">
+              <div className="flex flex-wrap items-center gap-[16px]">
                 <ButtonLink href="/contact" variant="primary" size="lg">
                   Get free consultation
                 </ButtonLink>
@@ -143,7 +143,7 @@ export default function ServicesPage() {
       </section>
 
       <section className="bg-[#fafafa] w-full">
-        <div className="container-page py-[64px] md:py-[80px] flex flex-col gap-[40px] md:gap-[80px]">
+        <div className="container-page py-[72px] md:py-[80px] flex flex-col gap-[40px] md:gap-[80px]">
           {SERVICES_PAGE_LIST.map((service, idx) => (
             <Reveal
               key={service.id}
@@ -193,10 +193,10 @@ export default function ServicesPage() {
 
 
       <section className="bg-white w-full">
-        <div className="container-page py-[72px] md:py-[80px] flex flex-col items-center gap-[48px] md:gap-[80px]">
-          <Reveal className="flex flex-col items-center text-center gap-[16px] max-w-[568px]">
+        <div className="container-page py-[72px] md:py-[80px] flex flex-col gap-[48px] md:gap-[80px]">
+          <Reveal className="flex flex-col gap-[16px] max-w-[568px]">
             <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff672c]">Our Process</p>
-            <div className="flex flex-col items-center gap-[20px]">
+            <div className="flex flex-col gap-[20px]">
               <h2 className="font-display font-medium text-[clamp(2rem,4vw,3rem)] leading-[1.1] tracking-[-1.2px] text-[#121212]">
                 From Idea to Launch
               </h2>
@@ -221,7 +221,7 @@ export default function ServicesPage() {
                 </span>
                 <div className="flex flex-col gap-[8px]">
                   <h3 className="font-display font-medium text-[24px] leading-[26px] tracking-[-0.24px] text-[#121212]">{title}</h3>
-                  <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d] line-clamp-2 min-h-[48px]">{text}</p>
+                  <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d] min-h-[48px]">{text}</p>
                 </div>
               </li>
             ))}

@@ -26,7 +26,7 @@ export function PortfolioCard({
      * Card background is the Figma gradient image from project data.
      */
     return (
-      <article className="group flex flex-col gap-[24px] w-full">
+      <article className="group flex flex-col gap-[24px] w-full h-full">
         <Link
           href={project.href}
           aria-label={`${project.client} — ${project.title}`}
@@ -89,9 +89,18 @@ export function PortfolioCard({
       <Link
         href={project.href}
         aria-label={`${project.client} — ${project.title}`}
-        className="relative w-full aspect-[6/5] rounded-[16px] p-[24px] overflow-hidden flex items-center justify-center bg-[#f2f2f2] transition-transform duration-300 ease-out group-hover:-translate-y-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff672c]"
+        className="relative w-full aspect-[6/5] rounded-[16px] p-[24px] overflow-hidden flex items-center justify-center transition-transform duration-300 ease-out group-hover:-translate-y-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff672c]"
       >
-        <div className="relative z-10 flex items-center justify-center gap-[12px] md:gap-[14px] max-w-[85%] bg-white rounded-[16px] px-[28px] py-[22px]">
+        {/* Gradient bg: logo artwork is white — on the previous
+            #f2f2f2 + white pill it was invisible. */}
+        <Image
+          src={project.backgroundImage}
+          alt=""
+          fill
+          sizes="(max-width: 768px) 100vw, 648px"
+          className="object-cover rounded-[16px]"
+        />
+        <div className="relative z-10 flex items-center justify-center gap-[12px] md:gap-[14px] max-w-[85%]">
           <Image
             src={project.logoMark}
             alt=""

@@ -5,19 +5,18 @@ import { useState } from "react";
 import { PRICING_SECTION, type PricingTabKey } from "@/data/pricing";
 import { ButtonLink } from "@/components/ui/Buttons";
 import { Reveal } from "@/components/ui/Reveal";
-import { CountUp } from "@/components/ui/CountUp";
 
 export function PricingSection() {
   const [activeTab, setActiveTab] = useState<PricingTabKey>("development");
 
   return (
     <section id="pricing" className="bg-[#171717] w-full text-white scroll-mt-[68px]">
-      <div className="container-page py-[72px] md:py-[80px] flex flex-col items-center gap-[48px] md:gap-[80px]">
-        <Reveal className="flex flex-col items-center text-center gap-[16px] max-w-[568px]">
+      <div className="container-page py-[72px] md:py-[80px] flex flex-col items-start gap-[48px] md:gap-[80px]">
+        <Reveal className="flex flex-col items-start text-left gap-[16px] max-w-[568px]">
           <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff672c]">
             {PRICING_SECTION.eyebrow}
           </p>
-          <div className="flex flex-col items-center gap-[20px]">
+          <div className="flex flex-col items-start gap-[20px]">
             <h2 className="font-display font-medium text-[clamp(2rem,4vw,3rem)] leading-[1.1] tracking-[-1.2px] text-white">
               {PRICING_SECTION.heading}
             </h2>
@@ -27,7 +26,7 @@ export function PricingSection() {
           </div>
         </Reveal>
 
-        <div className="w-full flex flex-col items-center gap-[24px]">
+        <div className="w-full flex flex-col items-start gap-[24px]">
           <div
             role="tablist"
             aria-label="Pricing categories"
@@ -96,7 +95,8 @@ export function PricingSection() {
                               isLight ? "text-[#121212]" : "text-white"
                             }`}
                           >
-                            <CountUp value={plan.priceDisplay} />
+                            {/* Fixed price — no CountUp (user correction 2026-12-18) */}
+                            {plan.priceDisplay}
                           </p>
                         </div>
 
@@ -141,7 +141,7 @@ export function PricingSection() {
               </div>
             </div>
           ) : (
-            <div className="w-full max-w-[766px] bg-[#1a1a1a] border border-white/10 rounded-[24px] p-[28px] md:p-[48px] text-center flex flex-col items-center gap-[24px]">
+            <div className="w-full max-w-[766px] bg-[#1a1a1a] border border-white/10 rounded-[24px] p-[28px] md:p-[48px] text-left flex flex-col items-start gap-[24px]">
               <span className="inline-flex items-center px-[12px] py-[6px] rounded-[8px] bg-[#ff672c]/15 text-[#ff672c] text-[14px] font-medium">
                 Custom Quote
               </span>

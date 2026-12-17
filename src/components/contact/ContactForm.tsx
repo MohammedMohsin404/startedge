@@ -246,7 +246,7 @@ export function ContactForm() {
         </p>
       )}
 
-      <div className="flex flex-col items-center gap-[12px]">
+      <div className="flex flex-col items-start gap-[12px]">
         <ActionButton
           type="submit"
           variant="primary"
@@ -256,7 +256,7 @@ export function ContactForm() {
         >
           {submitting ? "Submitting..." : "Submit"}
         </ActionButton>
-        <p className="text-[14px] leading-[1.5] tracking-[-0.028px] text-[#45474d] text-center">
+        <p className="text-[14px] leading-[1.5] tracking-[-0.028px] text-[#45474d] text-left">
           Your information will only be used to respond to your inquiry.
         </p>
       </div>

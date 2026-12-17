@@ -27,7 +27,7 @@ export default function ContactPage() {
     <>
       <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: "Contact", path: "/contact" }]} />
       <section className="bg-white w-full">
-        <div className="container-page pt-[48px] md:pt-[64px] pb-[72px] md:pb-[96px]">
+        <div className="container-page pt-[36px] md:pt-[48px] pb-[64px] md:pb-[80px]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-[48px] lg:gap-[60px] items-start">
             <Reveal className="lg:col-span-6 flex flex-col gap-[40px] md:gap-[48px]">
               <div className="flex flex-col gap-[20px]">
