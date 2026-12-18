@@ -54,7 +54,7 @@ export function PricingSection() {
           </div>
 
           {activeTab === "development" ? (
-            <div className="w-full max-w-[766px] bg-[#1a1a1a] border border-white/10 rounded-[24px] p-[16px] md:p-[24px]">
+            <div className="w-full max-w-[766px] bg-[#1a1a1a] rounded-[24px] p-[16px] md:p-[24px]">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-[16px] items-stretch">
                 {PRICING_SECTION.developmentPlans.map((plan) => {
                   const isLight = plan.variant === "light";
@@ -64,7 +64,7 @@ export function PricingSection() {
                       className={`rounded-[16px] p-[24px] h-full flex flex-col gap-[36px] min-h-[425px] transition-transform duration-300 ease-out hover:-translate-y-[4px] ${
                         isLight
                           ? "bg-white text-[#121212]"
-                          : "bg-[#1a1a1a] border border-white/10 text-white"
+                          : "bg-[#1a1a1a] text-white"
                       }`}
                     >
                       <div className="flex flex-col gap-[24px]">
@@ -77,7 +77,7 @@ export function PricingSection() {
                             {plan.name}
                           </h3>
                           <p
-                            className={`text-[14px] font-medium leading-[1.5] tracking-[-0.028px] line-clamp-2 min-h-[42px] ${
+                            className={`text-[14px] font-medium leading-[1.5] tracking-[-0.028px] min-h-[42px] ${
                               isLight ? "text-[#45474d]" : "text-[#e0e0e0]"
                             }`}
                           >
@@ -117,7 +117,7 @@ export function PricingSection() {
                               />
                               <span
                                 className={`text-[16px] font-medium leading-[1.5] tracking-[-0.032px] ${
-                                  isLight ? "text-[#45474d]" : "text-white"
+                                  isLight ? "text-[#45474d]" : "text-[#e0e0e0]"
                                 }`}
                               >
                                 {feature}
@@ -141,7 +141,7 @@ export function PricingSection() {
               </div>
             </div>
           ) : (
-            <div className="w-full max-w-[766px] bg-[#1a1a1a] border border-white/10 rounded-[24px] p-[28px] md:p-[48px] text-left flex flex-col items-start gap-[24px]">
+            <div className="w-full max-w-[766px] bg-[#1a1a1a] rounded-[24px] p-[28px] md:p-[48px] text-left flex flex-col items-start gap-[24px]">
               <span className="inline-flex items-center px-[12px] py-[6px] rounded-[8px] bg-[#ff672c]/15 text-[#ff672c] text-[14px] font-medium">
                 Custom Quote
               </span>

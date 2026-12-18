@@ -125,7 +125,7 @@ export default async function BlogPostPage({
             {service && (
               <div className="bg-[#171717] text-white rounded-[16px] p-[28px] md:p-[36px] flex flex-col md:flex-row md:items-center justify-between gap-[24px] mt-[16px]">
                 <div className="flex flex-col gap-[8px]">
-                  <h2 className="font-display font-medium text-[24px] leading-[1.2]">
+                  <h2 className="font-display font-medium text-[24px] leading-[1.2] text-white">
                     Need help with {service.name.toLowerCase()}?
                   </h2>
                   <p className="text-[16px] leading-[1.55] text-[#e0e0e0]">{service.description}</p>
