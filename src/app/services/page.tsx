@@ -149,11 +149,11 @@ export default function ServicesPage() {
             <Reveal
               key={service.id}
               delay={idx * 0.04}
-              className="bg-white border border-[#f2f2f2] rounded-[16px] p-[20px] md:p-[24px] grid grid-cols-1 lg:grid-cols-2 min-[1440px]:grid-cols-[503px_709px] gap-[28px] lg:gap-[48px] min-[1440px]:gap-[60px] items-stretch transition-transform duration-300 ease-out hover:-translate-y-[4px]"
+              className="bg-white border border-[#f2f2f2] rounded-[16px] p-[20px] md:p-[24px] grid grid-cols-1 lg:grid-cols-[minmax(0,503fr)_minmax(0,709fr)] gap-[28px] lg:gap-[48px] xl:gap-[60px] items-stretch transition-transform duration-300 ease-out hover:-translate-y-[4px]"
             >
               <div
                 id={service.id}
-                className={`flex flex-col justify-center min-[1440px]:justify-end gap-[16px] scroll-mt-[96px] min-[1440px]:min-h-[566px] min-[1440px]:pb-[24px] ${
+                className={`flex flex-col justify-center lg:justify-end gap-[16px] scroll-mt-[96px] lg:min-h-[566px] lg:pb-[24px] ${
                   IMAGE_LEFT_IDS.has(service.id) ? "lg:order-2" : ""
                 }`}
               >

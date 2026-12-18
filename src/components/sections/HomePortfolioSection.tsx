@@ -64,10 +64,10 @@ export function HomePortfolioSection() {
           </Reveal>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-[16px] gap-y-[48px] items-start">
-            <Reveal className="lg:pt-[120px] order-2 md:order-1">
+            <Reveal className="lg:pt-[120px]">
               <PortfolioCard project={convergence} variant="figma-home" />
             </Reveal>
-            <Reveal delay={0.08} className="order-1 md:order-2">
+            <Reveal delay={0.08}>
               <PortfolioCard project={coreos} variant="figma-home" />
             </Reveal>
           </div>

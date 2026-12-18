@@ -187,7 +187,7 @@ export function BloodCommunityPageClient() {
         </div>
       </section>
 
-      <section className="bg-[#fafafa] w-full border-b border-[#f2f2f2]">
+      <section className="bg-[#fafafa] w-full">
         <div className="container-band py-[72px] md:py-[100px] grid grid-cols-1 lg:grid-cols-12 gap-[40px] lg:gap-[60px] items-start">
           <Reveal className="lg:col-span-5 flex flex-col gap-[16px]">
             <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff672c]">
@@ -247,7 +247,29 @@ export function BloodCommunityPageClient() {
 
       <FAQAccordion items={BLOOD_FAQS} />
 
-      <CTASection heading="One Registration Could Help Save a Life" />
+      <CTASection
+        heading="Give Blood. Find Blood. Help Someone Live."
+        actions={
+          <div className="flex flex-wrap items-center justify-center gap-[16px] md:gap-[24px]">
+            <ActionButton
+              variant="primary"
+              size="lg"
+              onClick={() => setOpenModal("request")}
+              className="min-w-[175px]"
+            >
+              I Need Blood
+            </ActionButton>
+            <ActionButton
+              variant="white-solid"
+              size="lg"
+              onClick={() => setOpenModal("donor")}
+              className="min-w-[175px]"
+            >
+              Become a Donor
+            </ActionButton>
+          </div>
+        }
+      />
 
       <BloodModals openModal={openModal} onClose={() => setOpenModal(null)} />
     </>

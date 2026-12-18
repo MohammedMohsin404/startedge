@@ -32,10 +32,10 @@ export function SiteFooter() {
             </p>
             <address className="not-italic flex flex-col gap-[6px] text-[15px] leading-[1.55] text-[#aeaeae]">
               <span>{SITE_CONFIG.contact.address}</span>
-              <a href={SITE_CONFIG.contact.phoneHref} className="hover:text-white transition-colors duration-200 w-fit rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff672c]">
+              <a href={SITE_CONFIG.contact.phoneHref} className="hover:text-[#ff672c] transition-colors duration-200 w-fit rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff672c]">
                 {SITE_CONFIG.contact.phone}
               </a>
-              <a href={`mailto:${SITE_CONFIG.contact.email}`} className="hover:text-white transition-colors duration-200 w-fit rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff672c]">
+              <a href={`mailto:${SITE_CONFIG.contact.email}`} className="hover:text-[#ff672c] transition-colors duration-200 w-fit rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff672c]">
                 {SITE_CONFIG.contact.email}
               </a>
             </address>
@@ -55,7 +55,7 @@ export function SiteFooter() {
                     <li key={link.label}>
                       <Link
                         href={link.href}
-                        className="text-[16px] leading-[1.5] tracking-[-0.2px] text-[#aeaeae] hover:text-white transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff672c] rounded"
+                        className="text-[16px] leading-[1.5] tracking-[-0.2px] text-[#aeaeae] hover:text-[#ff672c] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff672c] rounded"
                       >
                         {link.label}
                       </Link>
@@ -76,7 +76,7 @@ export function SiteFooter() {
           aria-hidden="true"
           className="pt-[12px] select-none overflow-hidden flex justify-center"
         >
-          <span className="font-brand font-semibold leading-[1.15] tracking-[-0.02em] text-center bg-gradient-to-b from-white from-[16.827%] to-[#171717] bg-clip-text text-transparent text-[clamp(3.75rem,18vw,16.716rem)]">
+          <span className="font-brand font-semibold leading-[1.3] tracking-[-0.02em] text-center bg-gradient-to-b from-white from-[16.827%] to-[#171717] bg-clip-text text-transparent text-[clamp(3.75rem,18vw,16.716rem)]">
             {SITE_CONFIG.name}
           </span>
         </div>

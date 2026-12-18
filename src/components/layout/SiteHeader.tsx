@@ -77,7 +77,7 @@ export function SiteHeader() {
                 className={`px-[10px] xl:px-[12px] py-[8px] text-[14px] font-medium leading-[1.5] tracking-[-0.028px] whitespace-nowrap rounded-[8px] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff672c] ${
                   active
                     ? "text-[#ff672c]"
-                    : "text-[#45474d] hover:text-[#121212]"
+                    : "text-[#45474d] hover:text-[#ff672c]"
                 }`}
               >
                 {item.label}

@@ -41,7 +41,7 @@ const SERVICE_PARAM_MAP: Record<string, string> = {
 };
 
 const INPUT_CLASS =
-  "w-full h-[46px] bg-white border border-[#f2f2f2] rounded-[8px] px-[12px] text-[14px] text-[#121212] placeholder:text-[#a4a4a4] transition-[border-color,box-shadow] duration-200 hover:border-[#e0e0e0] focus:outline-none focus:border-[#ff672c] focus:ring-1 focus:ring-[#ff672c] focus:hover:border-[#ff672c]";
+  "w-full h-[46px] bg-[#fafafa] border border-[#f2f2f2] rounded-[8px] px-[12px] text-[14px] text-[#121212] placeholder:text-[#a4a4a4] transition-[border-color,box-shadow] duration-200 hover:border-[#e0e0e0] focus:outline-none focus:border-[#ff672c] focus:ring-1 focus:ring-[#ff672c] focus:hover:border-[#ff672c]";
 
 const LABEL_CLASS =
   "font-display font-medium text-[16px] leading-[1.1] tracking-[-0.032px] text-[#121212]";
@@ -121,7 +121,7 @@ export function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-[#fafafa] rounded-[24px] p-[24px] md:p-[32px] flex flex-col gap-[24px] w-full"
+      className="bg-white rounded-[16px] p-[20px] md:p-[24px] flex flex-col gap-[20px] w-full"
     >
       <div className="hidden" aria-hidden="true">
         <label htmlFor="contact-website-trap">Website</label>
@@ -150,34 +150,36 @@ export function ContactForm() {
         />
       </div>
 
-      <div className="flex flex-col gap-[8px]">
-        <label htmlFor="contact-email" className={LABEL_CLASS}>
-          Email Address
-        </label>
-        <input
-          id="contact-email"
-          type="email"
-          required
-          placeholder="Enter full email address"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          className={INPUT_CLASS}
-        />
-      </div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-[16px]">
+        <div className="flex flex-col gap-[8px]">
+          <label htmlFor="contact-email" className={LABEL_CLASS}>
+            Email Address
+          </label>
+          <input
+            id="contact-email"
+            type="email"
+            required
+            placeholder="Enter full email address"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            className={INPUT_CLASS}
+          />
+        </div>
 
-      <div className="flex flex-col gap-[8px]">
-        <label htmlFor="contact-phone" className={LABEL_CLASS}>
-          Phone Number
-        </label>
-        <input
-          id="contact-phone"
-          type="tel"
-          required
-          placeholder="+xxx xxx xxx xxxx"
-          value={phone}
-          onChange={(e) => setPhone(e.target.value)}
-          className={INPUT_CLASS}
-        />
+        <div className="flex flex-col gap-[8px]">
+          <label htmlFor="contact-phone" className={LABEL_CLASS}>
+            Phone Number
+          </label>
+          <input
+            id="contact-phone"
+            type="tel"
+            required
+            placeholder="+xxx xxx xxx xxxx"
+            value={phone}
+            onChange={(e) => setPhone(e.target.value)}
+            className={INPUT_CLASS}
+          />
+        </div>
       </div>
 
       <div className="flex flex-col gap-[8px]">
@@ -227,7 +229,7 @@ export function ContactForm() {
           placeholder="How can we assist you"
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          className="w-full bg-white border border-[#f2f2f2] rounded-[8px] p-[12px] text-[14px] text-[#121212] placeholder:text-[#a4a4a4] transition-[border-color,box-shadow] duration-200 hover:border-[#e0e0e0] focus:outline-none focus:border-[#ff672c] focus:ring-1 focus:ring-[#ff672c] focus:hover:border-[#ff672c] resize-y min-h-[132px]"
+          className="w-full bg-[#fafafa] border border-[#f2f2f2] rounded-[8px] p-[12px] text-[14px] text-[#121212] placeholder:text-[#a4a4a4] transition-[border-color,box-shadow] duration-200 hover:border-[#e0e0e0] focus:outline-none focus:border-[#ff672c] focus:ring-1 focus:ring-[#ff672c] focus:hover:border-[#ff672c] resize-y min-h-[146px]"
         />
       </div>
 

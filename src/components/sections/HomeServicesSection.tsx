@@ -48,7 +48,11 @@ export function HomeServicesSection() {
                   />
                   <div
                     aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-b from-black/0 via-black/35 via-[55%] to-black/75 to-[92%]"
+                    className="absolute inset-0"
+                    style={{
+                      background:
+                        "linear-gradient(180deg, rgba(0,0,0,0) 41.35%, rgba(0,0,0,0.35) 66.63%, rgba(0,0,0,0.70) 91.71%)",
+                    }}
                   />
                   <div className="relative z-10 flex flex-col gap-[8px]">
                     <h3 className="font-display font-medium text-[24px] leading-[1.1] tracking-[-0.24px] text-white">
@@ -65,7 +69,7 @@ export function HomeServicesSection() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-[16px]">
             {rowTwo.map((service, idx) => (
-              <Reveal key={service.id} delay={0.12 + idx * 0.05}>
+              <Reveal key={service.id} delay={0.04 + idx * 0.04}>
                 <Link
                   href={`/services/${service.id === "seo-optimization" ? "seo-services" : service.id}`}
                   className="group relative flex flex-col justify-end h-[360px] md:h-[410px] rounded-[16px] p-[24px] overflow-hidden transition-transform duration-300 ease-out hover:-translate-y-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff672c]"
@@ -79,13 +83,17 @@ export function HomeServicesSection() {
                   />
                   <div
                     aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-b from-black/0 via-black/35 via-[55%] to-black/75 to-[92%]"
+                    className="absolute inset-0"
+                    style={{
+                      background:
+                        "linear-gradient(180deg, rgba(0,0,0,0) 41.35%, rgba(0,0,0,0.35) 66.63%, rgba(0,0,0,0.70) 91.71%)",
+                    }}
                   />
                   <div className="relative z-10 flex flex-col gap-[8px]">
                     <h3 className="font-display font-medium text-[24px] leading-[1.1] tracking-[-0.24px] text-white">
                       {service.title}
                     </h3>
-                    <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#e8e8e8] line-clamp-2 min-h-[48px]">
+                    <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#e8e8e8] line-clamp-2">
                       {service.description}
                     </p>
                   </div>
