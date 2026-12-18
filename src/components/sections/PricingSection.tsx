@@ -26,7 +26,7 @@ export function PricingSection() {
           </div>
         </Reveal>
 
-        <div className="w-full flex flex-col items-start gap-[24px]">
+        <div className="w-full flex flex-col items-center gap-[24px]">
           <div
             role="tablist"
             aria-label="Pricing categories"
@@ -54,7 +54,7 @@ export function PricingSection() {
           </div>
 
           {activeTab === "development" ? (
-            <div className="w-full max-w-[766px] bg-[#1a1a1a] rounded-[24px] p-[16px] md:p-[24px]">
+            <div className="w-full max-w-[766px] mx-auto bg-[#1a1a1a] rounded-[24px] p-[16px] md:p-[24px]">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-[16px] items-stretch">
                 {PRICING_SECTION.developmentPlans.map((plan) => {
                   const isLight = plan.variant === "light";
@@ -141,7 +141,7 @@ export function PricingSection() {
               </div>
             </div>
           ) : (
-            <div className="w-full max-w-[766px] bg-[#1a1a1a] rounded-[24px] p-[28px] md:p-[48px] text-left flex flex-col items-start gap-[24px]">
+            <div className="w-full max-w-[766px] mx-auto bg-[#1a1a1a] rounded-[24px] p-[28px] md:p-[48px] text-left flex flex-col items-start gap-[24px]">
               <span className="inline-flex items-center px-[12px] py-[6px] rounded-[8px] bg-[#ff672c]/15 text-[#ff672c] text-[14px] font-medium">
                 Custom Quote
               </span>
