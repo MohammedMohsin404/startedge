@@ -122,24 +122,6 @@ export default async function ServiceDetailPage({
         </div>
       </section>
 
-      <section className="bg-[#fafafa] w-full">
-        <div className="container-page py-[72px] md:py-[80px] grid grid-cols-1 lg:grid-cols-12 gap-[40px]">
-          <Reveal className="lg:col-span-5 flex flex-col gap-[16px]">
-            <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff672c]">Who this is for</p>
-            <h2 className="font-display font-medium text-[clamp(2rem,4vw,3rem)] leading-[1.1] tracking-[-1.2px] text-[#121212]">
-              Built for businesses like yours
-            </h2>
-          </Reveal>
-          <ul className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-[16px]">
-            {service.whoFor.map((item) => (
-              <li key={item} className="bg-white border border-[#f2f2f2] rounded-[16px] p-[24px] h-full flex items-start gap-[12px] text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d] transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-[4px] hover:shadow-[0_12px_32px_rgba(18,18,18,0.06)]">
-                <Image src="/icons/check-light-card.svg" alt="" width={18} height={18} unoptimized className="w-[18px] h-[18px] shrink-0 mt-[3px]" />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
 
       <section className="bg-white w-full">
         <div className="container-page py-[72px] md:py-[80px] flex flex-col gap-[40px]">
@@ -151,15 +133,17 @@ export default async function ServiceDetailPage({
           </Reveal>
           {/* Numbered deliverable cards — differentiated from the plain
               card grid above and the dark process cards below */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[16px] items-stretch">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[24px] items-stretch">
             {service.deliverables.map((item, index) => (
               <Reveal key={item.title} delay={index * 0.04} className="h-full">
-                <article className="bg-[#fafafa] border border-[#f2f2f2] rounded-[16px] p-[24px] h-full flex flex-col gap-[14px] transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-[4px] hover:shadow-[0_12px_32px_rgba(18,18,18,0.06)]">
+                <article className="bg-white border border-[#f2f2f2] rounded-[16px] p-[24px] h-full min-h-[260px] md:min-h-[296px] flex flex-col items-start justify-between gap-[32px] transition-transform duration-300 ease-out hover:-translate-y-[4px]">
                   <span className="inline-flex items-center justify-center w-[40px] h-[40px] rounded-full bg-[#fff5f0] font-display font-medium text-[16px] text-[#ff672c] tabular-nums">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <h3 className="font-display font-medium text-[20px] leading-[1.2] text-[#121212]">{item.title}</h3>
-                  <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d] min-h-[72px]">{item.text}</p>
+                  <div className="flex flex-col gap-[8px]">
+                    <h3 className="font-display font-medium text-[20px] leading-[1.2] text-[#121212]">{item.title}</h3>
+                    <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d]">{item.text}</p>
+                  </div>
                 </article>
               </Reveal>
             ))}
@@ -175,12 +159,14 @@ export default async function ServiceDetailPage({
               How working with Startedge works
             </h2>
           </Reveal>
-          <ol className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-[16px]">
+          <ol className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-[24px]">
             {service.process.map((step, index) => (
-              <li key={step.title} className="bg-[#1a1a1a] border border-white/10 rounded-[16px] p-[24px] h-full flex flex-col gap-[10px] transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-[4px] hover:shadow-[0_12px_32px_rgba(0,0,0,0.35)]">
-                <span className="font-display font-medium text-[28px] leading-[1.1] tracking-[-0.5px] text-[#ff672c] tabular-nums">{index + 1}</span>
-                <h3 className="font-display font-medium text-[20px] text-white">{step.title}</h3>
-                <p className="text-[15px] leading-[1.55] text-[#e0e0e0] min-h-[70px]">{step.text}</p>
+              <li key={step.title} className="bg-white border border-[#f2f2f2] rounded-[16px] p-[24px] h-full min-h-[260px] md:min-h-[296px] flex flex-col items-start justify-between gap-[32px] transition-transform duration-300 ease-out hover:-translate-y-[4px]">
+                <span className="font-display font-medium text-[48px] leading-[1.1] tracking-[-0.5px] text-[#ff672c] tabular-nums">{index + 1}</span>
+                <div className="flex flex-col gap-[8px]">
+                  <h3 className="font-display font-medium text-[20px] leading-[1.2] text-[#121212]">{step.title}</h3>
+                  <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d]">{step.text}</p>
+                </div>
               </li>
             ))}
           </ol>
@@ -203,11 +189,11 @@ export default async function ServiceDetailPage({
           <h2 className="font-display font-medium text-[clamp(2rem,4vw,3rem)] leading-[1.1] tracking-[-1.2px] text-[#121212]">
             Related services
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-[16px]">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-[24px]">
             {related.map((item) => (
-              <Link key={item.slug} href={`/services/${item.slug}`} className="group bg-white border border-[#f2f2f2] rounded-[16px] p-[24px] h-full flex flex-col gap-[8px] transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-[4px] hover:shadow-[0_12px_32px_rgba(18,18,18,0.06)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff672c]">
+              <Link key={item.slug} href={`/services/${item.slug}`} className="group bg-white border border-[#f2f2f2] rounded-[16px] p-[24px] h-full min-h-[260px] md:min-h-[296px] flex flex-col items-start justify-between gap-[32px] transition-transform duration-300 ease-out hover:-translate-y-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff672c]">
                 <span className="font-display font-medium text-[20px] leading-[1.2] text-[#121212] group-hover:text-[#ff672c] transition-colors">{item.name}</span>
-                <span className="text-[15px] leading-[1.55] text-[#45474d] min-h-[46px]">{item.description}</span>
+                <span className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d]">{item.description}</span>
               </Link>
             ))}
           </div>
