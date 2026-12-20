@@ -31,7 +31,8 @@ export function BloodCommunityPageClient() {
                 </p>
                 <div className="flex flex-col gap-[20px]">
                   <h1 className="font-display font-medium text-[clamp(2.375rem,4.5vw,4rem)] leading-[1.1] tracking-[-1.6px] text-[#121212]">
-                    {BLOOD_COMMUNITY_DATA.hero.heading}
+                    <span className="text-[#ff672c]">Connecting People</span>{" "}
+                    <span className="text-[#121212]">When Every Minute Matters</span>
                   </h1>
                   <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d] max-w-[537px]">
                     {BLOOD_COMMUNITY_DATA.hero.subtitle}
@@ -187,7 +188,7 @@ export function BloodCommunityPageClient() {
         </div>
       </section>
 
-      <section className="bg-[#fafafa] w-full">
+      <section className="bg-[#fafafa] w-full border-b border-[#f2f2f2]">
         <div className="container-band py-[72px] md:py-[100px] grid grid-cols-1 lg:grid-cols-12 gap-[40px] lg:gap-[60px] items-start">
           <Reveal className="lg:col-span-5 flex flex-col gap-[16px]">
             <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff672c]">
@@ -247,29 +248,7 @@ export function BloodCommunityPageClient() {
 
       <FAQAccordion items={BLOOD_FAQS} />
 
-      <CTASection
-        heading="Give Blood. Find Blood. Help Someone Live."
-        actions={
-          <div className="flex flex-wrap items-center justify-center gap-[16px] md:gap-[24px]">
-            <ActionButton
-              variant="primary"
-              size="lg"
-              onClick={() => setOpenModal("request")}
-              className="min-w-[175px]"
-            >
-              I Need Blood
-            </ActionButton>
-            <ActionButton
-              variant="white-solid"
-              size="lg"
-              onClick={() => setOpenModal("donor")}
-              className="min-w-[175px]"
-            >
-              Become a Donor
-            </ActionButton>
-          </div>
-        }
-      />
+      <CTASection heading="One Registration Could Help Save a Life" />
 
       <BloodModals openModal={openModal} onClose={() => setOpenModal(null)} />
     </>

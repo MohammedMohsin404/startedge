@@ -33,10 +33,11 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
      transition-all duration-200 animates background + text color. */
   "orange-outline":
     "bg-white border border-[#FF6A00] text-[#FF6A00] hover:bg-[#FF6A00] hover:text-white focus-visible:ring-[#FF6A00]",
-  /* Blood "Become a Donor" (Section 6.1): white bg, #FF6A00 border
-     and #FF6A00 text at rest; hover fills #FF6A00 with BLACK (#121212) text. */
+  /* Blood "Become a Donor" (user correction 2026-12-18): white bg,
+     orange border + orange text at rest; hover fills orange with
+     BLACK text. Brand orange #ff672c (not hero #FF6A00). */
   "donor-outline":
-    "bg-white border border-[#FF6A00] text-[#FF6A00] hover:bg-[#FF6A00] hover:text-[#121212] focus-visible:ring-[#FF6A00]",
+    "bg-white border border-[#ff672c] text-[#ff672c] hover:bg-[#ff672c] hover:text-[#121212] focus-visible:ring-[#ff672c]",
   /* Pricing Basic plan (user instruction 2026-12-18): secondary style,
      white background with orange text; subtle tint on hover. */
   "white-orange":

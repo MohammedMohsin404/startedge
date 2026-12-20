@@ -86,8 +86,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-white w-full">
-        <div className="container-page pt-[16px] md:pt-[24px] pb-[72px] md:pb-[80px] grid grid-cols-1 lg:grid-cols-2 gap-[48px] lg:gap-[80px]">
+      <section className="bg-[#fafafa] w-full">
+        <div className="container-page py-[72px] md:py-[80px] grid grid-cols-1 lg:grid-cols-2 gap-[48px] lg:gap-[80px]">
           <Reveal className="flex flex-col gap-[24px]">
             <h2 className="font-display font-medium text-[clamp(2rem,4vw,3rem)] leading-[1.1] tracking-[-1.2px] text-[#121212]">
               {ABOUT_MISSION_VISION.mission.label}
@@ -136,17 +136,17 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-[#171717] w-full text-white">
+      <section className="bg-white w-full">
         <div className="container-page py-[72px] md:py-[80px] flex flex-col gap-[48px] md:gap-[80px]">
           <Reveal className="flex flex-col gap-[16px] max-w-[600px]">
             <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff672c]">
               {ABOUT_CAPABILITIES.eyebrow}
             </p>
             <div className="flex flex-col gap-[20px]">
-              <h2 className="font-display font-medium text-[clamp(2rem,4vw,3rem)] leading-[1.1] tracking-[-1.2px] text-white max-w-[568px]">
+              <h2 className="font-display font-medium text-[clamp(2rem,4vw,3rem)] leading-[1.1] tracking-[-1.2px] text-[#121212] max-w-[568px]">
                 {ABOUT_CAPABILITIES.heading}
               </h2>
-              <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#e0e0e0] max-w-[514px]">
+              <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d] max-w-[514px]">
                 {ABOUT_CAPABILITIES.subtitle}
               </p>
             </div>
@@ -157,10 +157,10 @@ export default function AboutPage() {
               <Reveal key={item.id} delay={idx * 0.05}>
                 <article className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_479px] gap-[24px] lg:gap-[80px] items-center">
                   <div className="flex flex-col gap-[16px] lg:flex-row lg:items-start lg:justify-between lg:gap-[32px]">
-                    <h3 className="font-display font-medium text-[28px] md:text-[32px] leading-[1.1] tracking-[-0.32px] text-white shrink-0">
+                    <h3 className="font-display font-medium text-[28px] md:text-[32px] leading-[1.1] tracking-[-0.32px] text-[#121212] shrink-0">
                       {item.title}
                     </h3>
-                    <p className="text-[18px] md:text-[20px] font-medium leading-[1.5] tracking-[-0.04px] text-[#e0e0e0] lg:max-w-[420px]">
+                    <p className="text-[18px] md:text-[20px] font-medium leading-[1.5] tracking-[-0.04px] text-[#45474d] lg:max-w-[420px]">
                       {item.description}
                     </p>
                   </div>

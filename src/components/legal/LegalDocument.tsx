@@ -1,6 +1,5 @@
 import type { LegalSection } from "@/data/legal";
 import { SITE_CONFIG } from "@/data/site";
-import { CTASection } from "@/components/sections/CTASection";
 import { Reveal } from "@/components/ui/Reveal";
 
 interface LegalDocumentProps {
@@ -21,9 +20,9 @@ export function LegalDocument({
             centering evidence in design-spec for Figma 359:2909/359:3170
             — unverified). It sits in the same spec'd 852px centered
             reading column as the body below, text flush left. */}
-        <div className="container-band py-[64px] md:py-[72px] flex flex-col items-center">
+        <div className="container-band py-[64px] md:py-[80px] flex flex-col items-center">
           <div className="w-full max-w-[852px] flex flex-col items-start gap-[16px]">
-          <h1 className="font-display font-medium text-[clamp(2.375rem,5vw,4rem)] leading-[1.1] tracking-[-1.6px] text-[#121212]">
+          <h1 className="font-display font-medium text-[clamp(2rem,4vw,3rem)] leading-[1.1] tracking-[-1.2px] text-[#121212]">
             {title}
           </h1>
           <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d]">
@@ -97,8 +96,6 @@ export function LegalDocument({
           </div>
         </div>
       </section>
-
-      <CTASection />
     </>
   );
 }

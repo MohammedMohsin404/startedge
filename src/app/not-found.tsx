@@ -16,7 +16,7 @@ export default function NotFound() {
         {/* Left-aligned per user correction 2026-12-18: design-spec
             records only the 200px number + #fafafa container for Figma
             359:3324, no centering evidence — unverified. */}
-        <div className="bg-[#fafafa] border border-[#f2f2f2] rounded-[24px] px-[24px] md:px-[60px] py-[48px] md:py-[64px] md:min-h-[627px] flex flex-col items-start justify-center text-left gap-[32px] md:gap-[48px]">
+        <div className="bg-[#fafafa] border border-[#f2f2f2] rounded-[16px] px-[24px] md:px-[60px] py-[48px] md:py-[64px] flex flex-col items-start justify-center text-left gap-[32px] md:gap-[48px]">
           <p className="font-display font-medium tabular-nums text-[clamp(5.5rem,18vw,12.5rem)] leading-[1.05] tracking-[-5px] text-[#121212]">
             404
           </p>
