@@ -43,7 +43,7 @@ export function HomePortfolioSection() {
           {/* PNG header button: ~168x45, bg/border #ff672c, radius 8, px 16 */}
           <Link
             href="/portfolio"
-            className="inline-flex items-center justify-center w-fit shrink-0 h-[45px] px-[16px] rounded-[8px] bg-[#ff672c] border border-[#ff672c] text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-white whitespace-nowrap transition-colors duration-200 hover:bg-[#f2581d] hover:border-[#f2581d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff672c] focus-visible:ring-offset-2"
+            className="inline-flex items-center justify-center w-fit shrink-0 h-[37px] px-[12px] py-[8px] gap-[8px] rounded-[8px] bg-[#ff672c] border border-[#ff672c] text-[14px] font-medium leading-[1.5] tracking-[-0.032px] text-white whitespace-nowrap transition-colors duration-200 hover:bg-[#f2581d] hover:border-[#f2581d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff672c] focus-visible:ring-offset-2"
           >
             View our portfolio
           </Link>

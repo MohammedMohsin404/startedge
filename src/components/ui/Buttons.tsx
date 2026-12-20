@@ -20,7 +20,7 @@ type ButtonSize = "sm" | "md" | "lg";
  */
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    "bg-[#ff672c] border border-[#fb5f22] text-white hover:bg-[#f2581d] hover:border-[#f2581d] focus-visible:ring-[#ff672c]",
+    "bg-[#ff672c] border border-[#ff672c] text-white hover:bg-[#f2581d] hover:border-[#f2581d] focus-visible:ring-[#ff672c]",
   outline:
     "bg-white border border-[#45474d] text-[#45474d] hover:border-[#ff672c] hover:text-[#ff672c] focus-visible:ring-[#ff672c]",
   "white-solid":
@@ -44,15 +44,17 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
     "bg-white border border-[#45474d] text-[#45474d] hover:border-[#ff672c] hover:text-[#ff672c] focus-visible:ring-[#ff672c]",
 };
 
-/* Button height brought to ~45px per client feedback (was 37px in Figma). */
+/* Owner spec (2026-12-20): ALL buttons same size — height 37px,
+   padding 8px 12px, radius 8px, border 1px, gap 8px, text 14px.
+   Width stays auto (spec width 100 would truncate long labels). */
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  sm: "min-h-[45px] px-[16px] py-[11px] text-[14px] tracking-[-0.028px] leading-[1.5]",
-  md: "min-h-[45px] px-[20px] py-[10px] text-[16px] tracking-[-0.032px] leading-[1.5]",
-  lg: "min-h-[45px] px-[24px] py-[10px] text-[16px] tracking-[-0.032px] leading-[1.5]",
+  sm: "h-[37px] px-[12px] py-[8px] text-[14px] tracking-[-0.028px] leading-[1.5]",
+  md: "h-[37px] px-[12px] py-[8px] text-[14px] tracking-[-0.028px] leading-[1.5]",
+  lg: "h-[37px] px-[12px] py-[8px] text-[14px] tracking-[-0.028px] leading-[1.5]",
 };
 
 const BASE_CLASSES =
-  "inline-flex items-center justify-center rounded-[8px] font-medium whitespace-nowrap transition-all duration-200 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer select-none";
+  "inline-flex items-center justify-center gap-[8px] rounded-[8px] font-medium whitespace-nowrap transition-all duration-200 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer select-none";
 
 interface ButtonLinkProps extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href"> {
   href: string;

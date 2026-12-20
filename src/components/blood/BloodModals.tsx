@@ -662,7 +662,7 @@ function BloodModalContent({
                     variant="primary"
                     size="lg"
                     disabled={submitting}
-                    className="w-full h-[45px]"
+                    className="w-full"
                   >
                     {submitting ? "Sending verification code..." : activeConfig.submitLabel}
                   </ActionButton>
@@ -738,7 +738,7 @@ function BloodModalContent({
                     variant="primary"
                     size="lg"
                     disabled={submitting}
-                    className="w-full h-[45px]"
+                    className="w-full"
                   >
                     {submitting ? "Verifying..." : activeConfig.verifyButtonLabel}
                   </ActionButton>
@@ -786,7 +786,7 @@ function BloodModalContent({
                   variant="primary"
                   size="lg"
                   onClick={onClose}
-                  className="w-full h-[45px]"
+                  className="w-full"
                 >
                   Done
                 </ActionButton>

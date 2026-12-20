@@ -41,13 +41,13 @@ export function SiteFooter() {
             </address>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 gap-[32px] md:gap-[60px]">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-[24px] gap-y-[32px] md:gap-x-[48px] lg:gap-x-[72px]">
             {FOOTER_COLUMNS.map((column) => (
               <div
                 key={column.heading}
-                className="flex flex-col gap-[16px] sm:min-w-[130px] lg:w-[150px]"
+                className="flex flex-col gap-[16px] min-w-0"
               >
-                <h3 className="font-display font-medium text-[18px] leading-[28px] tracking-[-0.2px] text-white">
+                <h3 className="whitespace-nowrap font-display font-medium text-[18px] leading-[28px] tracking-[-0.2px] text-white">
                   {column.heading}
                 </h3>
                 <ul className="flex flex-col gap-[12px]">
@@ -55,7 +55,7 @@ export function SiteFooter() {
                     <li key={link.label}>
                       <Link
                         href={link.href}
-                        className="text-[16px] leading-[1.5] tracking-[-0.2px] text-[#aeaeae] hover:text-white transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff672c] rounded"
+                        className="whitespace-nowrap text-[15px] sm:text-[16px] leading-[1.5] tracking-[-0.2px] text-[#aeaeae] hover:text-white transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff672c] rounded"
                       >
                         {link.label}
                       </Link>

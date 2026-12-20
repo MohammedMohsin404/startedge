@@ -25,6 +25,7 @@ export interface ReviewItem {
   avatar?: string;
   backgroundImage?: string;
   logo: string;
+  logoLight?: string;
   logoAlt: string;
 }
 
@@ -162,16 +163,9 @@ export const CLIENT_REVIEWS_DATA = {
       author: "Sarah Ahmed",
       role: "Founder, NovaTech",
       avatar: "/images/review-avatar-sarah.png",
-      logo: "/icons/review-novatech-mark-dark.svg",
-      logoAlt: "NovaTech",
-    },
-    {
-      id: "sarah-ahmed-photo",
-      variant: "photo",
-      author: "Sarah Ahmed",
-      role: "Founder, NovaTech",
       backgroundImage: "/images/review-card-sarah.png",
-      logo: "/icons/review-novatech-mark-light.svg",
+      logo: "/icons/review-novatech-mark-dark.svg",
+      logoLight: "/icons/review-novatech-mark-light.svg",
       logoAlt: "NovaTech",
     },
     {

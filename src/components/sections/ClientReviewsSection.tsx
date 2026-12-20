@@ -13,49 +13,44 @@ import { Reveal } from "@/components/ui/Reveal";
  * User instruction 2026-12-18: all cards move as a continuous ticker
  * (seamless loop, pause on hover, reduced-motion respected via the
  * global rule in globals.css). Review content unchanged.
- * Hover (user correction 2026-12-18): ticker pauses, hovered card
- * lifts/scales slightly with shadow, siblings dim — see
+ * Hover (owner 2026-12-20): ticker pauses, hovered card scales 1.04
+ * with NO shadow, siblings dim; Sarah's card crossfades to her photo
+ * card — see
  * .reviews-ticker rules in globals.css. Rest state = Figma look
  * above, unchanged. NOTE: Figma hover state unverifiable (Figma MCP
  * quota exhausted); hover treatment is user-directed, not measured.
  */
 function ReviewCard({ review }: { review: ReviewItem }) {
-  if (review.variant === "photo" && review.backgroundImage) {
-    return (
-      <article className="review-card relative shrink-0 w-[320px] sm:w-[360px] h-[413px] rounded-[16px] p-[24px] overflow-hidden flex flex-col justify-end">
-        <Image
-          src={review.backgroundImage}
-          alt={`${review.author}, ${review.role}`}
-          fill
-          sizes="360px"
-          className="object-cover"
-        />
-        <div aria-hidden="true" className="absolute inset-0 bg-black/40" />
-        <div className="relative z-10 flex items-center justify-between gap-4 w-full">
-          <div>
-            <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-white">
-              {review.author}
-            </p>
-            <p className="text-[16px] font-normal leading-[1.5] tracking-[-0.032px] text-[#e8e8e8]">
-              {review.role}
-            </p>
-          </div>
-          <Image
-            src={review.logo}
-            alt={review.logoAlt}
-            width={32}
-            height={38}
-            unoptimized
-            className="w-[32px] h-[38px] object-contain shrink-0"
-          />
-        </div>
-      </article>
-    );
-  }
-
+  /* Owner rule (2026-12-20): normal = white text card; on hover the
+     card enlarges (globals.css scale 1.04, no shadow) and, when a
+     photo exists, becomes the full-bleed photo card (dark overlay,
+     author/role white bottom-left, light logomark bottom-right).
+     Only Sarah Ahmed has a photo asset; others enlarge as text cards
+     until the client provides photos. */
+  const hasPhoto = Boolean(review.backgroundImage);
   return (
-    <article className="review-card shrink-0 w-[320px] sm:w-[360px] h-[413px] bg-white border border-[#f2f2f2] rounded-[16px] p-[24px] flex flex-col items-start justify-between gap-4">
-      <div className="flex flex-col gap-[20px] items-start w-full">
+    <article className="review-card group relative shrink-0 w-[320px] sm:w-[360px] h-[413px] bg-white border border-[#f2f2f2] rounded-[16px] p-[24px] overflow-hidden flex flex-col items-start justify-between gap-4">
+      {hasPhoto && (
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+        >
+          <Image
+            src={review.backgroundImage as string}
+            alt=""
+            fill
+            sizes="360px"
+            className="object-cover"
+          />
+          <div className="absolute inset-0 bg-black/40" />
+        </div>
+      )}
+
+      <div
+        className={`relative z-10 flex flex-col gap-[20px] items-start w-full transition-opacity duration-300 ${
+          hasPhoto ? "group-hover:opacity-0" : ""
+        }`}
+      >
         {review.avatar && (
           <div className="relative w-[40px] h-[40px] rounded-full overflow-hidden shrink-0">
             <Image
@@ -67,28 +62,52 @@ function ReviewCard({ review }: { review: ReviewItem }) {
             />
           </div>
         )}
-        <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#121212]">
-          {review.quote}
-        </p>
+        {review.quote && (
+          <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#121212]">
+            {review.quote}
+          </p>
+        )}
       </div>
 
-      <div className="flex items-center justify-between gap-4 w-full">
+      <div className="relative z-10 flex items-center justify-between gap-4 w-full">
         <div>
-          <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#121212]">
+          <p
+            className={`text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#121212] transition-colors duration-300 ${
+              hasPhoto ? "group-hover:text-white" : ""
+            }`}
+          >
             {review.author}
           </p>
-          <p className="text-[16px] font-normal leading-[1.5] tracking-[-0.032px] text-[#45474d]">
+          <p
+            className={`text-[16px] font-normal leading-[1.5] tracking-[-0.032px] text-[#45474d] transition-colors duration-300 ${
+              hasPhoto ? "group-hover:text-[#e8e8e8]" : ""
+            }`}
+          >
             {review.role}
           </p>
         </div>
-        <Image
-          src={review.logo}
-          alt={review.logoAlt}
-          width={32}
-          height={38}
-          unoptimized
-          className="w-[32px] h-[38px] object-contain shrink-0"
-        />
+        <span className="relative w-[32px] h-[38px] shrink-0">
+          <Image
+            src={review.logo}
+            alt={review.logoAlt}
+            width={32}
+            height={38}
+            unoptimized
+            className={`absolute inset-0 w-[32px] h-[38px] object-contain transition-opacity duration-300 ${
+              hasPhoto ? "group-hover:opacity-0" : ""
+            }`}
+          />
+          {hasPhoto && review.logoLight && (
+            <Image
+              src={review.logoLight}
+              alt=""
+              width={32}
+              height={38}
+              unoptimized
+              className="absolute inset-0 w-[32px] h-[38px] object-contain opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+            />
+          )}
+        </span>
       </div>
     </article>
   );

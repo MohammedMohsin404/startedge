@@ -164,7 +164,7 @@ export default function ServicesPage() {
                 <div>
                   <Link
                     href={service.href}
-                    className="group inline-flex items-center gap-[8px] min-h-[45px] text-[16px] font-medium text-[#121212] hover:text-[#ff672c] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff672c] rounded-[8px]"
+                    className="group inline-flex items-center gap-[8px] min-h-[37px] text-[16px] font-medium text-[#121212] hover:text-[#ff672c] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff672c] rounded-[8px]"
                   >
                     <span className="underline underline-offset-4 decoration-[#121212] group-hover:decoration-[#ff672c]">Learn more</span>
                   </Link>

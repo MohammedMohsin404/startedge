@@ -252,7 +252,7 @@ export function ContactForm() {
           variant="primary"
           size="md"
           disabled={submitting}
-          className="w-full h-[45px]"
+          className="w-full"
         >
           {submitting ? "Submitting..." : "Submit"}
         </ActionButton>
