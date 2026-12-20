@@ -27,41 +27,30 @@ function ReviewCard({ review }: { review: ReviewItem }) {
      author/role white bottom-left, light logomark bottom-right).
      Only Sarah Ahmed has a photo asset; others enlarge as text cards
      until the client provides photos. */
-  const hasPhoto = Boolean(review.backgroundImage);
+  /* Owner rule (2026-12-20): normal = white text card with small
+     avatar top-left; on hover that same avatar photo enlarges to
+     fill the whole card (dark overlay, author/role white
+     bottom-left, light logomark bottom-right), card scales 1.04
+     with no shadow (globals.css). Same for every card. */
   return (
     <article className="review-card group relative shrink-0 w-[320px] sm:w-[360px] h-[413px] bg-white border border-[#f2f2f2] rounded-[16px] p-[24px] overflow-hidden flex flex-col items-start justify-between gap-4">
-      {hasPhoto && (
+      {review.avatar && (
         <div
           aria-hidden="true"
-          className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+          className="absolute z-0 top-[24px] left-[24px] w-[40px] h-[40px] rounded-full overflow-hidden transition-all duration-500 ease-out group-hover:top-0 group-hover:left-0 group-hover:w-full group-hover:h-full group-hover:rounded-[16px]"
         >
           <Image
-            src={review.backgroundImage as string}
+            src={review.avatar}
             alt=""
             fill
             sizes="360px"
             className="object-cover"
           />
-          <div className="absolute inset-0 bg-black/40" />
+          <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
         </div>
       )}
 
-      <div
-        className={`relative z-10 flex flex-col gap-[20px] items-start w-full transition-opacity duration-300 ${
-          hasPhoto ? "group-hover:opacity-0" : ""
-        }`}
-      >
-        {review.avatar && (
-          <div className="relative w-[40px] h-[40px] rounded-full overflow-hidden shrink-0">
-            <Image
-              src={review.avatar}
-              alt={review.author}
-              fill
-              sizes="40px"
-              className="object-cover"
-            />
-          </div>
-        )}
+      <div className="relative z-10 flex flex-col gap-[20px] items-start w-full pt-[60px] transition-opacity duration-300 group-hover:opacity-0">
         {review.quote && (
           <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#121212]">
             {review.quote}
@@ -72,16 +61,12 @@ function ReviewCard({ review }: { review: ReviewItem }) {
       <div className="relative z-10 flex items-center justify-between gap-4 w-full">
         <div>
           <p
-            className={`text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#121212] transition-colors duration-300 ${
-              hasPhoto ? "group-hover:text-white" : ""
-            }`}
+            className={`text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#121212] transition-colors duration-300 group-hover:text-white`}
           >
             {review.author}
           </p>
           <p
-            className={`text-[16px] font-normal leading-[1.5] tracking-[-0.032px] text-[#45474d] transition-colors duration-300 ${
-              hasPhoto ? "group-hover:text-[#e8e8e8]" : ""
-            }`}
+            className={`text-[16px] font-normal leading-[1.5] tracking-[-0.032px] text-[#45474d] transition-colors duration-300 group-hover:text-[#e8e8e8]`}
           >
             {review.role}
           </p>
@@ -93,11 +78,9 @@ function ReviewCard({ review }: { review: ReviewItem }) {
             width={32}
             height={38}
             unoptimized
-            className={`absolute inset-0 w-[32px] h-[38px] object-contain transition-opacity duration-300 ${
-              hasPhoto ? "group-hover:opacity-0" : ""
-            }`}
+            className={`absolute inset-0 w-[32px] h-[38px] object-contain transition-opacity duration-300 group-hover:opacity-0`}
           />
-          {hasPhoto && (
+          {(
             <Image
               src={review.logoLight ?? review.logo}
               alt=""
