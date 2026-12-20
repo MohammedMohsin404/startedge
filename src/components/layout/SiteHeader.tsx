@@ -43,7 +43,7 @@ export function SiteHeader() {
   return (
     <>
       <header className="sticky top-0 z-40 w-full bg-white border-b-[0.5px] border-[#e7ebed]">
-      <div className="container-page h-[68px] flex items-center justify-between gap-4">
+      <div className="w-full px-[20px] md:px-[40px] lg:px-[60px] h-[68px] flex items-center justify-between gap-4">
         <Link
           href="/"
           className="inline-flex items-center gap-[8px] shrink-0 transition-opacity duration-200 hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff672c] rounded-md"
