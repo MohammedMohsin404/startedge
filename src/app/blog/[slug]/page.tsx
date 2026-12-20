@@ -87,7 +87,7 @@ export default async function BlogPostPage({
             <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff672c]">
               {post.category} · {post.readingTime}
             </p>
-            <h1 className="font-display font-medium text-[clamp(2.1rem,4.5vw,3.5rem)] leading-[1.12] tracking-[-1.2px] text-[#121212]">
+            <h1 className="font-display font-medium text-[clamp(1.625rem,4.5vw,3.5rem)] leading-[1.12] tracking-[-1.2px] text-[#121212]">
               {post.h1}
             </h1>
             <p className="text-[15px] text-[#5e626d]">

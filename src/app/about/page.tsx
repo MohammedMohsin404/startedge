@@ -48,7 +48,7 @@ export default function AboutPage() {
                 {ABOUT_HERO.eyebrow}
               </p>
               <div className="flex flex-col gap-[20px]">
-                <h1 className="font-display font-medium text-[clamp(2.375rem,4.5vw,4rem)] leading-[1.1] tracking-[-1.6px] text-white">
+                <h1 className="font-display font-medium text-[clamp(1.75rem,4.5vw,4rem)] leading-[1.1] tracking-[-1.6px] text-white">
                   {ABOUT_HERO.heading}
                 </h1>
                 <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#e0e0e0] max-w-[628px]">

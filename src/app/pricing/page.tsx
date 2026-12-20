@@ -54,7 +54,7 @@ export default function PricingPage() {
       <section className="bg-white w-full">
         <div className="container-page pt-[32px] md:pt-[48px] pb-[64px] md:pb-[80px] flex flex-col items-start text-left gap-[16px]">
           <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff672c]">Pricing in Bangladesh</p>
-          <h1 className="font-display font-medium text-[clamp(2.375rem,4.5vw,4rem)] leading-[1.1] tracking-[-1.6px] text-[#121212] max-w-[820px]">
+          <h1 className="font-display font-medium text-[clamp(1.75rem,4.5vw,4rem)] leading-[1.1] tracking-[-1.6px] text-[#121212] max-w-[820px]">
             Website Packages from ৳15,000
           </h1>
           <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d] max-w-[720px]">

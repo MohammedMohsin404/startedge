@@ -105,7 +105,7 @@ export default function ContrastAiCaseStudyPage() {
             <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff672c]">
               {CONTRASTAI_CASE_STUDY.title}
             </p>
-            <h1 className="mt-[20px] font-display font-medium text-[clamp(2.375rem,5vw,4rem)] leading-[1.1] tracking-[-1.6px] text-[#121212] max-w-[920px]">
+            <h1 className="mt-[20px] font-display font-medium text-[clamp(1.75rem,5vw,4rem)] leading-[1.1] tracking-[-1.6px] text-[#121212] max-w-[920px]">
               {CONTRASTAI_CASE_STUDY.headline}
             </h1>
             <p className="mt-[20px] text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d] max-w-[720px]">

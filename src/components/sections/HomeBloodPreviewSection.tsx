@@ -24,7 +24,7 @@ export function HomeBloodPreviewSection() {
                 {HOME_BLOOD_PREVIEW.eyebrow}
               </Link>
               <div className="flex flex-col gap-[20px]">
-                <h2 className="font-display font-medium text-[clamp(2rem,4vw,3rem)] leading-[1.1] tracking-[-1.2px] text-[#121212] max-w-[476px]">
+                <h2 className="font-display font-medium text-[clamp(2rem,4vw,3rem)] leading-[1.1] tracking-[-1.2px] text-[#121212] max-w-[560px]">
                   {HOME_BLOOD_PREVIEW.heading}
                 </h2>
                 <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d] max-w-[537px]">

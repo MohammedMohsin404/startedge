@@ -67,7 +67,7 @@ export default function ServicesPage() {
                   Services
                 </p>
                 <div className="flex flex-col gap-[20px]">
-                  <h1 className="font-display font-medium text-[clamp(2.375rem,4.5vw,4rem)] leading-[1.1] tracking-[-1.6px] text-[#121212] max-w-[694px]">
+                  <h1 className="font-display font-medium text-[clamp(1.75rem,4.5vw,4rem)] leading-[1.1] tracking-[-1.6px] text-[#121212] max-w-[694px]">
                     Digital Solutions Built Around Your Business
                   </h1>
                   <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d] max-w-[623px]">

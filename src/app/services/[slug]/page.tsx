@@ -81,12 +81,12 @@ export default async function ServiceDetailPage({
       <section className="bg-white w-full overflow-hidden">
         <div className="container-page pt-[32px] md:pt-[48px] pb-[64px] md:pb-[80px]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-[40px] lg:gap-[48px] items-center">
-            <Reveal className="lg:col-span-6 flex flex-col gap-[28px]">
+            <Reveal className="lg:col-span-7 flex flex-col gap-[28px]">
               <div className="flex flex-col gap-[16px]">
                 <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff672c]">
                   {service.eyebrow}
                 </p>
-                <h1 className="font-display font-medium text-[clamp(2.375rem,4.5vw,4rem)] leading-[1.1] tracking-[-1.6px] text-[#121212]">
+                <h1 className="font-display font-medium text-[clamp(1.625rem,4.5vw,3.5rem)] leading-[1.1] tracking-[-1.6px] text-[#121212]">
                   {service.h1}
                 </h1>
                 <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d] max-w-[620px]">
@@ -108,7 +108,7 @@ export default async function ServiceDetailPage({
                 </a>
               </p>
             </Reveal>
-            <Reveal delay={0.08} className="lg:col-span-6 relative aspect-[16/11] w-full rounded-[24px] overflow-hidden">
+            <Reveal delay={0.08} className="lg:col-span-5 relative aspect-[16/11] w-full rounded-[24px] overflow-hidden">
               <Image
                 src={service.image}
                 alt={service.imageAlt}

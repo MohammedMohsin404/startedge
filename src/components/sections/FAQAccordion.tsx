@@ -42,11 +42,11 @@ export function FAQAccordion({
     <section className="bg-white w-full">
       <div className={`container-band ${paddingClassName}`}>
         <div className="flex flex-col lg:flex-row items-start gap-[36px] lg:gap-[40px] xl:gap-[60px]">
-          <div className="flex flex-col gap-[16px] lg:w-[320px] xl:flex-1 xl:max-w-[420px] shrink-0">
+          <div className="flex flex-col gap-[16px] lg:w-[380px] xl:flex-1 xl:max-w-[460px] shrink-0">
             <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff672c]">
               {eyebrow}
             </p>
-            <h2 className="font-display font-medium text-[#121212] text-[clamp(2rem,4vw,3rem)] leading-[1.1] tracking-[-1.2px] max-w-[345px]">
+            <h2 className="font-display font-medium text-[#121212] text-[clamp(1.75rem,4vw,2.75rem)] leading-[1.1] tracking-[-1.2px]">
               {heading}
             </h2>
           </div>

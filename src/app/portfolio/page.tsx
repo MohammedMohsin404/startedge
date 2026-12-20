@@ -32,7 +32,7 @@ export default function PortfolioPage() {
               Our Portfolio
             </p>
             <div className="flex flex-col items-start gap-[20px]">
-              <h1 className="font-display font-medium text-[clamp(2.375rem,5vw,4rem)] leading-[1.1] tracking-[-1.6px] text-[#121212]">
+              <h1 className="font-display font-medium text-[clamp(1.75rem,5vw,4rem)] leading-[1.1] tracking-[-1.6px] text-[#121212]">
                 Projects That Reflect Our Passion for Quality
               </h1>
               <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d] max-w-[628px]">

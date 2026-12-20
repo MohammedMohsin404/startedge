@@ -63,7 +63,7 @@ export function HomeHeroSection() {
 
               {/* Figma hero text: heading 694px wide / 64px, subtitle 623px / 16px, 20px gap — both exactly two lines on desktop */}
               <div className="flex flex-col gap-[20px]">
-                <h1 className="font-display font-medium text-[clamp(2.375rem,4.5vw,4rem)] leading-[1.1] tracking-[-1.6px] text-[#121212] max-w-[694px]">
+                <h1 className="font-display font-medium text-[clamp(1.75rem,4.5vw,4rem)] leading-[1.1] tracking-[-1.6px] text-[#121212] max-w-[694px]">
                   {HERO_DATA.title}
                 </h1>
                 <p className="text-[16px] lg:text-[15px] xl:text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d] max-w-[623px]">
