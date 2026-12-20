@@ -37,7 +37,7 @@ function ReviewCard({ review }: { review: ReviewItem }) {
       {review.avatar && (
         <div
           aria-hidden="true"
-          className="absolute z-0 top-[24px] left-[24px] w-[40px] h-[40px] rounded-full overflow-hidden transition-all duration-500 ease-out group-hover:top-0 group-hover:left-0 group-hover:w-full group-hover:h-full group-hover:rounded-[16px]"
+          className="absolute z-0 top-[24px] left-[24px] w-[40px] h-[40px] rounded-full overflow-hidden transition-all duration-700 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] group-hover:top-0 group-hover:left-0 group-hover:w-full group-hover:h-full group-hover:rounded-[16px]"
         >
           <Image
             src={review.avatar}
@@ -46,11 +46,11 @@ function ReviewCard({ review }: { review: ReviewItem }) {
             sizes="360px"
             className="object-cover"
           />
-          <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+          <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
         </div>
       )}
 
-      <div className="relative z-10 flex flex-col gap-[20px] items-start w-full pt-[60px] transition-opacity duration-300 group-hover:opacity-0">
+      <div className="relative z-10 flex flex-col gap-[20px] items-start w-full pt-[60px] transition-opacity duration-500 group-hover:opacity-0">
         {review.quote && (
           <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#121212]">
             {review.quote}
@@ -61,12 +61,12 @@ function ReviewCard({ review }: { review: ReviewItem }) {
       <div className="relative z-10 flex items-center justify-between gap-4 w-full">
         <div>
           <p
-            className={`text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#121212] transition-colors duration-300 group-hover:text-white`}
+            className={`text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#121212] transition-colors duration-500 group-hover:text-white`}
           >
             {review.author}
           </p>
           <p
-            className={`text-[16px] font-normal leading-[1.5] tracking-[-0.032px] text-[#45474d] transition-colors duration-300 group-hover:text-[#e8e8e8]`}
+            className={`text-[16px] font-normal leading-[1.5] tracking-[-0.032px] text-[#45474d] transition-colors duration-500 group-hover:text-[#e8e8e8]`}
           >
             {review.role}
           </p>
@@ -78,7 +78,7 @@ function ReviewCard({ review }: { review: ReviewItem }) {
             width={32}
             height={38}
             unoptimized
-            className={`absolute inset-0 w-[32px] h-[38px] object-contain transition-opacity duration-300 group-hover:opacity-0`}
+            className={`absolute inset-0 w-[32px] h-[38px] object-contain transition-opacity duration-500 group-hover:opacity-0`}
           />
           {(
             <Image
@@ -87,7 +87,7 @@ function ReviewCard({ review }: { review: ReviewItem }) {
               width={32}
               height={38}
               unoptimized
-              className={`absolute inset-0 w-[32px] h-[38px] object-contain opacity-0 group-hover:opacity-100 transition-opacity duration-300 ${review.logoLight ? "" : "brightness-0 invert"}`}
+              className={`absolute inset-0 w-[32px] h-[38px] object-contain opacity-0 group-hover:opacity-100 transition-opacity duration-500 ${review.logoLight ? "" : "brightness-0 invert"}`}
             />
           )}
         </span>
