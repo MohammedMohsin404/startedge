@@ -25,8 +25,8 @@ export function HomeServicesSection() {
             </div>
           </div>
 
-          {/* Figma header button: 48px tall, bg/border #ff672c, radius 8, px 16 (cf. Our Portfolio 41:119) */}
-          <Link href="/services" className="inline-flex items-center justify-center w-fit shrink-0 h-[48px] px-[16px] rounded-[8px] bg-[#ff672c] border border-[#ff672c] text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-white whitespace-nowrap transition-colors duration-200 hover:bg-[#f2581d] hover:border-[#f2581d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff672c] focus-visible:ring-offset-2">
+          {/* PNG header button: ~45px tall (same as hero buttons), bg/border #ff672c, radius 8, px 16 (cf. Our Portfolio 41:119) */}
+          <Link href="/services" className="inline-flex items-center justify-center w-fit shrink-0 h-[45px] px-[16px] rounded-[8px] bg-[#ff672c] border border-[#ff672c] text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-white whitespace-nowrap transition-colors duration-200 hover:bg-[#f2581d] hover:border-[#f2581d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff672c] focus-visible:ring-offset-2">
             Learn more
           </Link>
         </Reveal>
@@ -48,17 +48,13 @@ export function HomeServicesSection() {
                   />
                   <div
                     aria-hidden="true"
-                    className="absolute inset-0"
-                    style={{
-                      background:
-                        "linear-gradient(180deg, rgba(0,0,0,0) 41.35%, rgba(0,0,0,0.35) 66.63%, rgba(0,0,0,0.70) 91.71%)",
-                    }}
+                    className="absolute inset-0 bg-gradient-to-b from-black/0 via-black/35 via-[55%] to-black/75 to-[92%]"
                   />
                   <div className="relative z-10 flex flex-col gap-[8px]">
                     <h3 className="font-display font-medium text-[24px] leading-[1.1] tracking-[-0.24px] text-white">
                       {service.title}
                     </h3>
-                    <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#e8e8e8] line-clamp-2 min-h-[48px]">
+                    <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#e8e8e8] line-clamp-2">
                       {service.description}
                     </p>
                   </div>
@@ -69,7 +65,7 @@ export function HomeServicesSection() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-[16px]">
             {rowTwo.map((service, idx) => (
-              <Reveal key={service.id} delay={0.04 + idx * 0.04}>
+              <Reveal key={service.id} delay={0.12 + idx * 0.05}>
                 <Link
                   href={`/services/${service.id === "seo-optimization" ? "seo-services" : service.id}`}
                   className="group relative flex flex-col justify-end h-[360px] md:h-[410px] rounded-[16px] p-[24px] overflow-hidden transition-transform duration-300 ease-out hover:-translate-y-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff672c]"
@@ -83,11 +79,7 @@ export function HomeServicesSection() {
                   />
                   <div
                     aria-hidden="true"
-                    className="absolute inset-0"
-                    style={{
-                      background:
-                        "linear-gradient(180deg, rgba(0,0,0,0) 41.35%, rgba(0,0,0,0.35) 66.63%, rgba(0,0,0,0.70) 91.71%)",
-                    }}
+                    className="absolute inset-0 bg-gradient-to-b from-black/0 via-black/35 via-[55%] to-black/75 to-[92%]"
                   />
                   <div className="relative z-10 flex flex-col gap-[8px]">
                     <h3 className="font-display font-medium text-[24px] leading-[1.1] tracking-[-0.24px] text-white">

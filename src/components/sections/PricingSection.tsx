@@ -11,12 +11,12 @@ export function PricingSection() {
 
   return (
     <section id="pricing" className="bg-[#171717] w-full text-white scroll-mt-[68px]">
-      <div className="container-page py-[72px] md:py-[80px] flex flex-col items-start gap-[48px] md:gap-[80px]">
-        <Reveal className="flex flex-col items-start text-left gap-[16px] max-w-[568px]">
+      <div className="container-page py-[72px] md:py-[80px] flex flex-col items-center gap-[48px] md:gap-[80px]">
+        <Reveal className="flex flex-col items-center text-center gap-[16px] max-w-[568px]">
           <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff672c]">
             {PRICING_SECTION.eyebrow}
           </p>
-          <div className="flex flex-col items-start gap-[20px]">
+          <div className="flex flex-col items-center gap-[20px]">
             <h2 className="font-display font-medium text-[clamp(2rem,4vw,3rem)] leading-[1.1] tracking-[-1.2px] text-white">
               {PRICING_SECTION.heading}
             </h2>
@@ -26,7 +26,7 @@ export function PricingSection() {
           </div>
         </Reveal>
 
-        <div className="w-full flex flex-col items-center gap-[24px]">
+        <div className="w-full flex flex-col items-center gap-[28px]">
           <div
             role="tablist"
             aria-label="Pricing categories"

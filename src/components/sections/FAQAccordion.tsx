@@ -74,7 +74,7 @@ export function FAQAccordion({
                     onClick={() => setOpenIndex(isOpen ? null : idx)}
                     className="w-full flex items-start justify-between gap-[24px] p-[20px] md:p-[24px] text-left cursor-pointer transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff672c] rounded-[16px]"
                   >
-                    <span className="font-display font-medium text-[20px] leading-[1.2] tracking-[-0.2px] text-[#121212]">
+                    <span className="font-display font-medium text-[20px] leading-[1.1] tracking-[-0.2px] text-[#121212]">
                       {item.question}
                     </span>
                     <span className="shrink-0 mt-[2px] w-[24px] h-[24px] flex items-center justify-center">

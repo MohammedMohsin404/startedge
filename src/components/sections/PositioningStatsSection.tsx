@@ -29,7 +29,7 @@ export function PositioningStatsSection({
           </p>
         </Reveal>
 
-        <div className="w-full grid grid-cols-1 sm:grid-cols-3 max-w-[960px] mx-auto">
+        <div className="w-full grid grid-cols-1 sm:grid-cols-3 max-w-[900px] mx-auto">
           {stats.map((stat, idx) => (
             <Reveal
               key={stat.label}

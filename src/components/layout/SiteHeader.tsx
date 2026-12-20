@@ -65,7 +65,7 @@ export function SiteHeader() {
 
         <nav
           aria-label="Primary navigation"
-          className="hidden lg:flex items-center gap-[4px] xl:gap-[8px]"
+          className="hidden lg:flex items-center gap-[2px] xl:gap-[8px] lg:ml-auto lg:mr-[18px] xl:mr-[26px]"
         >
           {NAV_ITEMS.map((item) => {
             const active = isActive(item.href);
@@ -74,10 +74,10 @@ export function SiteHeader() {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`px-[10px] xl:px-[12px] py-[8px] text-[14px] font-medium leading-[1.5] tracking-[-0.028px] whitespace-nowrap rounded-[8px] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff672c] ${
+                className={`px-[8px] xl:px-[12px] py-[8px] text-[14px] font-medium leading-[1.5] tracking-[-0.028px] whitespace-nowrap rounded-[8px] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff672c] ${
                   active
-                    ? "text-[#ff672c]"
-                    : "text-[#45474d] hover:text-[#ff672c]"
+                    ? "text-[#45474d]"
+                    : "text-[#45474d] hover:text-[#121212]"
                 }`}
               >
                 {item.label}
@@ -86,10 +86,16 @@ export function SiteHeader() {
           })}
         </nav>
 
+        {/* PNG header CTA is ~36px tall / 99px wide — smaller than the
+            ~45px section buttons, so it cannot use ButtonLink size sm
+            (min-h-[45px]). Mobile drawer CTA below stays lg size. */}
         <div className="hidden lg:flex items-center shrink-0">
-          <ButtonLink href="/contact" variant="primary" size="sm">
+          <Link
+            href="/contact"
+            className="inline-flex items-center justify-center h-[36px] px-[16px] rounded-[8px] bg-[#ff672c] border border-[#fb5f22] text-[14px] font-medium leading-[1.5] tracking-[-0.028px] text-white whitespace-nowrap transition-colors duration-200 hover:bg-[#f2581d] hover:border-[#f2581d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff672c] focus-visible:ring-offset-2"
+          >
             Get started
-          </ButtonLink>
+          </Link>
         </div>
 
         <button

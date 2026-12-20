@@ -323,15 +323,14 @@ function BloodModalContent({
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.97, y: 12 }}
         transition={{ duration: reduceMotion ? 0 : 0.22, ease: [0.22, 1, 0.36, 1] }}
-        className="w-full max-w-[660px] max-h-[92vh] overflow-y-auto bg-[#fafafa] rounded-[24px] p-[24px] sm:p-[32px] shadow-xl flex flex-col gap-[24px] my-auto"
+        className="relative w-full max-w-[660px] max-h-[92vh] overflow-y-auto bg-[#fafafa] rounded-[24px] p-[24px] sm:p-[32px] shadow-xl my-auto"
       >
-            <div className="flex justify-end w-full">
-              <button
+            <button
                 ref={closeButtonRef}
                 type="button"
                 onClick={onClose}
                 aria-label="Close modal"
-                className="w-[36px] h-[36px] -mr-2 -mt-2 rounded-full inline-flex items-center justify-center hover:bg-black/5 transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff672c]"
+                className="absolute right-[16px] top-[16px] z-10 w-[36px] h-[36px] rounded-full inline-flex items-center justify-center hover:bg-black/5 transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff672c]"
               >
                 <Image
                   src="/icons/modal-close.svg"
@@ -341,12 +340,11 @@ function BloodModalContent({
                   unoptimized
                   className="w-[24px] h-[24px]"
                 />
-              </button>
-            </div>
+            </button>
 
             {stage === "form" && (
-              <form onSubmit={handleFormSubmit} className="flex flex-col gap-[32px]">
-                <div className="flex flex-col items-start text-left gap-[16px]">
+              <form onSubmit={handleFormSubmit} className="flex flex-col gap-[28px]">
+                <div className="flex flex-col items-center text-center gap-[12px] px-[24px]">
                   <h2
                     id="blood-modal-title"
                     className="font-display font-medium text-[clamp(2rem,4vw,3rem)] leading-[1.1] tracking-[-1.2px] text-[#121212]"
@@ -373,7 +371,7 @@ function BloodModalContent({
 
                 {openModal === "request" ? (
                   <>
-                    <div className="flex flex-col gap-[20px] pb-[28px] border-b border-[#f2f2f2]">
+                    <div className="flex flex-col gap-[20px]">
                       <h3 className="font-display font-medium text-[24px] leading-[1.1] tracking-[-0.24px] text-[#ff672c]">
                         Your Information
                       </h3>
@@ -658,7 +656,7 @@ function BloodModalContent({
                   </p>
                 )}
 
-                <div className="flex flex-col items-start gap-[12px]">
+                <div className="flex flex-col items-center gap-[12px]">
                   <ActionButton
                     type="submit"
                     variant="primary"
@@ -668,7 +666,7 @@ function BloodModalContent({
                   >
                     {submitting ? "Sending verification code..." : activeConfig.submitLabel}
                   </ActionButton>
-                  <p className="text-[14px] leading-[1.5] text-[#45474d] text-left">
+                  <p className="text-[13px] leading-[1.5] text-[#45474d] text-center max-w-[420px]">
                     {activeConfig.privacyNote}
                   </p>
                 </div>
@@ -723,7 +721,7 @@ function BloodModalContent({
                       onChange={(e) => handleOtpDigitChange(index, e.target.value)}
                       onKeyDown={(e) => handleOtpKeyDown(index, e)}
                       onPaste={handleOtpPaste}
-                      className="w-[44px] h-[48px] sm:w-[48px] sm:h-[48px] bg-white border border-[#e7ebed] rounded-[8px] text-center text-[20px] font-semibold text-[#121212] tabular-nums transition-[border-color,box-shadow] duration-200 hover:border-[#d9d9d9] focus:outline-none focus:border-[#ff672c] focus:ring-1 focus:ring-[#ff672c]"
+                      className="w-[44px] h-[48px] sm:w-[48px] sm:h-[48px] bg-white border border-[#f2f2f2] rounded-[8px] text-center text-[20px] font-semibold text-[#121212] tabular-nums transition-[border-color,box-shadow] duration-200 hover:border-[#d9d9d9] focus:outline-none focus:border-[#ff672c] focus:ring-1 focus:ring-[#ff672c]"
                     />
                   ))}
                 </fieldset>
@@ -751,7 +749,7 @@ function BloodModalContent({
                       type="button"
                       disabled={resendCooldown > 0 || submitting}
                       onClick={handleResendOtp}
-                      className="text-[#ff672c] font-medium transition-colors duration-200 hover:underline hover:text-[#f2581d] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff672c]"
+                      className="text-[#121212] font-medium underline underline-offset-2 transition-colors duration-200 hover:text-[#ff672c] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff672c]"
                     >
                       {resendCooldown > 0
                         ? `${BLOOD_COMMUNITY_DATA.modals.otp.resendAction} (${resendCooldown}s)`
@@ -770,7 +768,7 @@ function BloodModalContent({
                   width={165}
                   height={165}
                   unoptimized
-                  className="w-[140px] h-[140px] sm:w-[165px] sm:h-[165px]"
+                  className="w-[120px] h-[120px] sm:w-[140px] sm:h-[140px]"
                 />
                 <div className="flex flex-col items-center gap-[16px]">
                   <h2

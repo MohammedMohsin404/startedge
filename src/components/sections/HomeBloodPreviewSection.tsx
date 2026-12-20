@@ -14,8 +14,8 @@ export function HomeBloodPreviewSection() {
   return (
     <section className="bg-white w-full">
       <div className="container-page py-[72px] md:py-[80px]">
-        <Reveal className="bg-[#fafafa] border border-[#f2f2f2] rounded-[24px] p-[20px] md:p-[24px] grid grid-cols-1 lg:grid-cols-12 gap-[28px] items-stretch">
-          <div className="lg:col-span-6 flex flex-col justify-between gap-[36px] py-[8px] md:py-[16px]">
+        <Reveal className="bg-[#fafafa] border border-[#f2f2f2] rounded-[24px] p-[20px] md:p-[24px] grid grid-cols-1 lg:grid-cols-[minmax(0,593fr)_minmax(0,641fr)] gap-[28px] lg:gap-[32px] items-stretch">
+          <div className="flex flex-col justify-center gap-[48px] lg:gap-[64px]">
             <div className="flex flex-col gap-[16px]">
               <Link
                 href="/blood-community"
@@ -53,7 +53,7 @@ export function HomeBloodPreviewSection() {
             </div>
           </div>
 
-          <div className="lg:col-span-6 relative min-h-[300px] sm:min-h-[380px] lg:min-h-[507px] rounded-[16px] overflow-hidden">
+          <div className="relative min-h-[300px] sm:min-h-[380px] lg:min-h-[507px] rounded-[16px] overflow-hidden">
             <Image
               src={HOME_BLOOD_PREVIEW.image}
               alt="Startedge Blood Community awareness symbol"
