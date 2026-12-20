@@ -17,17 +17,21 @@ export const metadata: Metadata = pageMetadata({
 });
 
 /**
- * Portfolio Details layout (user correction 2026-12-18, Figma frame
- * 258:630 — re-verify when MCP quota resets): left-aligned
- * throughout, py-80 sections alternating white / #fafafa, narrative
- * column 732px (design-spec case-study column) flush with the
- * container's left edge, media panels radius 16 at the spec
- * placeholder heights (615px hero, 369px gallery) on desktop.
- * Panels use the ContrastAI gradient background (same as the
- * portfolio-page card the user approved): the logo artwork is
- * white, so the previous white pill on #f2f2f2 rendered it
- * invisible. Spec placeholder fill is #c5c5c5 (258:661) pending
- * real screenshots — flagged for re-verification.
+ * Portfolio Details — matched 2026-12-20 to the owner's Figma PNG
+ * export (Portfolio_details_page.png, frame 1440px, measured 1:1):
+ * #fafafa hero (eyebrow, 2-line H1, subtitle, borderless 4-column
+ * meta row), white body, 1320x615 hero media, then a CENTERED
+ * 732px narrative column (x354 in frame): Overview / The Challenge
+ * / Our Approach / The Solution / The Impact as plain text blocks
+ * (32px H2, semibold 16px subhead, 16px body, tight bullets,
+ * approach steps as a plain numbered list — no cards), 732x369
+ * media panels between blocks, impact metrics as plain black 48px
+ * numbers spread across the column with faint dividers (never
+ * count-up), Explore header with primary button right and the
+ * ContrastAI + Kintsugi gradient cards. Gray boxes in the PNG are
+ * media placeholders: existing gradient + white logo panels are
+ * kept at the measured sizes. Buttons stay 37px per owner rule
+ * (PNG button measures ~45px; superseded).
  */
 function MediaPanel({ label, large = false }: { label: string; large?: boolean }) {
   return (
@@ -67,90 +71,97 @@ function MediaPanel({ label, large = false }: { label: string; large?: boolean }
   );
 }
 
-function SectionHeading({ eyebrow, heading }: { eyebrow: string; heading: string }) {
+function BlockHeading({ children }: { children: string }) {
   return (
-    <div className="flex flex-col gap-[16px]">
-      <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff672c]">{eyebrow}</p>
-      <h2 className="font-display font-medium text-[clamp(1.75rem,3.5vw,3rem)] leading-[1.1] tracking-[-1.2px] text-[#121212]">
-        {heading}
-      </h2>
-    </div>
+    <h2 className="font-display font-medium text-[28px] md:text-[32px] leading-[1.15] tracking-[-0.64px] text-[#121212]">
+      {children}
+    </h2>
   );
 }
 
+function SubHead({ children }: { children: string }) {
+  return (
+    <h3 className="text-[16px] font-semibold leading-[1.5] tracking-[-0.032px] text-[#121212]">
+      {children}
+    </h3>
+  );
+}
+
+const BODY = "text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d]";
+
 export default function ContrastAiCaseStudyPage() {
   const relatedProjects = PORTFOLIO_PROJECTS.filter(
-    (project) => project.slug === "kintsugi" || project.slug === "ollio"
+    (project) => project.slug === "contrastai" || project.slug === "kintsugi"
   );
 
   return (
     <>
       <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: "Portfolio", path: "/portfolio" }, { name: "ContrastAI", path: "/portfolio/contrastai" }]} />
 
-      {/* Hero — left-aligned */}
-      <section className="bg-white w-full">
-        <div className="container-page pt-[32px] md:pt-[48px] pb-[64px] md:pb-[80px] flex flex-col gap-[48px]">
-          <Reveal className="flex flex-col items-start text-left gap-[24px] max-w-[732px]">
+      {/* Hero — #fafafa band, left-aligned, borderless meta row */}
+      <section className="bg-[#fafafa] w-full">
+        <div className="container-page pt-[48px] md:pt-[80px] pb-[64px] md:pb-[80px] flex flex-col">
+          <Reveal className="flex flex-col items-start text-left">
             <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff672c]">
               {CONTRASTAI_CASE_STUDY.title}
             </p>
-            <h1 className="font-display font-medium text-[clamp(2.375rem,5vw,4rem)] leading-[1.1] tracking-[-1.6px] text-[#121212]">
+            <h1 className="mt-[20px] font-display font-medium text-[clamp(2.375rem,5vw,4rem)] leading-[1.1] tracking-[-1.6px] text-[#121212] max-w-[920px]">
               {CONTRASTAI_CASE_STUDY.headline}
             </h1>
-            <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d] max-w-[660px]">
+            <p className="mt-[20px] text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d] max-w-[720px]">
               {CONTRASTAI_CASE_STUDY.summary}
             </p>
           </Reveal>
 
           <Reveal
             delay={0.06}
-            className="grid grid-cols-2 md:grid-cols-4 gap-[24px] py-[24px] border-y border-[#e7ebed]"
+            className="mt-[56px] md:mt-[80px] grid grid-cols-2 md:grid-cols-4 gap-[24px]"
           >
             {CONTRASTAI_CASE_STUDY.meta.map((item) => (
-              <div key={item.label} className="flex flex-col gap-[6px]">
-                <span className="text-[14px] font-medium text-[#45474d]">
+              <div key={item.label} className="flex flex-col gap-[4px]">
+                <span className="text-[14px] font-medium leading-[1.5] text-[#45474d]">
                   {item.label}
                 </span>
-                <span className="font-display font-medium text-[20px] leading-[1.2] tracking-[-0.2px] text-[#121212]">
+                <span className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#121212]">
                   {item.value}
                 </span>
               </div>
             ))}
           </Reveal>
-
-          <MediaPanel label="ContrastAI corporate website homepage designed by Startedge" large />
         </div>
       </section>
 
-      {/* Overview + Challenge — #fafafa, left-aligned 732px column */}
-      <section className="bg-[#fafafa] w-full">
-        <div className="container-page py-[64px] md:py-[80px]">
-          <div className="w-full max-w-[732px] flex flex-col gap-[56px] md:gap-[72px]">
-            <Reveal className="flex flex-col gap-[20px]">
-              <SectionHeading
-                eyebrow={CONTRASTAI_CASE_STUDY.overview.eyebrow}
-                heading={CONTRASTAI_CASE_STUDY.overview.heading}
-              />
-              <div className="flex flex-col gap-[16px] text-[16px] leading-[1.5] text-[#45474d]">
+      {/* White body: hero media + centered 732px narrative column */}
+      <section className="bg-white w-full">
+        <div className="container-page pt-[48px] md:pt-[80px] pb-[64px] md:pb-[80px]">
+          <MediaPanel label="ContrastAI corporate website homepage designed by Startedge" large />
+
+          <div className="mx-auto w-full max-w-[732px] mt-[40px] md:mt-[48px] flex flex-col">
+            <Reveal className="flex flex-col">
+              <BlockHeading>{CONTRASTAI_CASE_STUDY.overview.eyebrow}</BlockHeading>
+              <div className="mt-[20px]">
+                <SubHead>{CONTRASTAI_CASE_STUDY.overview.heading}</SubHead>
+              </div>
+              <div className={`mt-[4px] flex flex-col gap-[24px] ${BODY}`}>
                 {CONTRASTAI_CASE_STUDY.overview.paragraphs.map((p) => (
                   <p key={p}>{p}</p>
                 ))}
               </div>
             </Reveal>
 
-            <Reveal className="flex flex-col gap-[20px]">
-              <SectionHeading
-                eyebrow={CONTRASTAI_CASE_STUDY.challenge.eyebrow}
-                heading={CONTRASTAI_CASE_STUDY.challenge.heading}
-              />
-              <p className="text-[16px] leading-[1.5] text-[#45474d]">
-                {CONTRASTAI_CASE_STUDY.challenge.intro}
-              </p>
-              <div className="pt-[8px] flex flex-col gap-[12px]">
-                <h3 className="font-display font-medium text-[20px] text-[#121212]">
-                  {CONTRASTAI_CASE_STUDY.challenge.subLabel}
-                </h3>
-                <ul className="list-disc pl-[20px] flex flex-col gap-[8px] text-[16px] leading-[1.5] text-[#45474d]">
+            <div className="mt-[40px] md:mt-[48px]">
+              <MediaPanel label="ContrastAI website design overview" />
+            </div>
+
+            <Reveal className="mt-[32px] flex flex-col">
+              <BlockHeading>{CONTRASTAI_CASE_STUDY.challenge.eyebrow}</BlockHeading>
+              <div className="mt-[20px]">
+                <SubHead>{CONTRASTAI_CASE_STUDY.challenge.heading}</SubHead>
+              </div>
+              <p className={`mt-[4px] ${BODY}`}>{CONTRASTAI_CASE_STUDY.challenge.intro}</p>
+              <div className="mt-[24px] flex flex-col">
+                <SubHead>{CONTRASTAI_CASE_STUDY.challenge.subLabel}</SubHead>
+                <ul className={`mt-[4px] list-disc pl-[20px] flex flex-col ${BODY}`}>
                   {CONTRASTAI_CASE_STUDY.challenge.items.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
@@ -158,58 +169,39 @@ export default function ContrastAiCaseStudyPage() {
               </div>
             </Reveal>
 
-            <MediaPanel label="ContrastAI architecture and discovery" />
-          </div>
-        </div>
-      </section>
+            <div className="mt-[40px] md:mt-[48px]">
+              <MediaPanel label="ContrastAI architecture and discovery" />
+            </div>
 
-      {/* Approach + Solution — white, same left-aligned pattern */}
-      <section className="bg-white w-full">
-        <div className="container-page py-[64px] md:py-[80px]">
-          <div className="w-full max-w-[732px] flex flex-col gap-[56px] md:gap-[72px]">
-            <Reveal className="flex flex-col gap-[24px]">
-              <div className="flex flex-col gap-[16px]">
-                <SectionHeading
-                  eyebrow={CONTRASTAI_CASE_STUDY.approach.eyebrow}
-                  heading={CONTRASTAI_CASE_STUDY.approach.heading}
-                />
-                <p className="text-[16px] leading-[1.5] text-[#45474d]">
-                  {CONTRASTAI_CASE_STUDY.approach.intro}
-                </p>
+            <Reveal className="mt-[32px] flex flex-col">
+              <BlockHeading>{CONTRASTAI_CASE_STUDY.approach.eyebrow}</BlockHeading>
+              <div className="mt-[20px]">
+                <SubHead>{CONTRASTAI_CASE_STUDY.approach.heading}</SubHead>
               </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-[16px] items-stretch">
+              <p className={`mt-[4px] ${BODY}`}>{CONTRASTAI_CASE_STUDY.approach.intro}</p>
+              <div className="mt-[24px] flex flex-col gap-[24px]">
                 {CONTRASTAI_CASE_STUDY.approach.steps.map((step) => (
-                  <div
-                    key={step.number}
-                    className="bg-[#fafafa] border border-[#f2f2f2] rounded-[16px] p-[24px] h-full flex flex-col gap-[8px] transition-transform duration-300 ease-out hover:-translate-y-[4px]"
-                  >
-                    <p className="font-display font-medium text-[24px] leading-[1.1] tracking-[-0.24px] text-[#121212]">
-                      <span className="text-[#ff672c]">{step.number}</span> — {step.title}
-                    </p>
-                    <p className="text-[16px] leading-[1.5] text-[#45474d]">
-                      {step.description}
-                    </p>
+                  <div key={step.number} className="flex flex-col">
+                    <SubHead>{`${step.number} — ${step.title}`}</SubHead>
+                    <p className={BODY}>{step.description}</p>
                   </div>
                 ))}
               </div>
             </Reveal>
 
-            <Reveal className="flex flex-col gap-[20px]">
-              <SectionHeading
-                eyebrow={CONTRASTAI_CASE_STUDY.solution.eyebrow}
-                heading={CONTRASTAI_CASE_STUDY.solution.heading}
-              />
-              <div className="flex flex-col gap-[16px] text-[16px] leading-[1.5] text-[#45474d]">
+            <Reveal className="mt-[56px] md:mt-[64px] flex flex-col">
+              <BlockHeading>{CONTRASTAI_CASE_STUDY.solution.eyebrow}</BlockHeading>
+              <div className="mt-[20px]">
+                <SubHead>{CONTRASTAI_CASE_STUDY.solution.heading}</SubHead>
+              </div>
+              <div className={`mt-[4px] flex flex-col gap-[24px] ${BODY}`}>
                 {CONTRASTAI_CASE_STUDY.solution.paragraphs.map((p) => (
                   <p key={p}>{p}</p>
                 ))}
               </div>
-              <div className="pt-[8px] flex flex-col gap-[12px]">
-                <h3 className="font-display font-medium text-[20px] text-[#121212]">
-                  {CONTRASTAI_CASE_STUDY.solution.subLabel}
-                </h3>
-                <ul className="list-disc pl-[20px] flex flex-col gap-[8px] text-[16px] leading-[1.5] text-[#45474d]">
+              <div className="mt-[24px] flex flex-col">
+                <SubHead>{CONTRASTAI_CASE_STUDY.solution.subLabel}</SubHead>
+                <ul className={`mt-[4px] list-disc pl-[20px] flex flex-col ${BODY}`}>
                   {CONTRASTAI_CASE_STUDY.solution.highlights.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
@@ -217,54 +209,46 @@ export default function ContrastAiCaseStudyPage() {
               </div>
             </Reveal>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-[16px]">
-              <MediaPanel label="ContrastAI responsive website interface — desktop view" />
-              <MediaPanel label="ContrastAI responsive website interface — mobile view" />
+            <div className="mt-[40px] md:mt-[48px]">
+              <MediaPanel label="ContrastAI responsive website interface" />
             </div>
+
+            <Reveal className="mt-[32px] flex flex-col">
+              <BlockHeading>{CONTRASTAI_CASE_STUDY.impact.eyebrow}</BlockHeading>
+              <div className={`mt-[20px] flex flex-col gap-[24px] ${BODY}`}>
+                {CONTRASTAI_CASE_STUDY.impact.paragraphs.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
+              </div>
+
+              {/* Plain metrics spread across the column, faint dividers, fixed numbers */}
+              <div className="relative mt-[40px] md:mt-[48px] flex items-start justify-between">
+                <span aria-hidden="true" className="absolute left-1/3 top-[8px] bottom-[8px] w-px bg-[#f2f2f2] hidden sm:block" />
+                <span aria-hidden="true" className="absolute left-2/3 top-[8px] bottom-[8px] w-px bg-[#f2f2f2] hidden sm:block" />
+                {CONTRASTAI_CASE_STUDY.impact.metrics.map((metric) => (
+                  <div key={metric.label} className="flex flex-col items-center text-center gap-[8px]">
+                    <p className="font-display font-medium tabular-nums text-[36px] md:text-[48px] leading-[1.1] tracking-[-1.2px] text-[#121212]">
+                      {metric.value}
+                    </p>
+                    <p className="text-[14px] font-medium leading-[1.5] text-[#45474d]">
+                      {metric.label}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </Reveal>
           </div>
         </div>
       </section>
 
-      {/* Impact — small eyebrow, title, three white metric cards on #fafafa, fixed numbers */}
-      <section className="bg-[#fafafa] w-full">
-        <div className="container-page py-[64px] md:py-[80px]">
-          <Reveal className="w-full max-w-[732px] flex flex-col gap-[24px]">
-            <SectionHeading
-              eyebrow={CONTRASTAI_CASE_STUDY.impact.eyebrow}
-              heading={CONTRASTAI_CASE_STUDY.impact.heading}
-            />
-            <div className="flex flex-col gap-[16px] text-[16px] leading-[1.5] text-[#45474d]">
-              {CONTRASTAI_CASE_STUDY.impact.paragraphs.map((p) => (
-                <p key={p}>{p}</p>
-              ))}
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-[16px] pt-[12px] items-stretch">
-              {CONTRASTAI_CASE_STUDY.impact.metrics.map((metric) => (
-                <div
-                  key={metric.label}
-                  className="bg-white border border-[#f2f2f2] rounded-[16px] p-[24px] h-full flex flex-col gap-[8px] transition-transform duration-300 ease-out hover:-translate-y-[4px]"
-                >
-                  <p className="font-display font-medium tabular-nums text-[40px] md:text-[48px] leading-[1.1] tracking-[-1.2px] text-[#ff672c]">
-                    {metric.value}
-                  </p>
-                  <p className="text-[16px] font-medium text-[#121212]">
-                    {metric.label}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
+      {/* Explore another project — header left, primary button right */}
       <section className="bg-white w-full">
-        <div className="container-page py-[64px] md:py-[80px] flex flex-col gap-[48px]">
-          <div className="flex flex-col items-start gap-[20px]">
+        <div className="container-page pb-[64px] md:pb-[80px] flex flex-col gap-[40px] md:gap-[48px]">
+          <div className="flex flex-wrap items-center justify-between gap-[20px]">
             <h2 className="font-display font-medium text-[clamp(1.75rem,3.5vw,3rem)] leading-[1.1] tracking-[-1.2px] text-[#121212]">
               {CONTRASTAI_CASE_STUDY.relatedHeading}
             </h2>
-            <ButtonLink href="/portfolio" variant="outline" size="md" className="w-fit">
+            <ButtonLink href="/portfolio" variant="primary" size="md" className="w-fit shrink-0">
               {CONTRASTAI_CASE_STUDY.relatedCtaLabel}
             </ButtonLink>
           </div>
