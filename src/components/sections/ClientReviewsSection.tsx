@@ -97,14 +97,14 @@ function ReviewCard({ review }: { review: ReviewItem }) {
               hasPhoto ? "group-hover:opacity-0" : ""
             }`}
           />
-          {hasPhoto && review.logoLight && (
+          {hasPhoto && (
             <Image
-              src={review.logoLight}
+              src={review.logoLight ?? review.logo}
               alt=""
               width={32}
               height={38}
               unoptimized
-              className="absolute inset-0 w-[32px] h-[38px] object-contain opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+              className={`absolute inset-0 w-[32px] h-[38px] object-contain opacity-0 group-hover:opacity-100 transition-opacity duration-300 ${review.logoLight ? "" : "brightness-0 invert"}`}
             />
           )}
         </span>
