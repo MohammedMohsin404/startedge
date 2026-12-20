@@ -43,9 +43,9 @@ export default function ServicesPage() {
       <JsonLd data={faqJsonLd(AGENCY_FAQS)} />
       <section className="bg-white w-full overflow-hidden">
         <div className="container-page pt-[32px] md:pt-[48px] pb-[64px] md:pb-[80px] lg:py-0 lg:min-h-[576px]">
-          <div className="grid grid-cols-1 lg:grid-cols-[247px_minmax(0,1fr)_247px] gap-[40px] lg:gap-[32px] items-center lg:min-h-[576px]">
-            {/* Left image column — tickers upward */}
-            <div className="hidden lg:block relative h-[576px] overflow-hidden ticker-hover-pause" aria-hidden="true">
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_247px_247px] gap-[40px] lg:gap-[32px] items-center lg:min-h-[576px]">
+            {/* Image column 1 (right side) — tickers upward */}
+            <div className="hidden lg:block lg:order-2 relative h-[576px] overflow-hidden ticker-hover-pause" aria-hidden="true">
               <div className="flex flex-col animate-ticker-y">
                 {[0, 1].map((copy) => (
                   <div key={copy} className="flex flex-col gap-[16px] pb-[16px]">
@@ -61,7 +61,7 @@ export default function ServicesPage() {
               <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[225px] bg-gradient-to-t from-white to-transparent" />
             </div>
 
-            <Reveal className="flex flex-col gap-[32px]">
+            <Reveal className="flex flex-col gap-[32px] lg:order-1">
               <div className="flex flex-col gap-[16px]">
                 <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#ff672c]">
                   Services
@@ -86,8 +86,8 @@ export default function ServicesPage() {
               </div>
             </Reveal>
 
-            {/* Right image column — tickers downward */}
-            <div className="hidden lg:block relative h-[576px] overflow-hidden ticker-hover-pause" aria-hidden="true">
+            {/* Image column 2 (right side) — tickers downward */}
+            <div className="hidden lg:block lg:order-3 relative h-[576px] overflow-hidden ticker-hover-pause" aria-hidden="true">
               <div className="flex flex-col animate-ticker-y-reverse">
                 {[0, 1].map((copy) => (
                   <div key={copy} className="flex flex-col gap-[16px] pb-[16px]">
@@ -166,7 +166,7 @@ export default function ServicesPage() {
                     href={service.href}
                     className="group inline-flex items-center gap-[8px] min-h-[37px] text-[16px] font-medium text-[#121212] hover:text-[#ff672c] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff672c] rounded-[8px]"
                   >
-                    <span className="underline underline-offset-4 decoration-[#121212] group-hover:decoration-[#ff672c]">Learn more</span>
+                    <span className="relative after:absolute after:left-0 after:-bottom-[3px] after:h-[2px] after:w-full after:origin-left after:scale-x-0 after:bg-[#ff672c] after:transition-transform after:duration-300 after:ease-out group-hover:after:scale-x-100">Learn more</span>
                   </Link>
                 </div>
               </div>
