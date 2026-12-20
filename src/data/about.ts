@@ -101,28 +101,28 @@ export const ABOUT_VALUES = {
       id: "integrity",
       label: "01 — Integrity",
       description:
-        "Honest communication, transparent processes, and doing what's right for our clients.",
+        "We believe in honest communication, transparent processes, and doing what's right for our clients.",
       icon: "/icons/value-shield-check.svg",
     },
     {
       id: "excellence",
       label: "02 — Excellence",
       description:
-        "We sweat the details and never settle for work that is simply good enough.",
+        "We pay attention to the details and never settle for work that's simply \"good enough.\"",
       icon: "/icons/value-medal.svg",
     },
     {
       id: "innovation",
       label: "03 — Innovation",
       description:
-        "We keep exploring better ideas, tools, and technologies for smarter solutions.",
+        "We continuously explore better ideas, tools, and technologies to create smarter solutions.",
       icon: "/icons/value-lightbulb.svg",
     },
     {
       id: "collaboration",
       label: "04 — Collaboration",
       description:
-        "The best results come from working closely with clients and their vision.",
+        "The best results come from working closely with our clients and understanding their vision.",
       icon: "/icons/value-handshake.svg",
     },
   ] satisfies ValueItem[],
