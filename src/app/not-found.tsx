@@ -13,16 +13,15 @@ export default function NotFound() {
     <section className="bg-white w-full">
       <div className="container-page pt-[36px] md:pt-[48px] pb-[64px] md:pb-[80px]">
         <Reveal>
-        {/* Left-aligned per user correction 2026-12-18: design-spec
-            records only the 200px number + #fafafa container for Figma
-            359:3324, no centering evidence — unverified. */}
-        <div className="bg-[#fafafa] border border-[#f2f2f2] rounded-[16px] px-[24px] md:px-[60px] py-[48px] md:py-[64px] flex flex-col items-start justify-center text-left gap-[32px] md:gap-[48px]">
+        {/* PNG export 2026-12-20: centered #fafafa panel, huge 404,
+            single Back to home button, italic closing line, no CTA. */}
+        <div className="bg-[#fafafa] rounded-[16px] px-[24px] md:px-[60px] py-[48px] md:py-[64px] flex flex-col items-center justify-center text-center gap-[32px] md:gap-[40px]">
           <p className="font-display font-medium tabular-nums text-[clamp(5.5rem,18vw,12.5rem)] leading-[1.05] tracking-[-5px] text-[#121212]">
             404
           </p>
 
-          <div className="flex flex-col items-start gap-[20px]">
-            <h1 className="font-display font-medium text-[clamp(2rem,4vw,3rem)] leading-[1.1] tracking-[-1.2px] text-[#121212]">
+          <div className="flex flex-col items-center gap-[16px]">
+            <h1 className="font-display font-medium text-[clamp(2rem,4vw,2.5rem)] leading-[1.1] tracking-[-1.2px] text-[#121212]">
               Oops! Page not found.
             </h1>
             <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.032px] text-[#45474d] max-w-[464px]">
@@ -30,13 +29,10 @@ export default function NotFound() {
             </p>
           </div>
 
-          <div className="flex flex-col items-start gap-[24px]">
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-start gap-[16px] w-full">
+          <div className="flex flex-col items-center gap-[24px]">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-[16px]">
               <ButtonLink href="/" variant="primary" size="lg" className="w-full sm:w-[200px]">
                 Back to home
-              </ButtonLink>
-              <ButtonLink href="/contact" variant="outline" size="lg" className="w-full sm:w-[200px]">
-                Contact us
               </ButtonLink>
             </div>
             <p className="text-[16px] font-medium italic leading-[1.5] tracking-[-0.032px] text-[#45474d]">
